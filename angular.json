@@ -1,5 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": "f57234bb-5370-493b-a018-def735fccd60"
+  },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
@@ -39,6 +42,9 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "allowedCommonJsDependencies": [
+              "xlsx"
+            ],
             "outputPath": "dist/online-form",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -52,7 +58,10 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "src/print.js"
+            ]
           },
           "configurations": {
             "production": {

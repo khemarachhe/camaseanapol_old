@@ -1,0 +1,10 @@
+@import './variable.scss';
+@import './container.scss';
+@import './main.scss';
+@import './alias.scss';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
