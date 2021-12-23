@@ -45,6 +45,10 @@
   }
 }
 
+.for-print {
+  display: none;
+}
+
 .section-container {
   width: 100%;
   padding: 0px 0px 20px 20px;
@@ -68,6 +72,11 @@
         flex: 1;
         border-right: 1px solid $black;
 
+        .field-container-0, .subfield-container-0 {
+          display: flex;
+          align-items: center;
+        }
+
         .field-container {
           padding: 20px;
           border-bottom: 1px solid $black;
@@ -77,6 +86,15 @@
             font-weight: bold;
             font-family: $primary-font;
           };
+
+          .value-input, .subfield-value-input {
+            flex: 1;
+            outline: none;
+            border: none;
+            padding: 10px 0px;
+            margin-left: 10px;
+            border-bottom: 1px solid $black;
+          }
 
           .subfield-title {
             font-size: 20px;
@@ -168,10 +186,21 @@
               input[type=checkbox] {
                 margin-right: 5px;
               }
+
+              .price-input {
+                width: auto !important;
+                border-bottom: 1px solid $black !important;
+              }
             }
 
             .center {
               text-align: center;
+            }
+
+            .center.d-flex-center {
+              display: flex;
+              align-items: center;
+              justify-content: center;
             }
 
             .td-input {
@@ -352,6 +381,14 @@
     color-adjust: exact !important;  /*Firefox*/
   }
 
+  .for-print {
+    display: block;
+  }
+
+  .not-for-print {
+    display: none;
+  }
+
   .header-box-container {
     max-width: unset;
     height: auto;
@@ -413,6 +450,16 @@
               font-weight: bold;
               font-family: $primary-font;
             };
+
+            .value-input, .subfield-value-input {
+              padding: 0px;
+              margin-left: 5px;
+              border: none;
+
+              &::-webkit-input-placeholder {
+                color: transparent;
+              }
+            }
 
             .subfield-title {
               font-size: 10px;
