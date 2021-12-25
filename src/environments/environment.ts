@@ -3,18 +3,16 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: true,
-  emulator: false,
-  firebase:{
-    apiKey: "AIzaSyDrCepDYawH59NN7fWeB5AzOqEaBPASxcU",
-    authDomain: "espr-news.firebaseapp.com",
-    databaseURL: "https://espr-news.firebaseio.com",
-    projectId: "espr-news",
-    storageBucket: "espr-news.appspot.com",
-    messagingSenderId: "1012580389192",
-    appId: "1:1012580389192:web:5d42acd82e3790d3a2a37d",
-    measurementId: "G-FXL7FJTRML"
-  },
+  production: false,
+  firebase: {
+    apiKey: "AIzaSyCl7_dqKlaotpBCO5jBPihYA453l0_aLGo",
+    authDomain: "e-police-4ba81.firebaseapp.com",
+    projectId: "e-police-4ba81",
+    storageBucket: "e-police-4ba81.appspot.com",
+    messagingSenderId: "371567042181",
+    appId: "1:371567042181:web:1b0d1a09d9cd4fe0a053ec",
+    measurementId: "G-CKYD0D6GC6"
+  }
 };
 
 /*
