@@ -19,7 +19,8 @@ const routes: Routes = [
   },
   {
     path: 'dashboard',
-    canActivate: [AuthGuard], component: DashboardLayoutComponent,
+    // canActivate: [AuthGuard],
+     component: DashboardLayoutComponent,
     loadChildren: () => import('./features/dashboard').then(m => m.DashboardModule)
   },
   

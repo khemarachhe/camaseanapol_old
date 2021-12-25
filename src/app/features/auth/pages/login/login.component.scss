@@ -1,6 +1,18 @@
 .app-lottie{
     position: absolute;
     z-index: 1;
+    width: 41%;
+    &.left{
+        left: 0;
+        top: 16%;
+    }
+    &.right{
+        right:0;
+        top: 52%;
+    }
+    &.center{
+        width: 100%;
+    }
 }
 
 .wsl{
