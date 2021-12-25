@@ -1,0 +1,8 @@
+<component-page-header [title]="'Company'" [process]="false"></component-page-header>
+<nav mat-tab-nav-bar class="component-tab-nav-bar">
+    <a mat-tab-link *ngFor="let link of tabs" [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"
+        [active]="rla.isActive"> {{link?.name}} </a>
+</nav>
+<div class="component-viewer-main-content">
+    <button mat-button (click)="signOut()">sign out</button>
+</div>

@@ -1,0 +1,17 @@
+.app-lottie{
+    position: absolute;
+    z-index: 1;
+}
+
+.wsl{
+    width: 100%; 
+    text-align: center; 
+    border-bottom: 1px solid rgb(204, 204, 204);
+    line-height: 0.1em;
+    margin: 20px 0 20px; 
+    span { 
+        background:#fff; 
+        padding:0 10px; 
+        font-size: 14px;
+    }
+}
