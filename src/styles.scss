@@ -1,3 +1,136 @@
-/* You can add global styles to this file, and also import other style files */
 
-@import './assets/styles/app.scss';
+@import "~@angular/material/theming";
+@import "./styles/fonts.scss";
+@import "./styles/auth.scss";
+@import "./styles/header.scss";
+@import "./styles/sidebar.scss";
+@import "./styles/buttons.scss";
+@import "./styles/app.scss";
+@import "./styles/app-loading.scss";
+
+@include mat-core();
+
+$core-primary: mat-palette($mat-indigo);
+$core-accent: mat-palette($mat-pink, A200, A100, A400);
+
+$core-warn: mat-palette($mat-red);
+$core-theme: mat-light-theme(
+  (
+    color: (
+      primary: $core-primary,
+      accent: $core-accent,
+      warn: $core-warn,
+    ),
+  )
+);
+
+@include angular-material-theme($core-theme);
+
+:root,
+.__core-light-mode {
+
+  --background-default: #fff;
+  --background-secondary: #a3b9cc;
+  --background-tertiary: #5c7d99;
+  --background-light: #ffffff;
+  /* Colors */
+  --foreground-default: #08090a;
+  --foreground-secondary: #41474d;
+  --foreground-tertiary: #797c80;
+  --foreground-quaternary: #f4faff;
+  --foreground-light: #41474d;
+
+
+
+  --primary-default: #5dfdcb;
+  --primary-dark: #24b286;
+  --primary-light: #b2ffe7;
+
+  --error-default: #ef3e36;
+  --error-dark: #800600;
+  --error-light: #ffcecc;
+
+  /* Shadows */
+  --background-tertiary-shadow: 0 1px 3px 0 rgba(92, 125, 153, 0.5);
+  // === BEGIN IE FALLBACK ===
+
+  --background-color: #ffffff;
+  --color: #333333;
+
+  --canvas-background-color: #fafafa;
+  --canvas-color: #333333;
+  --canvas-border-color: #cccccc;
+  --canvas-gutter-background-color: #e0e0e0;
+  --canvas-gutter-color: #999999;
+
+  --panel-background-color: #f0f0f0;
+  --panel-color: #161616;
+  --panel-input-background-color: #ffffff;
+  --panel-input-color: #333333;
+  --panel-button-background-color: #e0e0e0;
+  --panel-button-color: #121212;
+  --panel-button-border-color: #666666;
+  // === END IE FALLBACK ===
+
+  --disabled-button-background: #e4e6eb;
+  --disabled-icon: #bcc0c4;
+  --disabled-text: #bcc0c4;
+  --divider: #ced0d4;
+  --event-date: #f3425f;
+}
+__core-dark-mode:root,
+.__core-dark-mode {
+
+  --background-default: #000;
+  --background-secondary: #a3b9cc;
+  --background-tertiary: #5c7d99;
+  --background-light: #ffffff;
+  /* Colors */
+  --foreground-default: #08090a;
+  --foreground-secondary: #41474d;
+  --foreground-tertiary: #797c80;
+  --foreground-quaternary: #f4faff;
+  --foreground-light: #41474d;
+
+
+
+  --primary-default: #5dfdcb;
+  --primary-dark: #24b286;
+  --primary-light: #b2ffe7;
+
+  --error-default: #ef3e36;
+  --error-dark: #800600;
+  --error-light: #ffcecc;
+
+  /* Shadows */
+  --background-tertiary-shadow: 0 1px 3px 0 rgba(92, 125, 153, 0.5);
+  // === BEGIN IE FALLBACK ===
+
+  --background-color: #121212;
+  --color: #f0f0f0;
+
+  --canvas-background-color: #282923;
+  --canvas-color: #f8f8f2;
+  --canvas-border-color: #42433f;
+  --canvas-gutter-background-color: #20211c;
+  --canvas-gutter-color: #999999;
+
+  --panel-background-color: #20211c;
+  --panel-color: #999999;
+  --panel-input-background-color: #2e2f28;
+  --panel-input-color: #dadada;
+  --panel-button-background-color: #121212;
+  --panel-button-color: #dadada;
+  --panel-button-border-color: #333333;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--background-default);
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
