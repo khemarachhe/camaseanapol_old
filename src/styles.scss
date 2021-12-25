@@ -1,5 +1,7 @@
 
 @import "~@angular/material/theming";
+
+@import "./assets/styles/app.scss";
 @import "./styles/fonts.scss";
 @import "./styles/auth.scss";
 @import "./styles/header.scss";
@@ -127,7 +129,7 @@ __core-dark-mode:root,
 html,
 body {
   height: 100%;
-  overflow: hidden;
+  // overflow: hidden;
   background: var(--background-default);
 }
 body {
