@@ -4,36 +4,81 @@ import { Injectable, NgZone } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector';
 import { DataService } from '../services/data.service';
-import { lastValueFrom } from 'rxjs';
+import { lastValueFrom, Subscription } from 'rxjs';
 import { pushToArray } from 'src/app/services/mapping.service';
 import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
+import { PresenceService } from '../services/presence.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
   @observable loading: boolean = false;
 
-  @observable user:User=null;
-  @observable uid:string=null;
+  @observable user: User = null;
+  @observable uid: string = null;
+  @observable profile: any = null;
 
   deviceInfo: DeviceInfo = null;
+  serverDateTime: Date = null;
 
   constructor(
     private router: Router,
     private auth: AuthService,
     private deviceService: DeviceDetectorService,
-    private ds:DataService,
+    private ds: DataService,
     private ngZone: NgZone,
+    private presence: PresenceService,
   ) {
     this.deviceInfo = this.deviceService.getDeviceInfo();
   }
 
+  fetchCanActiveRef: Subscription = null;
   @action
-  async fetchCountryCode():Promise<any[]>{
-    const items=await lastValueFrom(this.ds.countryRef(ref=>ref.orderBy('order')).get());
+  onUnsubscribeCanActiveRef = () => {
+    if (this.fetchCanActiveRef) this.fetchCanActiveRef.unsubscribe()
+    return Promise.resolve()
+  }
+
+
+  @action
+  fetchCanActive = async (callback: (profile: any) => void) => {
+    this.loading = true;
+    let _flag = "";
+    await this.onUnsubscribeCanActiveRef();
+    this.fetchCanActiveRef = this.auth.canActiveRef().subscribe(async user => {
+      this.loading = true;
+      this.user = user || null;
+      this.uid = user?.uid || null;
+      console.log('user', user);
+
+      if (user) {
+        this.presence.getPresence(this.uid).subscribe((doc: any) => {
+          this.serverDateTime = new Date(doc.timestamp)
+        })
+      } else {
+        localStorage.removeItem('user')
+        this.router.navigate(['/login'])
+      }
+      if (user && _flag !== user?.uid) {
+        await this.fetchUserEnv()
+      }
+      this.loading = false;
+      _flag = user ? user.uid : null;
+      callback(this.profile || null)
+    })
+  }
+
+  @action
+  fetchUserEnv = async () => {
+
+  }
+
+  @action
+  fetchCountryCode = async () => {
+    const items = await lastValueFrom(this.ds.countryRef(ref => ref.orderBy('order')).get());
     return pushToArray(items)
   }
-  
+
   @action
   loginWithPhoneNumber(phone: string, appVerifier: any) {
     return this.auth.authRef().signInWithPhoneNumber(phone, appVerifier)
@@ -53,12 +98,12 @@ export class AuthStore {
   }
 
   @action
-  async googleAuth(callback:(success:boolean,result:any)=>void) {
+  async googleAuth(callback: (success: boolean, result: any) => void) {
     return this.authLogin(new firebase.auth.GoogleAuthProvider()).then((result) => {
       this.ngZone.run(() => {
         if (result && result.uid) {
           setTimeout(async () => {
-           
+
           }, 300);
           callback(true, result)
         } else {
@@ -69,7 +114,7 @@ export class AuthStore {
   }
 
   @action
-  async authLogin(provider: any):Promise<any> {
+  async authLogin(provider: any): Promise<any> {
     return this.auth.authRef().signInWithPopup(provider)
       .then(async (result) => {
         return result.user
@@ -77,6 +122,11 @@ export class AuthStore {
         console.error(error)
         return error
       })
+  }
+
+  @action
+  signOut=()=> {
+    return this.auth.signOut()
   }
 
 }

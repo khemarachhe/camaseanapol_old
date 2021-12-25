@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AnimationOptions } from 'ngx-lottie';
 
 @Component({
   selector: 'app-home',
@@ -6,7 +7,9 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
-
+  options: AnimationOptions = {
+    path: 'https://assets2.lottiefiles.com/packages/lf20_ce4kkksv.json',
+  };
   constructor() { }
 
   ngOnInit(): void {
