@@ -754,3 +754,62 @@
     src: url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfBBc4AMP6lQ.woff2) format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
+
+
+
+
+@font-face {
+  font-family: 'tacteinga';
+  src: url('./fonts/tacteing-webfont.woff2') format('woff2'),
+       url('./fonts/tacteing-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmer_os_muol_light';
+  src: url('./fonts/khmeros_muollight.woff2') format('woff2'),
+       url('./fonts/khmeros_muollight.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_muol';
+  src: url('./fonts/khmeros_muol.woff2') format('woff2'),
+       url('./fonts/khmeros_muol.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmer_os';
+  src: url('./fonts/khmeros_.woff2') format('woff2'),
+       url('./fonts/khmeros_.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_battambang';
+  src: url('./fonts/khmeros_battambang.woff2') format('woff2'),
+       url('./fonts/khmeros_battambang.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_bokor';
+  src: url('./fonts/khmeros_bokor.woff2') format('woff2'),
+       url('./fonts/khmeros_bokor.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_siemreap';
+  src: url('./fonts/khmeros_siemreap.woff2') format('woff2'),
+       url('./fonts/khmeros_siemreap.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}

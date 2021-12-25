@@ -1,13 +1,36 @@
-import { Component } from '@angular/core';
-import { PrintService } from './services/print.service';
+import { isPlatformBrowser } from '@angular/common';
+import { APP_ID, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { AuthStore } from './core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  loading: boolean = true;
 
-  title = 'online-form';
+  constructor(@Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(APP_ID) private appId: string,
+    public auth: AuthStore) { }
+
+  ngOnInit(): void {
+    this.auth.fetchCanActive(profile => {
+      this.loading = false;
+    })
+  }
+
+  onActivate = (event: any) => {
+    if (isPlatformBrowser(this.platformId)) {
+      let scrollToTop = window.setInterval(() => {
+        let pos = window.pageYOffset;
+        if (pos > 0) {
+          window.scrollTo(0, pos - 50);
+        } else {
+          window.clearInterval(scrollToTop);
+        }
+      }, 16);
+    }
+  }
 
 }

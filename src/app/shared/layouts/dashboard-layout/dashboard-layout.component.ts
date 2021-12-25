@@ -24,22 +24,7 @@ export class DashboardLayoutComponent implements OnInit{
   ) { }
 
   ngOnInit(): void {
-    this.resizeObservable$ = fromEvent(window, 'resize');
-    this.resizeSubscription$ = this.resizeObservable$.subscribe(evt => {});
-    this.userSubscription$ = this.afs.authState.subscribe(user=>{
-      // console.log('user',user);
-      if(user){
-        this.userDataSubscription$ = this.authService.userRef().doc(user.uid).valueChanges().subscribe((doc:any)=>{
-          console.log('doc',doc);
-          if (doc.session.refreshToken !== user.refreshToken) {
-            alert('your account have sign in by another device')
-            this.auth.isLoginByOtherDevice = true;
-          } else {
-            this.auth.isLoginByOtherDevice = false;
-          }
-        })
-      }
-    })
+   
   }
   ngAfterViewInit(): void {}
   ngAfterViewChecked(): void { this.changeRef.detectChanges(); }

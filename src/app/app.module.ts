@@ -16,8 +16,8 @@ import { environment } from '../environments/environment';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { ServiceWorkerModule } from '@angular/service-worker';
-import { HeaderComponent } from './components/header/header.component';
-import { HomeComponent } from './pages/home/home.component';
+import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
+
 export function playerFactory() {
   return player;
 }
@@ -28,8 +28,7 @@ export function playerFactory() {
     HeadOfDelegationFormComponent,
     DelegatesFormComponent,
     DeputyHeadOfDelegationFormComponent,
-    HomeComponent,
-    HeaderComponent
+    AppLayoutComponent
   ],
   imports: [
     BrowserModule,

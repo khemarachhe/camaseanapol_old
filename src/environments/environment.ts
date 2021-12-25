@@ -5,13 +5,13 @@
 export const environment = {
   production: false,
   firebase: {
-    apiKey: "AIzaSyCl7_dqKlaotpBCO5jBPihYA453l0_aLGo",
-    authDomain: "e-police-4ba81.firebaseapp.com",
-    projectId: "e-police-4ba81",
-    storageBucket: "e-police-4ba81.appspot.com",
-    messagingSenderId: "371567042181",
-    appId: "1:371567042181:web:1b0d1a09d9cd4fe0a053ec",
-    measurementId: "G-CKYD0D6GC6"
+    apiKey: "AIzaSyC8es1-EptrwMAEhrOmJJVTcLGCIcc5nIg",
+    authDomain: "camaseanapol-26e31.firebaseapp.com",
+    projectId: "camaseanapol-26e31",
+    storageBucket: "camaseanapol-26e31.appspot.com",
+    messagingSenderId: "248691219343",
+    appId: "1:248691219343:web:2b9990ba8276ff795ac9fa",
+    measurementId: "G-GFQF8K871K"
   }
 };
 

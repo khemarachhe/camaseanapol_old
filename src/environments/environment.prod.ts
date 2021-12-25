@@ -1,14 +1,13 @@
 export const environment = {
   production: false,
   emulator: false,
-  firebase:{
-    apiKey: "AIzaSyDrCepDYawH59NN7fWeB5AzOqEaBPASxcU",
-    authDomain: "espr-news.firebaseapp.com",
-    databaseURL: "https://espr-news.firebaseio.com",
-    projectId: "espr-news",
-    storageBucket: "espr-news.appspot.com",
-    messagingSenderId: "1012580389192",
-    appId: "1:1012580389192:web:5d42acd82e3790d3a2a37d",
-    measurementId: "G-FXL7FJTRML"
+  firebase: {
+    apiKey: "AIzaSyC8es1-EptrwMAEhrOmJJVTcLGCIcc5nIg",
+    authDomain: "camaseanapol-26e31.firebaseapp.com",
+    projectId: "camaseanapol-26e31",
+    storageBucket: "camaseanapol-26e31.appspot.com",
+    messagingSenderId: "248691219343",
+    appId: "1:248691219343:web:2b9990ba8276ff795ac9fa",
+    measurementId: "G-GFQF8K871K"
   },
 };
