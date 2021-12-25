@@ -1,0 +1,7 @@
+<div class="p-wrapper" #mainScreen>
+    <dashboard-header></dashboard-header>
+    <dashboard-sidebar></dashboard-sidebar>
+    <main id="main" class="main" role="main" [style.height]="(elementView?.nativeElement?.offsetHeight - 56)  + 'px'">
+        <router-outlet></router-outlet>
+    </main>
+</div>
