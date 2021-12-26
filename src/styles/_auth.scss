@@ -10,48 +10,79 @@ app-login {
   justify-content: center;
   background: #000;
   background: linear-gradient(to bottom, #000000 0%, #0f72c5 100%);
+  .copy-right {
+    margin-top: 16px;
+    color: rgb(255 255 255 / 75%);
+    font-family: $font;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    a{
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+    h4 {
+      margin: 0;
+      font-size: 12px;
+      line-height: normal;
+    }
+    p {
+      font-size: 12px;
+      margin: 0 0 8px;
+      padding: 0;
+    }
+  }
 }
-.apps-container{
+.apps-container {
   z-index: 6;
   display: flex;
   flex-direction: column;
   width: 100%;
 }
-.registration-form{
+.registration-form {
   display: flex;
   flex-direction: column;
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
   color: #fff;
-  .app-header{
+  .app-header {
     font-family: $font;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin:16px 0 8px;
-    h4{
+    margin: 16px 0 8px;
+    h4 {
       font-size: 36px;
       font-weight: 500;
-    margin-bottom: 6px;
-    font-family: $font;
+      margin-bottom: 6px;
+      font-family: $font;
     }
-    p{
+    p {
       font-family: $font;
       font-size: 1;
       color: rgb(255 255 255 / 75%);
-      a{
+      a {
         color: $primary;
         text-decoration: underline;
         cursor: pointer;
-        &:hover{
+        &:hover {
           text-decoration: none;
         }
       }
     }
   }
 }
+
 .app-container {
   width: 100%;
   text-align: center;
@@ -61,19 +92,7 @@ app-login {
   justify-content: center;
   align-items: center;
   font-family: $font;
-  .copy-right {
-    margin-top: 16px;
-    color: rgb(255 255 255 / 75%);
-    font-family: $font;
-    h4 {
-      margin: 0;
-      font-size: 12px;
-      line-height: normal;
-    }
-    p {
-      font-size: 12px;
-    }
-  }
+
   .header-box-container {
     color: #fff;
     border: none;
@@ -103,9 +122,9 @@ app-login {
     }
   }
 }
-.app-lottie{
-    position: absolute;
-    z-index: 1;
+.app-lottie {
+  position: absolute;
+  z-index: 1;
 }
 .login-inner-form {
   max-width: 396px;
@@ -221,24 +240,24 @@ app-login {
     }
   }
 }
-.mat-autocomplete-panel{
-    &.country-code-item{
-        min-width: 250px;
-    }
+.mat-autocomplete-panel {
+  &.country-code-item {
+    min-width: 250px;
+  }
 }
 
 .txt-code {
-    .mat-form-field {
-      width: 50px !important;
-      margin: 0 3px !important;
-      text-align: center;
-      .mat-input-element {
-        font-size: 24px;
-        font-weight: 600;
-      }
+  .mat-form-field {
+    width: 50px !important;
+    margin: 0 3px !important;
+    text-align: center;
+    .mat-input-element {
+      font-size: 24px;
+      font-weight: 600;
     }
   }
-  .info-p{
-      color: $desc;
-      font-size: 14px;
-  }
+}
+.info-p {
+  color: $desc;
+  font-size: 14px;
+}
