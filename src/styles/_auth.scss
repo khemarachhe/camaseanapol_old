@@ -3,6 +3,7 @@
 app-login {
   display: flex;
   height: 100%;
+  flex-direction: column;
   width: 100%;
   position: relative;
   align-items: center;
@@ -10,7 +11,47 @@ app-login {
   background: #000;
   background: linear-gradient(to bottom, #000000 0%, #0f72c5 100%);
 }
-
+.apps-container{
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.registration-form{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  color: #fff;
+  .app-header{
+    font-family: $font;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin:16px 0 8px;
+    h4{
+      font-size: 36px;
+      font-weight: 500;
+    margin-bottom: 6px;
+    font-family: $font;
+    }
+    p{
+      font-family: $font;
+      font-size: 1;
+      color: rgb(255 255 255 / 75%);
+      a{
+        color: $primary;
+        text-decoration: underline;
+        cursor: pointer;
+        &:hover{
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
 .app-container {
   width: 100%;
   text-align: center;
