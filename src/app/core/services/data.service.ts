@@ -11,6 +11,10 @@ export class DataService {
     public db: AngularFirestore,
   ) {}
 
+  usersRef(ref?:QueryFn){
+    return this.db.collection('users',ref)
+  }
+
   countryRef(ref?:QueryFn){
       return this.db.collection('countries_dial_code',ref)
   }
@@ -44,5 +48,10 @@ export class DataService {
   createId() {
     return this.db.createId();
   }
+  
+  displayNameFn(user: any): string {
+    return user && user.displayName ? user.displayName : '';
+  }
+
   
 }

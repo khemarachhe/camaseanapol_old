@@ -2,10 +2,10 @@
 .linear-gradient-container,
 app-login {
   display: flex;
-  height: 100%;
   flex-direction: column;
   width: 100%;
   position: relative;
+  min-height: 100%;
   align-items: center;
   justify-content: center;
   background: #000;
@@ -33,11 +33,13 @@ app-login {
       margin: 0;
       font-size: 12px;
       line-height: normal;
+      font-family: $font;
     }
     p {
       font-size: 12px;
       margin: 0 0 8px;
       padding: 0;
+      font-family: $font;
     }
   }
 }
@@ -64,8 +66,9 @@ app-login {
     h4 {
       font-size: 36px;
       font-weight: 500;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
       font-family: $font;
+      line-height: normal;
     }
     p {
       font-family: $font;
@@ -123,8 +126,12 @@ app-login {
   }
 }
 .app-lottie {
-  position: absolute;
+  position: fixed;
   z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
 }
 .login-inner-form {
   max-width: 396px;

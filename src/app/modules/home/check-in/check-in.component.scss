@@ -1,0 +1,26 @@
+.check-in-card-wrapper {
+  .check-in-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    .check-in-card {
+        // box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
+        transition: all 0.3s cubic-bezier(0, 0, 0.5, 1);
+        backdrop-filter: saturate(180%) blur(20px);
+        background-color: rgba(0, 0, 0, 0.62);
+        border-radius: 40px;
+        min-height: 820px;
+        color: #fff;
+        box-shadow: 4px 12px 40px 6px rgb(0 0 0 / 9%);
+        padding:30px 24px;
+        background-color: #fff;
+    }
+  }
+}
+
+.apps-container {
+  height: 100%;
+}
