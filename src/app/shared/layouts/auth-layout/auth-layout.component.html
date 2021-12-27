@@ -1,5 +1,5 @@
 <app-springboard></app-springboard>
 <div class="auth-container-wrapper">
-    <router-outlet></router-outlet>
+    <router-outlet (activate)="onActivate($event)"></router-outlet>
 </div>
 

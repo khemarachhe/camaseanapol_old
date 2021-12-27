@@ -16,6 +16,14 @@ export class AuthService {
     public router: Router,
   ) {}
 
+  signOut() {
+    return this.afAuth.signOut();
+  }
+
+  canActiveRef() {
+    return this.afAuth.authState
+  }
+
   authRef(){
     return this.afAuth;
   }

@@ -1,2 +1,3 @@
-<!-- <app-header></app-header> -->
-<router-outlet></router-outlet>
+<mat-progress-bar mode="indeterminate" *ngIf="loading" class="app-loader"></mat-progress-bar>
+<div class="linear-gradient-container" *ngIf="loading" ></div>
+<router-outlet *ngIf="!loading" (activate)="onActivate($event)"></router-outlet>
