@@ -156,36 +156,82 @@
             <div class="field-container" style="border-bottom: 0px;">
               <label class="label subfield-title">Flight Details</label>
 
-              <table class="table-0">
-                <tr>
-                  <td>Date Time of Arrival</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter time of arrival">
-                  </td>
-                  <td>Flight No.</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter flight no.">
-                  </td>
-                  <td>Airline</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter airline's name">
-                  </td>
-                </tr>
-                <tr>
-                  <td>Date Time of Departure</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter time of Departure">
-                  </td>
-                  <td>Flight No.</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter flight no.">
-                  </td>
-                  <td>Airline</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter airline's name">
-                  </td>
-                </tr>
-              </table>
+              <div class="table-0-unresponsive-container">
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Arrival</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of arrival">
+                    </td>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Date Time of Departure</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of Departure">
+                    </td>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="table-0-responsive-container">
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Arrival</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of arrival">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Departure</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of Departure">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+              </div>
 
               <div class="label-input-container">
                 <label class="label">Others (please specify):</label>
@@ -209,7 +255,7 @@
                 <div class="label-checkbox-container">
                   <input type="checkbox">
                   <span>Others (please specify):</span>
-                  <input placeholder="enter your options">
+                  <input type="text" placeholder="enter your options">
                 </div>
               </div>
             </div>
@@ -241,57 +287,130 @@
                 </div>
               </div>
 
-              <table class="table-1">
-                <tr>
-                  <td style="width: 25%;">Check-in Date:</td>
-                  <td style="width: 25%;"></td>
-                  <td style="width: 25%;">Check-out Date:</td>
-                  <td style="width: 25%;"></td>
-                </tr>
-                <tr>
-                  <td class="center" colspan="2">Type of Room Required</td>
-                  <td class="center">Rate (USD/room/night)</td>
-                  <td class="center">Rate (RIEL/room/night)</td>
-                </tr>
-                <tr>
-                  <td colspan="2">
-                    <div class="label-checkbox-container">
-                      <input type="checkbox">
-                      <span>Deluxe (Single)</span>
-                    </div>
-                  </td>
-                  <td class="center">...$</td>
-                  <td class="center">...</td>
-                </tr>
-                <tr>
-                  <td colspan="2">
-                    <div class="label-checkbox-container">
-                      <input type="checkbox">
-                      <span>Premium (Single)</span>
-                    </div>
-                  </td>
-                  <td class="center">...$</td>
-                  <td class="center">...</td>
-                </tr>
-                <tr>
-                  <td colspan="2">
-                    <div class="label-checkbox-container">
-                      <input type="checkbox">
-                      <span>Grand Premium (Single)</span>
-                    </div>
-                  </td>
-                  <td class="center">...$</td>
-                  <td class="center">...</td>
-                </tr>
-                <tr>
-                  <td colspan="4">
-                    <div class="label-input-container">
-                      <label class="label">Note:</label>
-                      <input class="input-dotted" placeholder="enter address">
-                    </div>
-                  </td>
-                </tr>
-              </table>
+              <div class="table-1-unresponsive-container">
+                <table class="table-1">
+                  <tr>
+                    <td style="width: 25%;">Check-in Date:</td>
+                    <td style="width: 25%;"></td>
+                    <td style="width: 25%;">Check-out Date:</td>
+                    <td style="width: 25%;"></td>
+                  </tr>
+                  <tr>
+                    <td class="center" colspan="2">Type of Room Required</td>
+                    <td class="center">Rate (USD/room/night)</td>
+                    <td class="center">Rate (RIEL/room/night)</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Deluxe (Single)</span>
+                      </div>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input">
+                      <span class="for-print">...$</span>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input">
+                      <span class="for-print">...</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Premium (Single)</span>
+                      </div>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input not-for-print">
+                      <span class="for-print">...$</span>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input">
+                      <span class="for-print">...</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Grand Premium (Single)</span>
+                      </div>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input">
+                      <span class="for-print">...$</span>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input">
+                      <span class="for-print">...</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <div class="label-input-container">
+                        <label class="label">Note:</label>
+                        <input class="input-dotted" placeholder="enter address">
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="table-1-responsive-container">
+                <table class="table-1">
+                  <tr>
+                    <td style="width: 50%;">Check-in Date:</td>
+                    <td style="width: 50%;">Check-out Date:</td>
+                  </tr>
+                  <tr>
+                    <td style="width: 50%;"><input type="text" class="price-input" style="width: 100%;"></td>
+                    <td style="width: 50%;"><input type="text" class="price-input" style="width: 100%;"></td>
+                  </tr>
+                  <tr>
+                    <td class="center" colspan="2" style="line-height: 30px;">
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Deluxe (Single)</span>
+                      </div>
+
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Premium (Single)</span>
+                      </div>
+
+                      <div class="label-checkbox-container">
+                        <input type="checkbox">
+                        <span>Grand Premium (Single)</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="center">Rate (USD/room/night)</td>
+                    <td class="center">Rate (RIEL/room/night)</td>
+                  </tr>
+                  <tr>
+                    <td class="center">
+                      <input type="text" class="price-input" style="width: 100%;">
+                      <span class="for-print">...$</span>
+                    </td>
+                    <td class="center">
+                      <input type="text" class="price-input" style="width: 100%;">
+                      <span class="for-print">...</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4">
+                      <div class="label-input-container" style="margin-top: 0px;">
+                        <label class="label">Note:</label>
+                        <input class="input-dotted" placeholder="enter address">
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
 
               <div class="label-input-container">
                 <label class="label">Room Rate Included:</label>

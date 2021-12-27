@@ -51,12 +51,18 @@
   }
 }
 .app-form{
-  display: grid;
-  grid-template-columns: auto auto auto auto;
+  // display: grid;
+  // grid-template-columns: auto auto auto auto;
+  // grid-gap: 20px;
+  // padding: 10px;
+  // width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   grid-gap: 20px;
-  padding: 10px;
-  
+
   width: 100%;
+  padding: 10px;
   .form-card{
     display: flex;
     flex-direction: column;
@@ -128,7 +134,7 @@
     transform: translateX(-50%);
     top: -3000px;
     z-index: -3;
-  } 
+  }
   .firesite__bg--accent>svg {
     left: calc(50% + 470px);
     position: absolute;
@@ -271,8 +277,6 @@
     width: 100%;
   }
 }
-
-
 
 .check-in-container{
   justify-content: flex-start;

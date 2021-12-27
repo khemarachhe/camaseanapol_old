@@ -4,6 +4,7 @@ app-login {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow-y: auto;
   position: relative;
   min-height: 100%;
   align-items: center;
@@ -48,6 +49,7 @@ app-login {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow-y: auto;
 }
 .registration-form {
   display: flex;
@@ -63,17 +65,20 @@ app-login {
     align-items: center;
     justify-content: center;
     margin: 16px 0 8px;
+    padding: 0 32px;
     h4 {
       font-size: 36px;
       font-weight: 500;
       margin-bottom: 3px;
       font-family: $font;
       line-height: normal;
+      text-align: center;
     }
     p {
       font-family: $font;
       font-size: 1;
       color: rgb(255 255 255 / 75%);
+      text-align: center;
       a {
         color: $primary;
         text-decoration: underline;
@@ -103,6 +108,7 @@ app-login {
       margin: 0;
       font-size: 36px;
       font-weight: 600;
+      line-height: 48px;
       background: linear-gradient(
         45deg,
         rgb(135, 39, 255) 0%,
