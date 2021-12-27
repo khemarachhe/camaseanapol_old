@@ -1,4 +1,27 @@
 <div class="linear-gradient-container">
+    <ng-container *ngIf="auth?.profile?.role?.key===1">
+        <a mat-button mat-icon-button [matMenuTriggerFor]="menu" class="app-center">
+            <mat-icon>menu</mat-icon>
+        </a>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item>
+                <mat-icon>credit_card</mat-icon>
+                <span>NFC Card</span>
+            </button>
+            <button mat-menu-item>
+                <mat-icon>sensors</mat-icon>
+                <span>Connect NFC Card</span>
+            </button>
+            <button mat-menu-item (click)="_onSetupGate()">
+                <mat-icon>cable</mat-icon>
+                <span>Setup Gates</span>
+            </button>
+            <button mat-menu-item>
+                <mat-icon>how_to_reg</mat-icon>
+                <span>Check-in</span>
+            </button>
+        </mat-menu>
+    </ng-container>
     <ng-lottie class="app-lottie" [options]="options"></ng-lottie>
     <div class="apps-container">
         <div class="app-container">
@@ -12,9 +35,10 @@
             <div class="app-header">
                 <h4>Registration Form</h4>
                 <p>
-                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via email to
+                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+                    email to
                     <a>aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
-                  </p>
+                </p>
             </div>
             <div class="app-form">
                 <a [routerLink]="['/head-of-delegation']" class="form-card">
@@ -42,7 +66,8 @@
                     </div>
                 </a>
             </div>
-        </div>      
+        </div>
+
     </div>
     <div class="copy-right">
         <h4>Copyright © 2022 General Commissariat of National Police, Cambodia.</h4>

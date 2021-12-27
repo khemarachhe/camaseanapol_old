@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { CheckInComponent } from './check-in/check-in.component';
+import { AudienceCardComponent } from './audience-card/audience-card.component';
 import { DelegatesFormComponent } from './delegates-form/delegates-form.component';
 import { DeputyHeadOfDelegationFormComponent } from './deputy-head-of-delegation-form/deputy-head-of-delegation-form.component';
 import { GolferFormComponent } from './golfer-form/golfer-form.component';
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'deputy-head-of-delegation', component: DeputyHeadOfDelegationFormComponent },
   { path: 'delegates', component: DelegatesFormComponent },
   { path: 'golfer', component: GolferFormComponent },
+  { path: 'audiences', component: AudienceCardComponent },
 ];
 
 @NgModule({

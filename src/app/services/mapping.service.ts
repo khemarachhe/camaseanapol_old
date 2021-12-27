@@ -143,11 +143,9 @@ export function objectToArrayData(obj: any) {
   return mapped
 }
 
-export function pushToObject(obj: any) {
-  const mapped = obj.map(data => {
-    return data
-  });
-  return mapped
+export function pushToObject(snapshot: firebase.firestore.DocumentSnapshot): any {
+  if (!snapshot.exists) return null;
+  return { ...snapshot.data(), id: snapshot.id }
 }
 
 export function dateRefNo() {
