@@ -9,7 +9,7 @@ import { AuthStore } from 'src/app/core';
 })
 export class HomeComponent implements OnInit {
   options: AnimationOptions = {
-    path: 'https://assets2.lottiefiles.com/packages/lf20_ce4kkksv.json',
+    path: '../../../../assets/bgsty.json',
   };
 
   constructor(private auth:AuthStore) { }
