@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AnimationOptions } from 'ngx-lottie';
 import { AuthStore } from 'src/app/core';
+import { formTypeArray } from 'src/app/core/dummys/status';
+import { FormStore } from 'src/app/core/stores/form.store';
+import { MatDialog } from '@angular/material/dialog';
+import { SetupGateComponent } from '../setup-gate/setup-gate.component';
 
 @Component({
   selector: 'app-home',
@@ -8,17 +13,44 @@ import { AuthStore } from 'src/app/core';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+
   options: AnimationOptions = {
-    path: 'https://assets2.lottiefiles.com/packages/lf20_ce4kkksv.json',
+    path: '../../../../assets/bgsty.json',
   };
 
-  constructor(private auth:AuthStore) { }
+  formTypeArray = formTypeArray
+  constructor(
+    private auth: AuthStore,
+    private router: Router,
+    private store: FormStore,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
   }
 
-  _onSignOut=()=>{
-    this.auth.signOut()
+  _onSignOut = () => {
+    this.auth.signOut().then(() => {
+      this.router.navigate([`/login`])
+    })
+  }
+
+  _onSetupGate() {
+    const dialogRef = this.dialog.open(SetupGateComponent, {
+      data: { item: null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '480px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+  }
+
+  async onLink(item) {
+    const { uid } = this.auth
+    const data = await this.store.fetchFormArray(item, uid)
+    this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
   }
 
 }

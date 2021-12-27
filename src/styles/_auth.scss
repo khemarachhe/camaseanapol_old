@@ -2,10 +2,10 @@
 .linear-gradient-container,
 app-login {
   display: flex;
-  height: 100%;
   flex-direction: column;
   width: 100%;
   position: relative;
+  min-height: 100%;
   align-items: center;
   justify-content: center;
   background: #000;
@@ -126,8 +126,12 @@ app-login {
   }
 }
 .app-lottie {
-  position: absolute;
+  position: fixed;
   z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 0;
 }
 .login-inner-form {
   max-width: 396px;

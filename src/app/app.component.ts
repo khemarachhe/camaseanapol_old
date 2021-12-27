@@ -16,6 +16,9 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.auth.fetchCanActive(profile => {
+      if(profile){
+        this.auth.fetchUserEnv()
+      }
       this.loading = false;
     })
   }
