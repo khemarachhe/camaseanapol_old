@@ -672,3 +672,12 @@ export const DISCOUNT_POLICY_STUDENT_OBJ = {
   old: { key: 2, text: 'Old' },
   new: { key: 3, text: 'New' },
 }
+
+
+export const PHOTO_LIB = {
+  EMPTY: 'https://firebasestorage.googleapis.com/v0/b/sysanotta.appspot.com/o/no_image.svg?alt=media&token=f25af902-6c62-47e6-bdf3-48e3b0c6fe8c',
+  EMPTY_PHOTO: 'https://firebasestorage.googleapis.com/v0/b/ecpp-auxswot.appspot.com/o/photo%2Fempty_image.jpeg?alt=media&token=53a1095a-e2f4-48e7-930f-ded6be1eecc8',
+  EMPTY_AVATAR:'https://firebasestorage.googleapis.com/v0/b/school-link-bb0e9.appspot.com/o/avatar_chat%2Fno_avatar.jpeg?alt=media&token=d1254692-33c5-41d4-80a1-d1f6040c217c',
+  EMPTY_COVER:'/src/assets/images/GDI-Doc-Cover-2.jpg'
+}
+export type ImageSizeType = '200' | '400' | '680' | '720' | '1024' | '1280' | '1920'

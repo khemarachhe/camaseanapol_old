@@ -1,22 +1,89 @@
 .check-in-card-wrapper {
+  flex: 1;
   .check-in-card-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-gap: 10px;
+    grid-gap: 24px;
     padding: 24px;
-    max-width: 1200px;
+    // max-width: 1200px;
     margin: 0 auto;
+    height: 100%;
     .check-in-card {
         // box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
         transition: all 0.3s cubic-bezier(0, 0, 0.5, 1);
         backdrop-filter: saturate(180%) blur(20px);
-        background-color: rgba(0, 0, 0, 0.62);
+        background-color: rgba($color: #000, $alpha: 0.63);
+        
         border-radius: 40px;
-        min-height: 820px;
+        min-height: calc(100% / 2);
         color: #fff;
         box-shadow: 4px 12px 40px 6px rgb(0 0 0 / 9%);
-        padding:30px 24px;
-        background-color: #fff;
+        padding:30px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        .check-in-card-content{
+          display: flex;
+          .img-cbox{
+            width: 188px;
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 188px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            img{
+              width: 100%;
+            }
+          }
+          .info-box{
+            padding: 16px;
+            .name{
+              font-size: 56px;
+              font-weight: 700;
+            }
+            .email{
+              font-size: 17px;
+              line-height: 1.23536;
+              font-weight: 700;
+              letter-spacing: -.022em;
+            }
+          }
+        }
+        .rows{
+          display: flex;
+          align-items: center;
+          .flex1{
+            flex: 1;
+          }
+        }
+
+        // &.check-in-card-1{
+        //   background: -webkit-radial-gradient(5% 5%, ellipse, #7bcf6a 0%, rgba(123,207,106,0) 75%),-webkit-radial-gradient(95% 5%, ellipse, #aec154 0%, rgba(174,193,84,0) 75%),-webkit-radial-gradient(95% 95%, ellipse, #68a9bb 0%, rgba(104,169,187,0) 75%),-webkit-radial-gradient(5% 95%, ellipse, #5fc28a 0%, rgba(95,194,138,0) 75%);
+        //   background: radial-gradient(ellipse at 5% 5%, #7bcf6a 0%, rgba(123,207,106,0) 75%),radial-gradient(ellipse at 95% 5%, #aec154 0%, rgba(174,193,84,0) 75%),radial-gradient(ellipse at 95% 95%, #68a9bb 0%, rgba(104,169,187,0) 75%),radial-gradient(ellipse at 5% 95%, #5fc28a 0%, rgba(95,194,138,0) 75%);
+        //   -webkit-filter: saturate(1.2);
+        //   filter: saturate(1.2);
+        //   color: #fff;
+        //   opacity: 1;
+        // }
+
+        // &.check-in-card-2{
+        //   background-color: #fff;
+        // }
+
+        // &.check-in-card-3{
+        //   background-color: #D9D6CC;
+        // }
+
+        // &.check-in-card-4{
+        //   background: -webkit-radial-gradient(5% 5%, ellipse, #f0acad 0%, rgba(240,172,173,0) 75%),-webkit-radial-gradient(95% 5%, ellipse, #f8ae4b 0%, rgba(248,174,75,0) 75%),-webkit-radial-gradient(95% 95%, ellipse, #dbb048 -15%, rgba(219,176,72,0) 75%),-webkit-radial-gradient(5% 95%, ellipse, #c284e9 50%, rgba(194,132,233,0) 75%);
+        //   background: radial-gradient(ellipse at 5% 5%, #f0acad 0%, rgba(240,172,173,0) 75%),radial-gradient(ellipse at 95% 5%, #f8ae4b 0%, rgba(248,174,75,0) 75%),radial-gradient(ellipse at 95% 95%, #dbb048 -15%, rgba(219,176,72,0) 75%),radial-gradient(ellipse at 5% 95%, #c284e9 50%, rgba(194,132,233,0) 75%);
+        //   -webkit-filter: saturate(1.3);
+        //   filter: saturate(1.3);
+        //   color: #fff;
+        // }
+
     }
   }
 }

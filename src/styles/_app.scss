@@ -51,12 +51,18 @@
   }
 }
 .app-form{
-  display: grid;
-  grid-template-columns: auto auto auto auto;
+  // display: grid;
+  // grid-template-columns: auto auto auto auto;
+  // grid-gap: 20px;
+  // padding: 10px;
+  // width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   grid-gap: 20px;
-  padding: 10px;
-  
+
   width: 100%;
+  padding: 10px;
   .form-card{
     display: flex;
     flex-direction: column;
@@ -128,7 +134,7 @@
     transform: translateX(-50%);
     top: -3000px;
     z-index: -3;
-  } 
+  }
   .firesite__bg--accent>svg {
     left: calc(50% + 470px);
     position: absolute;
@@ -153,9 +159,10 @@
   }
   .smbtn{
     background-color: $primary;
-    border-radius: 20px;
+    border-radius: 30px;
     color: #fff;
     min-width: 76px;
+    padding: 4px;
   }
 }
 .app-center{
@@ -268,5 +275,22 @@
 .form-group{
   .mat-form-field{
     width: 100%;
+  }
+}
+
+.check-in-container{
+  justify-content: flex-start;
+  height: 100%;
+}
+
+
+.close-abs-button{
+  position: fixed;
+  z-index: 3;
+  top: 30px;
+  left: 30px;
+  .mat-icon-button{
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
   }
 }

@@ -1,0 +1,7 @@
+@media screen and (max-height: 720px) {
+  .auth-container-wrapper,
+  .linear-gradient-container,
+  app-login {
+    justify-content: flex-start;
+  }
+}

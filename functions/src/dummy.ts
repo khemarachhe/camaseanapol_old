@@ -1,3 +1,6 @@
+export const CONFIG = {
+    eKey: "123456$#@$^@1ERF",
+}
 export const SCAN_CARD_TYPE = {
     students: { key: 1, name: 'Students', kh_name: 'សិស្ស' },
     lectures: { key: 2, name: 'Lectures', kh_name: 'សាស្ត្រាចារ្យ' },

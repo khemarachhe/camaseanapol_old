@@ -1,5 +1,28 @@
-<form [formGroup]="form" class="page-wrapper" #printsection (click)="clickToPrint(printsection)">
-  <div class="page-container">
+<form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection>
+
+  <div class="close-abs-button">
+    <button mat-icon-button [routerLink]="['/']">
+      <mat-icon class="mat-18">clear</mat-icon>
+    </button>
+  </div>
+
+  <div class="firesite__bg--container">
+    <div class="firesite__bg--top">
+      <svg width="5494" height="5614" viewBox="0 0 5494 5614" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path opacity=".5"
+          d="M5134.73 3946.02c-44.22 489.57-1391.4 1154.88-2007.46 1023.73-616.06-131.15-1802.35-1281.82-1715.71-1816.35 86.63-534.52 1590.06-956.61 2142.86-819.11 552.81 137.51 1624.54 1122.17 1580.31 1611.73z"
+          fill="#607D8B" fill-opacity=".12"></path>
+        <path
+          d="M3897.07 3349.92c-353.17 337.39-2360.09 1092.15-2893.89 582.57-533.796-509.58-146.734-2480.36 447.6-2917.86 594.33-437.508 2647.89 33.35 2918.99 439.62 271.11 406.26-119.52 1558.28-472.7 1895.67z"
+          fill="#0f72c5"></path>
+        <path opacity=".5" fill-rule="evenodd" clip-rule="evenodd"
+          d="M1887.06 4085.96c783.09-91.81 1772.02-508.68 2010.01-736.04 127.79-122.08 260.49-350.81 364.96-612.27-252.59-200.67-512.44-354.81-707.61-403.36-552.8-137.51-2056.23 284.59-2142.86 819.11-38.44 237.18 173.73 595.66 475.5 932.56z"
+          fill="#185ABC"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="page-container form-page-container">
     <div class="header-box-container">
       <h1 class="title">40<sup>th</sup> ASEANPOL CONFERENCE</h1>
       <p class="date">01<sup>st</sup> - 01<sup>th</sup> March 2022</p>
@@ -19,7 +42,7 @@
 
     <div class="section-container">
       <h1 class="section-title">1. Head of Delegation (HOD)</h1>
-      <button class="enbutton primary m-r16" [disabled]="!form?.valid" (click)="_save(form?.value)">OK</button>
+
       <div class="section-content">
         <div class="blocks-container">
           <div class="leftside-container">
@@ -92,9 +115,22 @@
             </div>
           </div>
           <div class="rightside-container">
-            <div class="photo-container">
-              <p class="main">Photo</p>
-              <p class="sub-main">(PASSPORT SIZE)</p>
+            <div class="photo-container" (click)="photoFile.click()">
+              <ng-container *ngIf="URL">
+                <img [src]="URL" />
+              </ng-container>
+              <ng-container *ngIf="!URL">
+                <p class="main">Photo</p>
+                <p class="sub-main">(PASSPORT SIZE)</p>
+              </ng-container>
+              <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
+
+              <div (click)="photoFile.click()" class="change-profile">
+                <mat-icon class="mat-icon" role="img">
+                  photo_camera
+                </mat-icon>
+              </div>
+
             </div>
           </div>
         </div>
@@ -140,36 +176,82 @@
             <div class="field-container" style="border-bottom: 0px;">
               <label class="label subfield-title">Flight Details</label>
 
-              <table class="table-0">
-                <tr>
-                  <td>Date Time of Arrival</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter time of arrival">
-                  </td>
-                  <td>Flight No.</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter flight no.">
-                  </td>
-                  <td>Airline</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter airline's name">
-                  </td>
-                </tr>
-                <tr>
-                  <td>Date Time of Departure</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter time of Departure">
-                  </td>
-                  <td>Flight No.</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter flight no.">
-                  </td>
-                  <td>Airline</td>
-                  <td class="td-input">
-                    <input type="text" placeholder="enter airline's name">
-                  </td>
-                </tr>
-              </table>
+              <div class="table-0-unresponsive-container">
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Arrival</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of arrival">
+                    </td>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Date Time of Departure</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of Departure">
+                    </td>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <div class="table-0-responsive-container">
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Arrival</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of arrival">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+
+                <table class="table-0">
+                  <tr>
+                    <td>Date Time of Departure</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter time of Departure">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Flight No.</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter flight no.">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Airline</td>
+                    <td class="td-input">
+                      <input type="text" placeholder="enter airline's name">
+                    </td>
+                  </tr>
+                </table>
+              </div>
 
               <div class="label-input-container">
                 <label class="label">Others (please specify):</label>
@@ -193,7 +275,7 @@
                 <div class="label-checkbox-container">
                   <input type="checkbox">
                   <span>Others (please specify):</span>
-                  <input placeholder="enter your options">
+                  <input type="text" placeholder="enter your options">
                 </div>
               </div>
             </div>
@@ -378,6 +460,12 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="form-action-submit">
+      <div class="page-action-container">
+        <button mat-button [disabled]="!form?.valid" (click)="_save(form?.value)" class="smbtn">Save</button>
       </div>
     </div>
   </div>
