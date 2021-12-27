@@ -17,13 +17,13 @@
                   </p>
             </div>
             <div class="app-form">
-                <a [routerLink]="['/head-of-delegation']" class="form-card">
-                    <h4>Head of Delegation (HOD)</h4>
+                <a *ngFor="let item of formTypeArray" (click)="onLink(item)" class="form-card">
+                    <h4>{{item?.text}}</h4>
                     <div class="rows">
-                        <span class="material-icons">add_circle</span>
+                        <span class="material-icons">{{item?.icon}}</span>
                     </div>
                 </a>
-                <a [routerLink]="['/deputy-head-of-delegation']" class="form-card">
+                <!-- <a [routerLink]="['/deputy-head-of-delegation']" class="form-card">
                     <h4>Deputy Head of Delegation (DHOD)</h4>
                     <div class="rows">
                         <span class="material-icons">add_circle</span>
@@ -40,7 +40,7 @@
                     <div class="rows">
                         <span class="material-icons">add_circle</span>
                     </div>
-                </a>
+                </a> -->
             </div>
         </div>
         

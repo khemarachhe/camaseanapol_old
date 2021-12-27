@@ -8,10 +8,10 @@ import { HomeComponent } from './home/home.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'head-of-delegation', component: HeadOfDelegationFormComponent },
-  { path: 'deputy-head-of-delegation', component: DeputyHeadOfDelegationFormComponent },
-  { path: 'delegates', component: DelegatesFormComponent },
-  { path: 'golfer', component: GolferFormComponent },
+  { path: 'head-of-delegation/:id', component: HeadOfDelegationFormComponent },
+  { path: 'deputy-head-of-delegation/:id', component: DeputyHeadOfDelegationFormComponent },
+  { path: 'delegates/:id', component: DelegatesFormComponent },
+  { path: 'golfer/:id', component: GolferFormComponent },
 ];
 
 @NgModule({

@@ -1,4 +1,4 @@
-<div class="page-wrapper" #printsection (click)="clickToPrint(printsection)">
+<form [formGroup]="form" class="page-wrapper" #printsection (click)="clickToPrint(printsection)">
   <div class="page-container">
     <div class="header-box-container">
       <h1 class="title">40<sup>th</sup> ASEANPOL CONFERENCE</h1>
@@ -11,44 +11,47 @@
       <div class="form-desription-container">
         <p>
           This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via email to
-          <a href="mailto:aseanapol40cam@gmail.com">aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
+          <a href="mailto:aseanapol40cam@gmail.com">aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February
+          2022.
         </p>
       </div>
     </div>
 
     <div class="section-container">
       <h1 class="section-title">1. Head of Delegation (HOD)</h1>
+      <button class="enbutton primary m-r16" [disabled]="!form?.valid" (click)="_save(form?.value)">OK</button>
       <div class="section-content">
         <div class="blocks-container">
           <div class="leftside-container">
             <div class="field-container field-container-0">
               <label class="label">Salutation/Title:</label>
-              <input class="value-input" placeholder="enter salutation">
+              <input class="value-input" placeholder="Enter salutation" formControlName="title">
             </div>
 
             <div class="field-container field-container-0">
               <label class="label">Full Name:</label>
-              <input class="value-input" placeholder="enter full name">
+              <input class="value-input" placeholder="Enter full name" formControlName="full_name">
             </div>
 
             <div class="field-container field-container-0">
               <label class="label">Designation:</label>
-              <input class="value-input" placeholder="enter designation">
+              <input class="value-input" placeholder="Enter designation" formControlName="designation">
             </div>
 
             <div class="field-container field-container-0">
               <label class="label">Rank:</label>
-              <input class="value-input" placeholder="enter rank">
+              <input class="value-input" placeholder="Enter rank" formControlName="rank">
             </div>
 
             <div class="field-container field-container-0">
               <label class="label">Gender:</label>
-              <input class="value-input" placeholder="enter gender">
+              <input class="value-input" placeholder="Enter gender" formControlName="gender">
             </div>
 
             <div class="field-container field-container-0">
               <label class="label">Preferred Name on Identification Pass:</label>
-              <input class="value-input" placeholder="enter preferred name">
+              <input class="value-input" placeholder="Enter preferred name"
+                formControlName="name_on_identification_pass">
             </div>
 
             <div class="field-container">
@@ -57,32 +60,33 @@
               <div class="subfields-container">
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Organization:</label>
-                  <input class="subfield-value-input" placeholder="enter organization">
+                  <input class="subfield-value-input" placeholder="Enter organization" formControlName="organization">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Address of Organization:</label>
-                  <input class="subfield-value-input" placeholder="enter address">
+                  <input class="subfield-value-input" placeholder="Enter address"
+                    formControlName="organization_address">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Telephone No.:</label>
-                  <input class="subfield-value-input" placeholder="enter telephone">
+                  <input class="subfield-value-input" placeholder="Enter telephone" formControlName="telephone_no">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Mobile No.:</label>
-                  <input class="subfield-value-input" placeholder="enter mobile">
+                  <input class="subfield-value-input" placeholder="Enter mobile" formControlName="mobile_no">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Fax No.:</label>
-                  <input class="subfield-value-input" placeholder="enter fax">
+                  <input class="subfield-value-input" placeholder="Enter fax" formControlName="fax_no">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Email No.:</label>
-                  <input class="subfield-value-input" placeholder="enter email">
+                  <input class="subfield-value-input" placeholder="Enter email" formControlName="email">
                 </div>
               </div>
             </div>
@@ -103,22 +107,23 @@
               <div class="subfields-container">
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Passport No.:</label>
-                  <input class="subfield-value-input" placeholder="enter passport no.">
+                  <input class="subfield-value-input" placeholder="Enter passport no." formControlName="passport_no">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Place of Issue:</label>
-                  <input class="subfield-value-input" placeholder="enter place of issue">
+                  <input class="subfield-value-input" placeholder="Enter place of issue"
+                    formControlName="passport_place_of_issue">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Issue:</label>
-                  <input class="subfield-value-input" placeholder="enter date of issue">
+                  <input class="subfield-value-input" placeholder="Enter date of issue">
                 </div>
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Expiry:</label>
-                  <input class="subfield-value-input" placeholder="enter date of expiry">
+                  <input class="subfield-value-input" placeholder="Enter date of expiry">
                 </div>
               </div>
             </div>
@@ -248,7 +253,8 @@
                       <input class="input-dotted">
                       <h4>cm</h4>
                     </div>
-                    <p>Measure from one side of the button hole to the other size under the armpit of shirt widest part</p>
+                    <p>Measure from one side of the button hole to the other size under the armpit of shirt widest part
+                    </p>
                   </div>
 
                   <div class="detail-container">
@@ -293,7 +299,8 @@
                       <input class="input-dotted">
                       <h4>cm</h4>
                     </div>
-                    <p>Measure from one side seam to another side seam between the middle of vertical line connecting top and bottom of sleeve armpit</p>
+                    <p>Measure from one side seam to another side seam between the middle of vertical line connecting
+                      top and bottom of sleeve armpit</p>
                   </div>
                 </div>
               </div>
@@ -374,4 +381,4 @@
       </div>
     </div>
   </div>
-</div>
+</form>

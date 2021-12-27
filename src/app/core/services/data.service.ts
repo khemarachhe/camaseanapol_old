@@ -28,4 +28,21 @@ export class DataService {
   displayFn(user: any): string {
     return user && user.name ? user.name : '';
   }
+
+  batch() {
+    return this.db.firestore.batch();
+  }
+
+  firestore() {
+    return this.db.firestore;
+  }
+
+  dbRef() {
+    return this.db;
+  }
+
+  createId() {
+    return this.db.createId();
+  }
+  
 }
