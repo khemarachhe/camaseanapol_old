@@ -7,6 +7,9 @@ import { GolferFormComponent } from './golfer-form/golfer-form.component';
 import { HeadOfDelegationFormComponent } from './head-of-delegation-form/head-of-delegation-form.component';
 import { DelegatesFormComponent } from './delegates-form/delegates-form.component';
 import { DeputyHeadOfDelegationFormComponent } from './deputy-head-of-delegation-form/deputy-head-of-delegation-form.component';
+import { CheckInComponent } from './check-in/check-in.component';
+import { AudienceCardComponent } from './audience-card/audience-card.component';
+import { SetupGateComponent } from './setup-gate/setup-gate.component';
 
 @NgModule({
   declarations: [
@@ -15,6 +18,9 @@ import { DeputyHeadOfDelegationFormComponent } from './deputy-head-of-delegation
     HeadOfDelegationFormComponent,
     DelegatesFormComponent,
     DeputyHeadOfDelegationFormComponent,
+    CheckInComponent,
+    AudienceCardComponent,
+    SetupGateComponent,
   ],
   imports: [
     CommonModule,
