@@ -56,7 +56,6 @@ export class AuthStore {
         if (_flag !== user?.uid) {
           const users = await lastValueFrom(this.ds.usersRef().doc(this.uid).get())
           this.profile = pushToObject(users) || null;
-          console.log(toJS(this.profile));
         }
       }
       this.loading = false;
