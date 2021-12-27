@@ -104,3 +104,175 @@
     }
   }
 }
+
+.form-page-container{
+  border-radius: 16px;
+  box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
+  background-color: #fff;
+}
+
+
+.firesite__bg--container {
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  .firesite__bg>svg {
+    left: calc(50% + 470px);
+    position: absolute;
+    top: 200px;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+  }
+  .firesite__bg--top>svg {
+    left: 1000px;
+    position: absolute;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    top: -3000px;
+    z-index: -3;
+  }
+  .firesite__bg--accent>svg {
+    left: calc(50% + 470px);
+    position: absolute;
+    top: 800px;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+  }
+}
+
+.form-action-submit{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
+  padding: 8px;
+
+  .page-action-container{
+    display: flex;
+    justify-content: flex-end;
+  }
+  .smbtn{
+    background-color: $primary;
+    border-radius: 20px;
+    color: #fff;
+    min-width: 76px;
+  }
+}
+.app-center{
+  &.mat-button{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    backdrop-filter: saturate(180%) blur(20px);
+    background-color: rgba(255,255,255,0.32);
+    .mat-icon{
+      color: #fff;
+    }
+  }
+}
+
+
+.cs-dialog-doc {
+  .mat-dialog-container {
+    box-shadow: $lightShadow;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .dialog-content-wrapper .mat-dialog-actions {
+    box-shadow: none;
+    &.dialog-options {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  .dialog-content-wrapper .dialog-header .mat-dialog-title {
+    font-family: $appFontTitle;
+    font-weight: 700;
+    font-size: 20px;
+  }
+}
+.dialog-content-wrapper {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+  form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .dialog-header {
+    border-bottom: 1px solid $lightBorder;
+    padding: 0 16px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    .mat-dialog-title {
+      margin: 0;
+      padding: 0;
+      font-family: $font;
+      font-size: 17px;
+      font-weight: 600;
+      flex: 1;
+    }
+  }
+  .mat-dialog-content {
+    padding: 16px;
+    margin: 0;
+    flex: 1;
+    font-family: inherit;
+  }
+
+  .mat-dialog-actions {
+    padding: 5px 16px;
+    margin: 0;
+    border-top: solid 1px $lightBorder;
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+  }
+}
+.cdk-overlay-dark-backdrop {
+  background: rgba(244, 244, 244, 0.5);
+}
+
+
+.cs-dialog-wrapper {
+  .mat-dialog-container {
+    padding: 0;
+    position: relative;
+    border-radius: 16px;
+
+    .mat-dialog-content {
+      max-height: unset;
+      flex: 1;
+    }
+  }
+}
+
+.submit-btn {
+  &.mat-button {
+    border: 1px solid $primary;
+    border-radius: 20px;
+    background-color: $primary;
+    color: $light;
+    text-decoration: none;
+    font-family: $font;
+    font-weight: 500;
+  }
+}
+
+.form-group{
+  .mat-form-field{
+    width: 100%;
+  }
+}

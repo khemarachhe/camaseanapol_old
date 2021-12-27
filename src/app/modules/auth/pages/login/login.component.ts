@@ -24,7 +24,7 @@ export class LoginComponent implements OnInit {
   @ViewChild('code6') code6: ElementRef;
 
   options: AnimationOptions = {
-    path: 'https://assets2.lottiefiles.com/packages/lf20_ce4kkksv.json',
+    path: '../../../../../assets/bgsty.json',
   };
 
   form: FormGroup;
