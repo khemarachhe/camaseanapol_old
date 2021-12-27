@@ -98,3 +98,116 @@
     }
   }
 }
+
+.app-center{
+  &.mat-button{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    backdrop-filter: saturate(180%) blur(20px);
+    background-color: rgba(255,255,255,0.32);
+    .mat-icon{
+      color: #fff;
+    }
+  }
+}
+
+
+.cs-dialog-doc {
+  .mat-dialog-container {
+    box-shadow: $lightShadow;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .dialog-content-wrapper .mat-dialog-actions {
+    box-shadow: none;
+    &.dialog-options {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  .dialog-content-wrapper .dialog-header .mat-dialog-title {
+    font-family: $appFontTitle;
+    font-weight: 700;
+    font-size: 20px;
+  }
+}
+.dialog-content-wrapper {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+  form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .dialog-header {
+    border-bottom: 1px solid $lightBorder;
+    padding: 0 16px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    .mat-dialog-title {
+      margin: 0;
+      padding: 0;
+      font-family: $font;
+      font-size: 17px;
+      font-weight: 600;
+      flex: 1;
+    }
+  }
+  .mat-dialog-content {
+    padding: 16px;
+    margin: 0;
+    flex: 1;
+    font-family: inherit;
+  }
+
+  .mat-dialog-actions {
+    padding: 5px 16px;
+    margin: 0;
+    border-top: solid 1px $lightBorder;
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+  }
+}
+.cdk-overlay-dark-backdrop {
+  background: rgba(244, 244, 244, 0.5);
+}
+
+
+.cs-dialog-wrapper {
+  .mat-dialog-container {
+    padding: 0;
+    position: relative;
+    border-radius: 16px;
+
+    .mat-dialog-content {
+      max-height: unset;
+      flex: 1;
+    }
+  }
+}
+
+.submit-btn {
+  &.mat-button {
+    border: 1px solid $primary;
+    border-radius: 20px;
+    background-color: $primary;
+    color: $light;
+    text-decoration: none;
+    font-family: $font;
+    font-weight: 500;
+  }
+}
+
+.form-group{
+  .mat-form-field{
+    width: 100%;
+  }
+}

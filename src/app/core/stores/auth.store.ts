@@ -1,11 +1,11 @@
 import { Router } from '@angular/router';
-import { observable, action, computed, } from 'mobx';
+import { observable, action, computed, toJS, } from 'mobx';
 import { Injectable, NgZone } from '@angular/core';
 import { AuthService } from '../services/auth.service';
 import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector';
 import { DataService } from '../services/data.service';
 import { lastValueFrom, Subscription } from 'rxjs';
-import { pushToArray } from 'src/app/services/mapping.service';
+import { pushToArray, pushToObject } from 'src/app/services/mapping.service';
 import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
@@ -49,17 +49,15 @@ export class AuthStore {
       this.loading = true;
       this.user = user || null;
       this.uid = user?.uid || null;
-      console.log('user', user);
       if (user) {
         this.presence.getPresence(this.uid).subscribe((doc: any) => {
           this.serverDateTime = new Date(doc.timestamp)
         })
-      } else {
-        localStorage.removeItem('user')
-        this.router.navigate(['/login'])
-      }
-      if (user && _flag !== user?.uid) {
-        await this.fetchUserEnv()
+        if (_flag !== user?.uid) {
+          const users = await lastValueFrom(this.ds.usersRef().doc(this.uid).get())
+          this.profile = pushToObject(users) || null;
+          console.log(toJS(this.profile));
+        }
       }
       this.loading = false;
       _flag = user ? user.uid : null;
@@ -67,9 +65,13 @@ export class AuthStore {
     })
   }
 
+  @observable fetchUserEnvRef: Subscription = null;
   @action
-  fetchUserEnv = async () => {
-
+  fetchUserEnv = () => {
+    this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
+    this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(doc => {
+      this.profile = doc;
+    })
   }
 
   @action
@@ -124,7 +126,8 @@ export class AuthStore {
   }
 
   @action
-  signOut=()=> {
+  signOut = () => {
+    this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
     return this.auth.signOut()
   }
 
