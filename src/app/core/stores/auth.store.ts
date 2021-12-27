@@ -50,7 +50,6 @@ export class AuthStore {
       this.user = user || null;
       this.uid = user?.uid || null;
       console.log('user', user);
-
       if (user) {
         this.presence.getPresence(this.uid).subscribe((doc: any) => {
           this.serverDateTime = new Date(doc.timestamp)
