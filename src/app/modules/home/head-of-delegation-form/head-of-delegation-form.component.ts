@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService, AuthStore } from 'src/app/core';
-import { formType, recordStatus } from 'src/app/core/dummys/status';
+import { formType, PHOTO_LIB, recordStatus } from 'src/app/core/dummys/status';
 import { IHeadOfDelegationForm } from 'src/app/core/interfaces/user';
 import { ConvertService } from 'src/app/core/services/convert.service';
 import { DataService } from 'src/app/core/services/data.service';
 import { FormStore } from 'src/app/core/stores/form.store';
+import { FireStorageService } from 'src/app/services/fireStorage.service';
 import { PrintService } from 'src/app/services/print.service';
 
 @Component({
@@ -52,6 +53,10 @@ export class HeadOfDelegationFormComponent implements OnInit {
   ITEM;
   id;
   formType = formType.form1;
+  SELECTED_PHOTO: any = null;
+  URL: any = null;
+  @ViewChild('photoFile') photoFile: ElementRef;
+
   constructor(
     private printService: PrintService,
     public auth: AuthStore,
@@ -60,6 +65,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
     public store: FormStore,
     private snackBar: MatSnackBar,
     private route: ActivatedRoute,
+    public storage: FireStorageService,
   ) { }
 
   ngOnInit(): void {
@@ -76,7 +82,8 @@ export class HeadOfDelegationFormComponent implements OnInit {
             const { title, full_name, designation, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
               arrival_date, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_flight_no, departure_date_airline, flight_other,
-              meals_provide, meals_other
+              meals_provide, meals_other,
+              photo
             } = this.ITEM
 
             this.form.patchValue({
@@ -85,10 +92,26 @@ export class HeadOfDelegationFormComponent implements OnInit {
               arrival_date, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_flight_no, departure_date_airline, flight_other,
               meals_provide, meals_other
             })
+
+            if(photo){
+              this.URL = photo?.downloadUrl;
+            }
           }
         })
       }
     })
+  }
+
+  onSelectedFile(event) {
+    if (event && event.target.files.length > 0) {
+      this.SELECTED_PHOTO = event.target.files[0];
+      const reader = new FileReader();
+      reader.readAsDataURL(event.target.files[0]);
+      reader.onload = (event) => {
+        this.URL = event.target.result;
+      }
+      this.photoFile.nativeElement.value = "";
+    }
   }
 
   buildForm(): void {
@@ -162,7 +185,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
     // this.printService.print(item, "a4")
   }
 
-  _save(f: any) {
+  async _save(f: any) {
     if (this.form.valid) {
       this.form.disable();
       const { title, full_name, designation, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -172,6 +195,9 @@ export class HeadOfDelegationFormComponent implements OnInit {
       } = f
 
       const { uid } = this.auth
+
+
+    
       const item: IHeadOfDelegationForm = {
         key: this.ITEM ? this.ITEM.key : this.db.createId(),
 
@@ -216,7 +242,17 @@ export class HeadOfDelegationFormComponent implements OnInit {
         meals_provide,
         meals_other,
 
+        photo:this.ITEM?this.ITEM.photo:null,
+
       };
+
+      if (this.SELECTED_PHOTO) {
+        if (item?.photo) {
+          await this.storage.deleteFile(item?.photo);
+        }
+        const file = await this.storage.upload([this.SELECTED_PHOTO])
+        item.photo = file[0]
+      }
 
       this.store.addForm1(item, (success, error) => {
         if (success) {
