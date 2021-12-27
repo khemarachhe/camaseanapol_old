@@ -20,7 +20,7 @@ export class HomeComponent implements OnInit {
 
   formTypeArray = formTypeArray
   constructor(
-    private auth: AuthStore,
+    public auth: AuthStore,
     private router: Router,
     private store: FormStore,
     private dialog: MatDialog,
