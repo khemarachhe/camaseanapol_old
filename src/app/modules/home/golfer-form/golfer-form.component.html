@@ -1,4 +1,11 @@
 <div class="page-wrapper " style="padding: 30px; padding-bottom: 70px;" #printsection (click)="clickToPrint(printsection)">
+
+  <div class="close-abs-button">
+    <button mat-icon-button [routerLink]="['/']">
+        <mat-icon class="mat-18">clear</mat-icon>
+    </button>
+  </div>
+
   <div class="firesite__bg--container">
     <!-- <div class="firesite__bg firesite__bg--desktop" aria-hidden="true">
       <svg width="5095" height="9798" viewBox="0 0 5095 9798" fill="none" xmlns="http://www.w3.org/2000/svg">

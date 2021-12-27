@@ -1,38 +1,33 @@
-<div class="linear-gradient-container">
+<div class="linear-gradient-container check-in-container">
     <ng-lottie class="app-lottie" [options]="options"></ng-lottie>
     <div class="apps-container" >
         <div class="app-container">
-            <div class="header-box-container">
+            <div class="header-box-container" style="padding-top: 44px;">
                 <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
                 <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
                 <p class="location">Phnom Penh, Cambodia</p>
             </div>
         </div>
         <div class="check-in-card-wrapper">
-            <div class="check-in-card-container">
-                <a class="check-in-card">
-                    <h4>Head of Delegation (HOD)</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
+            <div class="check-in-card-container">    
+                <a class="check-in-card" [ngClass]="'check-in-card-' + (i+1)" *ngFor="let item of [1,1,1,1]; let i = index">
+                    <h4>ASEANAPOL</h4>
+                    <div class="check-in-card-content">
+                        <div class="img-cbox">
+                            <img src="https://firebasestorage.googleapis.com/v0/b/sysanotta.appspot.com/o/no_image.svg?alt=media&token=f25af902-6c62-47e6-bdf3-48e3b0c6fe8c" alt="">
+                        </div>
+                        <div class="info-box">
+                            <h3 class="name">En Sophearak</h3>
+                            <p>Land officer manager</p>
+                            <p class="email">Organization: Help Care for Rescued Animals in Cambodia</p>
+                            <p class="email">Email: ensophearak@gmail.com</p>
+
+                        </div>
                     </div>
-                </a>
-                <a class="check-in-card">
-                    <h4>Head of Delegation (HOD)</h4>
-                    <div class="rows">
+                    <!-- <div class="rows">
+                        <div class="flex1"></div>
                         <span class="material-icons">add_circle</span>
-                    </div>
-                </a>
-                <a class="check-in-card">
-                    <h4>Head of Delegation (HOD)</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
-                    </div>
-                </a>
-                <a class="check-in-card">
-                    <h4>Head of Delegation (HOD)</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
-                    </div>
+                    </div> -->
                 </a>
             </div>
         </div>   

@@ -153,9 +153,10 @@
   }
   .smbtn{
     background-color: $primary;
-    border-radius: 20px;
+    border-radius: 30px;
     color: #fff;
     min-width: 76px;
+    padding: 4px;
   }
 }
 .app-center{
@@ -268,5 +269,24 @@
 .form-group{
   .mat-form-field{
     width: 100%;
+  }
+}
+
+
+
+.check-in-container{
+  justify-content: flex-start;
+  height: 100%;
+}
+
+
+.close-abs-button{
+  position: fixed;
+  z-index: 3;
+  top: 30px;
+  left: 30px;
+  .mat-icon-button{
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
   }
 }
