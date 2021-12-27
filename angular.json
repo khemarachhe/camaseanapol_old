@@ -66,6 +66,7 @@
             ],
             "scripts": [
               "./node_modules/jquery/dist/jquery.min.js",
+              "../node_modules/crypto-js/crypto-js.js",
               "src/print.js"
             ],
             "serviceWorker": true,

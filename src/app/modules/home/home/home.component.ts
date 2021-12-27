@@ -6,6 +6,7 @@ import { formTypeArray } from 'src/app/core/dummys/status';
 import { FormStore } from 'src/app/core/stores/form.store';
 import { MatDialog } from '@angular/material/dialog';
 import { SetupGateComponent } from '../setup-gate/setup-gate.component';
+import { EncrDecrService } from 'src/app/core/services/encr-decr.service';
 
 @Component({
   selector: 'app-home',
@@ -24,9 +25,17 @@ export class HomeComponent implements OnInit {
     private router: Router,
     private store: FormStore,
     private dialog: MatDialog,
+    private EncrDecr: EncrDecrService
   ) { }
 
   ngOnInit(): void {
+
+    var encrypted = this.EncrDecr.set('123456$#@$^@1ERF', 'password@123456777');
+    var decrypted = this.EncrDecr.get('123456$#@$^@1ERF', encrypted);
+
+    console.log('Encrypted :' + encrypted);
+    console.log('Decrypted :' + decrypted);
+
   }
 
   _onSignOut = () => {
