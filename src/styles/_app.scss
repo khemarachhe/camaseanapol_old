@@ -289,8 +289,177 @@
   z-index: 3;
   top: 30px;
   left: 30px;
+
+  &.b-close{
+        position: absolute;
+        z-index: 3;
+        top: 10px;
+        right: 15px;
+  }
   .mat-icon-button{
     background-color: #fff;
     box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
   }
+}
+
+.btn-close{
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 15px;
+
+  .mat-icon-button{
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
+  }
+}
+
+.btn-close-profile{
+  position: absolute;
+  z-index: 3;
+  top: 30px;
+  right: 35px;
+
+  .mat-icon-button{
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
+  }
+}
+
+mat-select {
+  &.c-select {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    padding: 6px;
+    font-family: $googleFont;
+    font-weight: 500;
+    width: 100%; 
+    border: none;
+    border-bottom: 1px solid #333;
+    border-bottom-style: dotted;
+    
+    &.md-select-items {
+      min-width: 160px;
+      width: unset;
+      text-align: left;
+    }
+    
+  }
+}
+
+mat-option{
+  .mat-option-text{
+    text-align: center !important; 
+  }
+}
+
+.autocomplete{
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    padding: 6px;
+    margin-left: 10px;
+    font-family: $googleFont;
+    font-weight: 500;
+    width: 80%; 
+    border: none;
+    border-bottom: 1px solid #333;
+    border-bottom-style: dotted;
+}
+
+.input-date{
+  flex: 1;
+  margin-left: 10px;
+  background-color: #fff;
+  border: none;
+  border-bottom: 1px dotted #333;
+  font-size: 14px;
+  line-height: 20px;
+  outline: 0;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  color: rgba(0,0,0,.9);
+  width: 80%;
+  font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;
+  border-radius: 3px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.td-input{
+
+  .input-flight{
+    display: flex;
+    width: 100%;
+
+    .input-r{
+      position: relative;
+      display: flex;
+      width: 50%;
+      .mat-datepicker-toggle {
+        position: absolute;
+        right: 0;
+        background-color: transparent;
+      }
+  
+      .input-date{
+        flex: 1;
+        margin-left: 10px;
+        background-color: #fff;
+        border: none;
+        // border: 1px solid #dedede !important;
+        font-size: 14px;
+        line-height: 20px;
+        outline: 0;
+        // padding: 9px 11px !important;
+        box-sizing: border-box;
+        color: rgba(0,0,0,.9);
+        width: 80%;
+        font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;
+        border-radius: 3px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+    }
+
+    .input-l{
+      position: relative;
+      display: flex;
+      width: 50%;
+      align-items: center;
+
+      h4{
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0px 0px 0 10px;
+      }
+      .hm{
+        width: 32% !important;
+        margin-left: 5%;
+        text-align: center;
+      }
+      .hm::placeholder{
+        text-align: center;
+      }
+    }
+  }
+  
+}
+
+.subfield-container {
+  position: relative;
+  .mat-datepicker-toggle {
+    position: absolute;
+    right: 0;
+    background-color: transparent;
+  }
+}
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background, .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: $primary !important;
+}
+
+.mat-pseudo-checkbox-checked, .mat-pseudo-checkbox-indeterminate, .mat-accent .mat-pseudo-checkbox-checked, .mat-accent .mat-pseudo-checkbox-indeterminate{
+  background-color: $primary !important;
 }

@@ -58,4 +58,30 @@ export class FormStore {
     })
   }
 
+  removePhoto(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({
+      photo: null
+    }).then(()=>{
+      this.process = false
+      callback(true, null)
+    }).catch(error=>{
+      this.process = false
+      callback(false, error)
+    })
+  }
+
+  removePhotoCP(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({
+      photo_cp: null
+    }).then(()=>{
+      this.process = false
+      callback(true, null)
+    }).catch(error=>{
+      this.process = false
+      callback(false, error)
+    })
+  }
+
 }
