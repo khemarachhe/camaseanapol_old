@@ -1,4 +1,18 @@
 
+export const YesNo = [
+  { key: 1, text: 'Yes' },
+  { key: 2, text: 'No' },
+]
+
+export const SHIRT_SIZE = [
+  { key: 1, text: 'Extra Small' },
+  { key: 2, text: 'Small' },
+  { key: 3, text: 'Medium' },
+  { key: 4, text: 'Large' },
+  { key: 5, text: 'Extra Large' },
+  { key: 6, text: 'Double Extra Large' },
+]
+
 export const PROGRAM_PAYMENT = [
   { key: 1, text: 'Semester 1', kh_text: "ឆមាស ទី១" },
   { key: 2, text: 'Semester 2', kh_text: "ឆមាស ទី២" },
@@ -26,15 +40,15 @@ export const MONTHS_PERIOD = [
 export const formType = {
   form1: { key: 1, text: 'Head of Delegation (HOD)' },
   form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
-  form3: { key: 3, text: 'DELEGATES' },
-  form4: { key: 4, text: 'GOLFER' },
+  form3: { key: 3, text: 'Delegates' },
+  form4: { key: 4, text: 'Golfer' },
 }
 
 export const formTypeArray = [
-  { key: 1, text: 'Head of Delegation (HOD)', link: '/head-of-delegation', icon: 'add_circle' },
-  { key: 2, text: 'Deputy Head of Delegation (DHOD)', link: '/deputy-head-of-delegation', icon: 'add_circle' },
-  { key: 3, text: 'DELEGATES', link: '/delegates', icon: 'add_circle' },
-  { key: 4, text: 'GOLFER', link: '/golfer', icon: 'add_circle' },
+  { key: 1, text: 'Head of Delegation / Spouse (HOD)', link: '/head-of-delegation', icon: 'add_circle' },
+  { key: 2, text: 'Deputy Head of Delegation / Spouse (DHOD)', link: '/deputy-head-of-delegation', icon: 'add_circle' },
+  { key: 3, text: 'Delegates / Accompany', link: '/delegates', icon: 'add_circle' },
+  { key: 4, text: 'Golfer', link: '/golfer', icon: 'add_circle' },
 ]
 
 export const paymentType = {
@@ -677,7 +691,7 @@ export const DISCOUNT_POLICY_STUDENT_OBJ = {
 export const PHOTO_LIB = {
   EMPTY: 'https://firebasestorage.googleapis.com/v0/b/sysanotta.appspot.com/o/no_image.svg?alt=media&token=f25af902-6c62-47e6-bdf3-48e3b0c6fe8c',
   EMPTY_PHOTO: 'https://firebasestorage.googleapis.com/v0/b/ecpp-auxswot.appspot.com/o/photo%2Fempty_image.jpeg?alt=media&token=53a1095a-e2f4-48e7-930f-ded6be1eecc8',
-  EMPTY_AVATAR:'https://firebasestorage.googleapis.com/v0/b/school-link-bb0e9.appspot.com/o/avatar_chat%2Fno_avatar.jpeg?alt=media&token=d1254692-33c5-41d4-80a1-d1f6040c217c',
-  EMPTY_COVER:'/src/assets/images/GDI-Doc-Cover-2.jpg'
+  EMPTY_AVATAR: 'https://firebasestorage.googleapis.com/v0/b/school-link-bb0e9.appspot.com/o/avatar_chat%2Fno_avatar.jpeg?alt=media&token=d1254692-33c5-41d4-80a1-d1f6040c217c',
+  EMPTY_COVER: '/src/assets/images/GDI-Doc-Cover-2.jpg'
 }
 export type ImageSizeType = '200' | '400' | '680' | '720' | '1024' | '1280' | '1920'

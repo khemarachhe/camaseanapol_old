@@ -85,10 +85,18 @@
           padding: 20px;
           border-bottom: 1px solid $black;
 
+          &.pb{
+            padding-bottom: 60px;
+          }
+
           .label {
             font-size: 14px;
             font-weight: bold;
             font-family: $primary-font;
+
+            .fr{
+              color: #d50000;
+            }
           };
 
           .value-input, .subfield-value-input {
@@ -99,6 +107,7 @@
             margin-left: 10px;
             border-bottom: 1px solid $black;
             border-bottom-style: dotted;
+            text-align: center;
           }
 
           .subfield-title {
@@ -122,6 +131,9 @@
               .subfield-label {
                 font-size: 14px;
                 font-family: $primary-font;
+                .fr{
+                  color: #d50000;
+                }
               };
 
               &:first-child {
@@ -157,6 +169,7 @@
                 outline: none;
                 padding: 10px 0px;
                 border-bottom: 1px dotted $black;
+                text-align: center;
               }
             }
           }
@@ -263,6 +276,14 @@
           width: 100%;
           margin-top: 20px;
 
+          .d-meal{
+            display: flex;
+
+            section{
+              margin-top: 10px;
+            }
+          }
+
           .label-checkbox-container {
             margin-bottom: 8px;
 
@@ -282,6 +303,7 @@
               margin-left: 20px;
               border-bottom: 1px solid $black;
               border-bottom-style: dotted;
+              text-align: center;
             }
           }
         }
@@ -336,6 +358,7 @@
                   padding: 5px 0px;
                   margin: 0px 10px;
                   border-bottom: 1px dotted $black;
+                  text-align: center;
                 }
               }
             }
@@ -359,6 +382,7 @@
 
         display: flex;
         justify-content: flex-end;
+        position: relative;
 
         .photo-container {
           width: 300px;
@@ -375,6 +399,7 @@
           font-weight: bold;
           font-family: $primary-font;
           position: relative;
+          border-radius: 5px;
           .change-profile{
             position: absolute;
             bottom: 10px;
@@ -393,6 +418,7 @@
           }
           .main {
             font-size: 28px;
+            margin: 0px;
           }
 
           .sub-main {
@@ -402,10 +428,64 @@
 
         .attachement-file-container {
           width: 100%;
-          text-align: left;
+          text-align: center;
 
+          .photo-container {
+            border: 1px solid $black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+  
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            font-family: $primary-font;
+            position: relative;
+            border-radius: 5px;
+
+            width: auto;
+            padding-top: 20px;
+            max-height: 230px;
+            margin-left: 15px;
+
+            .change-profile{
+              position: absolute;
+              bottom: 10px;
+              left: -19px;
+              background-color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid $black;
+              padding: 6px;
+              border-radius: 100%;
+              cursor: pointer;
+            }
+            img{
+              max-width: 300px;
+              margin-bottom: 20px;
+            }
+            .main {
+              font-size: 28px;
+            }
+  
+            .sub-main {
+              font-size: 14px;
+            }
+          }
+          
           p {
             font-size: 14px;
+            font-weight: bold;
+            font-family: $primary-font;
+            margin: 0px;
+          }
+
+          .p-note{
+            margin: 3px 0px 8px 0;
+            color: #666;
+            font-size: 12px;
             font-weight: bold;
             font-family: $primary-font;
           }
@@ -493,6 +573,10 @@
               font-size: 10px;
               font-weight: bold;
               font-family: $primary-font;
+
+              .fr{
+                color: #d50000;
+              }
             };
 
             .value-input, .subfield-value-input {
@@ -522,6 +606,9 @@
                 .subfield-label {
                   font-size: 10px;
                   font-family: $primary-font;
+                  .fr{
+                    color: #d50000;
+                  }
                 };
 
                 &:first-child {

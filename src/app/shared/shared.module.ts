@@ -16,6 +16,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { LottieModule } from 'ngx-lottie';
 import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
+import { CheckedItemPipe } from './pipes/checked-item.pipe';
 
 const modules = [
   CommonModule,
@@ -38,6 +39,7 @@ const components = [
   AuthLayoutComponent,
   AppLayoutComponent,
   SpringboardComponent,
+  CheckedItemPipe,
 ];
 @NgModule({
   declarations: [
