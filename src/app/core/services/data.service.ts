@@ -195,6 +195,10 @@ export class DataService {
     return this.db.firestore;
   }
 
+  designationRef(ref?: QueryFn) {
+    return this.db.collection('designation', ref)
+  }
+
   dbRef() {
     return this.db;
   }

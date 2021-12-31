@@ -4,6 +4,11 @@ export const YesNo = [
   { key: 2, text: 'No' },
 ]
 
+export const personType = [
+  { key: 1, text: 'Delegate' },
+  { key: 2, text: 'Accompany' },
+]
+
 export const SHIRT_SIZE = [
   { key: 1, text: 'Extra Small' },
   { key: 2, text: 'Small' },
@@ -41,14 +46,15 @@ export const formType = {
   form1: { key: 1, text: 'Head of Delegation (HOD)' },
   form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
   form3: { key: 3, text: 'Delegates' },
-  form4: { key: 4, text: 'Golfer' },
+  form4: { key: 4, text: 'GOLFER' },
+  form5: { key: 5, text: 'SPOUSE' },
 }
 
 export const formTypeArray = [
   { key: 1, text: 'Head of Delegation / Spouse (HOD)', link: '/head-of-delegation', icon: 'add_circle' },
   { key: 2, text: 'Deputy Head of Delegation / Spouse (DHOD)', link: '/deputy-head-of-delegation', icon: 'add_circle' },
   { key: 3, text: 'Delegates / Accompany', link: '/delegates', icon: 'add_circle' },
-  { key: 4, text: 'Golfer', link: '/golfer', icon: 'add_circle' },
+  { key: 4, text: 'GOLFER', link: '/golfer', icon: 'add_circle' },
 ]
 
 export const paymentType = {
@@ -154,7 +160,7 @@ export const MOVEMENT_STATUS_OBJ = {
 export const Genders = [
   { key: 1, text: 'Male' },
   { key: 2, text: 'Female' },
-  // { key: 3, text: 'Monk' },
+  { key: 3, text: 'Other' },
 ];
 
 export const TermStatus = [
