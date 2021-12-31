@@ -3,9 +3,9 @@ import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } fro
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatListOption, MatSelectionList } from '@angular/material/list';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute } from '@angular/router';
-import { debounceTime, tap, switchMap, EMPTY, startWith } from 'rxjs';
-import { AuthService, AuthStore } from 'src/app/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { debounceTime, tap, switchMap } from 'rxjs';
+import { AuthStore } from 'src/app/core';
 import { formType, Genders, PHOTO_LIB, recordStatus, SHIRT_SIZE, YesNo } from 'src/app/core/dummys/status';
 import { IHeadOfDelegationForm } from 'src/app/core/interfaces/user';
 import { ConvertService } from 'src/app/core/services/convert.service';
@@ -93,6 +93,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
     public store: FormStore,
     private snackBar: MatSnackBar,
     private route: ActivatedRoute,
+    private router: Router,
     public storage: FireStorageService,
     private baseStore: BaseStore,
     private autoStore: AutoCompleteStore,
@@ -377,7 +378,10 @@ export class HeadOfDelegationFormComponent implements OnInit {
   }
 
   async _save(f: any) {
-    if (!this.URL || !this.CP_URL) alert("Please select a photo")
+    if (!this.URL || !this.CP_URL) {
+      alert("Please attached a photo")
+      return
+    }
     if (this.form.valid) {
       this.form.disable();
       const { title, full_name, designation, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -443,7 +447,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
 
         meal_vegetarian,
         meal_other,
-        meal_other_description,
+        meal_other_description: meal_other_description ? meal_other_description : null,
 
         photo: this.ITEM ? this.ITEM.photo : null,
         photo_cp: this.ITEM ? this.ITEM.photo_cp : null,
@@ -474,6 +478,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
       this.store.addForm1(item, (success, error) => {
         if (success) {
           this.form.enable();
+          this.router.navigate([`/head-of-delegation/${item.key}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {
             duration: 2000
           });
