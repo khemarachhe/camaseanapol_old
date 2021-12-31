@@ -21,7 +21,8 @@ export interface IHeadOfDelegationForm {
 
     title: string;
     full_name: string;
-    designation: string;
+    designation?: any;
+    person_type?: any;
     rank: string;
     gender: any;
     name_on_identification_pass: any;
