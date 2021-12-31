@@ -17,6 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { LottieModule } from 'ngx-lottie';
 import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 import { CheckedItemPipe } from './pipes/checked-item.pipe';
+import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
 
 const modules = [
   CommonModule,
@@ -40,6 +41,7 @@ const components = [
   AppLayoutComponent,
   SpringboardComponent,
   CheckedItemPipe,
+  ReportLayoutComponent
 ];
 @NgModule({
   declarations: [

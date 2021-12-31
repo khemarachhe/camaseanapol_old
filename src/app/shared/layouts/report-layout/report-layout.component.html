@@ -1,0 +1,94 @@
+<!-- <dashboard-nav></dashboard-nav> -->
+
+<main class="main-dashboard main-dashboard-report">
+    <div class="navigation exp-doc">
+        <div class="ac-ln-background"></div>
+        <div class="sticky-content">
+            <ul class="navigation-menu nav-exp" style="margin-top: 16px; margin-bottom: 16px;">
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/report-one']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            calendar_today
+                        </mat-icon>
+                        <div class="m-text">
+                            របាយការណ៍ប្រចាំថ្ងៃ
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a [routerLink]="['/reports/report-two']" routerLinkActive="active" class="m-content">
+                        <mat-icon class="mat-18">
+                            assignment
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីរាយនាមហត្ថ ពលករបរទេស ធ្វើការនៅសហគ្រាសគ្រឹះស្ថាន
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/report-three']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            today
+                        </mat-icon>
+                        <div class="m-text">
+                            ស្ថិតិចុះត្រួតពិនិត្យ ក្រុមហ៊ុន រោងចក្រ សហគ្រាស
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/report-four']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z" />
+                                <path
+                                    d="M21 19h2v2H1v-2h2V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15h4v-8h-2V9h3a1 1 0 0 1 1 1v9zM5 5v14h8V5H5zm2 6h4v2H7v-2zm0-4h4v2H7V7z" />
+                            </svg>
+                        </mat-icon>
+                        <div class="m-text">
+                            ស្ថិតិចុះត្រួតពិនិត្យ សហគ្រាស គ្រឹះស្ថាននានា
+                        </div>
+                    </a>
+                </li>
+                <!-- <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/report-five']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                    
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="none" d="M0 0h24v24H0z"/><path d="M21 19h2v2H1v-2h2V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15h4v-8h-2V9h3a1 1 0 0 1 1 1v9zM5 5v14h8V5H5zm2 6h4v2H7v-2zm0-4h4v2H7V7z"/></svg>
+                        </mat-icon>
+                        <div class="m-text">
+                            ស្ថិតិហត្ថពលករដែលទទួលបានការផាកពិន័យ
+                        </div>
+                    </a>
+                </li> -->
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/report-six']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            wysiwyg
+                        </mat-icon>
+                        <div class="m-text">
+                            ចំនួនសញ្ជាតិពលករ បរទេសត្រូវថាពិន័យ ដូចគ្នាបានការងារ
+                        </div>
+                    </a>
+                </li>
+
+
+            </ul>
+
+            <div class="sdivider" style="margin: 0px;"></div>
+
+
+
+        </div>
+    </div>
+    <div class="main-content" style="height: calc(100vh - 60px); padding:0 30px;">
+        <router-outlet></router-outlet>
+    </div>
+    <!-- <div class="complementary">
+        <chart-and-inspect></chart-and-inspect>
+    </div> -->
+</main>
