@@ -677,10 +677,11 @@ mat-option {
       }
     }
     .center-title {
-      font-family: $khmuol;
+      font-family: $appFontTitle;
       text-align: center;
-      font-size: 13px;
+      font-size: 18px;
       margin: 0;
+      font-weight: bold;
     }
   }
 
@@ -876,4 +877,15 @@ mat-option {
       }
     }
   }
+}
+
+.options-dashboard.mat-button {
+  font-weight: 500;
+  border-radius: 100px;
+  margin-right: 12px;
+  font-size: 15px;
+  background-color: #fff;
+  color: #00758f;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,\.SFNSText-Regular,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,Battambang,Siemreap,Khmer OS Battambang;
+  box-shadow: 0 2px 4px 0 #0000000f;
 }
