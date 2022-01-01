@@ -34,7 +34,7 @@ export const Tabs = {
         { path: '/apps/inspections', label: 'បញ្ជីផែនការ' },
     ],
     officer: [
-        { path: '/apps/user-account', label: 'បញ្ជីមន្ត្រីសមត្ថកិច្ច' },
+        { path: '/apps/users', label: 'បញ្ជីមន្ត្រីសមត្ថកិច្ច' },
     ],
     businessType: [
         { path: '/apps/business-type', label: 'បញ្ជីប្រភេទអាជីវកម្ម' },
