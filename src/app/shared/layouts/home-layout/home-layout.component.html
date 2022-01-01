@@ -1,0 +1,149 @@
+<dashboard-nav></dashboard-nav>
+<main class="main-dashboard main-dashboard-a">
+    <div class="navigation exp-doc">
+        <div class="ac-ln-background"></div>
+        <div class="sticky-content">
+            <ul class="navigation-menu nav-exp" style="margin-bottom: 16px;">
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/apps/inspections']" routerLinkActive="active">
+                        <mat-icon>travel_explore</mat-icon>
+                        <span class="m-text">
+                            ផែនការសកម្មភាព
+                        </span>
+                    </a>
+                </li>
+                <li class="navigation-menu-item">
+                    <a [routerLink]="['/apps/business']" routerLinkActive="active" class="m-content">
+                        <mat-icon>
+                            other_houses
+                        </mat-icon>
+                        <span class="m-text">
+                            សហគ្រាស
+                        </span>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/apps/owners']" routerLinkActive="active">
+                        <mat-icon>
+                            groups
+                        </mat-icon>
+                        <span class="m-text">
+                            ម្ចាស់សហគ្រាស
+                        </span>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/apps/labor']" routerLinkActive="active">
+                        <mat-icon>
+                            group_add
+                        </mat-icon>
+                        <span class="m-text">
+                            ពលករ
+                        </span>
+                    </a>
+                </li>
+                
+            </ul>
+
+            <div class="sdivider" style="margin: 0px;"></div>
+
+            <mat-accordion class="mat-nav-bar">
+                <mat-expansion-panel [expanded]="expansions.one" (closed)="onClosed(1)" (opened)="onOpened(1)">
+                    <mat-expansion-panel-header collapsedHeight="58" expandedHeight="68"
+                        [class.active]="expansions.one">
+                        <mat-panel-title>
+                            <strong>រៀបចំទិន្នន័យ</strong>
+                        </mat-panel-title>
+                        <mat-panel-description *ngIf="!expansions.one">
+                            មន្ត្រីសមត្ថកិច្ច, ប្រភេទអាជីវកម្ម, តួនាទី, ទិន្នន័យខេត្ត/ក្រុង, សញ្ជាតិ, ប្រភេទទិដ្ឋការ
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <ul class="navigation-menu" style="padding: 0;">
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/user-account']" routerLinkActive="active">
+                                <mat-icon>
+                                    supervised_user_circle
+                                </mat-icon>
+                                <span class="m-text">
+                                    មន្ត្រីសមត្ថកិច្ច
+                                </span>
+                            </div>
+                        </li>
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/business-type']" routerLinkActive="active">
+                                <mat-icon>
+                                    business_center
+                                </mat-icon>
+                                <span class="m-text">
+                                    ប្រភេទអាជីវកម្ម
+                                </span>
+                            </div>
+                        </li>
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/occupation']" routerLinkActive="active">
+                                <mat-icon>
+                                    work
+                                </mat-icon>
+                                <span class="m-text">
+                                    មុខងារពលករ
+                                </span>
+                            </div>
+                        </li>
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/user-role']" routerLinkActive="active">
+                                <mat-icon>
+                                    perm_contact_calendar
+                                </mat-icon>
+                                <span class="m-text">
+                                    តួនាទី
+                                </span>
+                            </div>
+                        </li>
+
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/geo']" routerLinkActive="active">
+                                <mat-icon>
+                                    map
+                                </mat-icon>
+                                <span class="m-text">
+                                    ទិន្នន័យខេត្ត/ក្រុង
+                                </span>
+                            </div>
+                        </li>
+
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/nationality']" routerLinkActive="active">
+                                <mat-icon>
+                                    public
+                                </mat-icon>
+                                <span class="m-text">
+                                    សញ្ជាតិ
+                                </span>
+                            </div>
+                        </li>
+
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/visa-type']" routerLinkActive="active">
+                                <mat-icon>
+                                    badge
+                                </mat-icon>
+                                <span class="m-text">
+                                    ប្រភេទទិដ្ឋការ
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </mat-expansion-panel>
+            </mat-accordion>
+
+        </div>
+    </div>
+    <div class="main-content" style="height: calc(100vh - 60px);">
+        <router-outlet></router-outlet>
+    </div>
+    <!-- <div class="complementary">
+        <chart-and-inspect></chart-and-inspect>
+    </div> -->
+</main>
