@@ -1,0 +1,71 @@
+<dashboard-nav></dashboard-nav>
+
+<main class="main-dashboard main-dashboard-report">
+    <div class="navigation exp-doc">
+        <div class="ac-ln-background"></div>
+        <div class="sticky-content">
+            <ul class="navigation-menu nav-exp" style="margin-top: 16px; margin-bottom: 16px;">
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/list-of-delegations']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            calendar_today
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីឈ្មោះគណៈប្រតិភូ
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a [routerLink]="['/reports/list-of-chairperson-delegations']" routerLinkActive="active" class="m-content">
+                        <mat-icon class="mat-18">
+                            assignment
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីឈ្មោះប្រធាន និង តួលេខសរុប
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/all-list-of-delegations']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            today
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីរាយនាមគណៈប្រតិភូចូលរួមកិច្ចប្រជុំ
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/all-join-of-delegations']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="none" d="M0 0h24v24H0z" />
+                                <path
+                                    d="M21 19h2v2H1v-2h2V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15h4v-8h-2V9h3a1 1 0 0 1 1 1v9zM5 5v14h8V5H5zm2 6h4v2H7v-2zm0-4h4v2H7V7z" />
+                            </svg>
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីរាយនាមគណៈប្រតិភូក្នុងកិច្ចប្រជុំ
+                        </div>
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sdivider" style="margin: 0px;"></div>
+
+
+
+        </div>
+    </div>
+    <div class="main-content" style="height: calc(100vh - 60px); padding:0 30px;">
+        <router-outlet></router-outlet>
+    </div>
+    <!-- <div class="complementary">
+        <chart-and-inspect></chart-and-inspect>
+    </div> -->
+</main>

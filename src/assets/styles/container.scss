@@ -11,6 +11,11 @@
   margin: 0 auto;
   z-index: 2;
   position: relative;
+  &.full{
+    max-width: unset;
+    box-shadow: none;
+    padding: 0;
+  }
 }
 
 .page-action-container{
