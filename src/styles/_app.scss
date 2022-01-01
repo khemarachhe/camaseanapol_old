@@ -463,3 +463,306 @@ mat-option{
 .mat-pseudo-checkbox-checked, .mat-pseudo-checkbox-indeterminate, .mat-accent .mat-pseudo-checkbox-checked, .mat-accent .mat-pseudo-checkbox-indeterminate{
   background-color: $primary !important;
 }
+.flex1 {
+  flex: 1;
+}
+
+
+
+
+.main-dashboard {
+  display: grid;
+  grid-template-columns: 256px 1fr;
+  grid-gap: 0;
+  overflow-y: auto;
+  .complementary {
+    max-width: 360px;
+    position: sticky;
+    top: 0px;
+  }
+  .navigation {
+    max-width: 256px;
+    position: sticky;
+    top: 0px;
+    &.exp-doc {
+      background-color: #fff;
+      max-width: 256px;
+      background-attachment: fixed;
+      background-image: url(//www.gstatic.com/mobilesdk/190424_mobilesdk/nav_nachos@2x.png);
+      background-position: left 0 bottom 0;
+      background-repeat: no-repeat;
+      background-size: 256px 556px;
+      border-right: solid 1px #ebebeb;
+      &.exp-f {
+        max-width: 256px;
+        background-size: 256px 556px;
+        h4 {
+          font-family: $appFontTitle;
+          font-size: 16px;
+          font-weight: 500;
+          padding: 24px 16px 0;
+          color: $color;
+        }
+      }
+    }
+  }
+  .main-content {
+    flex: 1;
+    position: relative;
+  }
+  &.main-dashboard {
+    grid-template-columns: 256px 1fr;
+  }
+  &.main-dashboard-report {
+    grid-template-columns: 256px 1fr;
+  }
+}
+
+
+.sticky-content {
+  position: relative;
+  overflow-y: auto;
+  max-height: calc(100vh - 60px);
+  padding-top: 12px;
+  .navigation-title {
+    margin: 0;
+    font-weight: 500;
+    font-family: $appFontTitle;
+    font-size: 14px;
+    color: $secondary-text;
+  }
+}
+
+.navigation-menu {
+  padding: 0 24px;
+  list-style: none;
+  &.ch-item {
+    padding: 0 12px 0 0;
+    margin-top: 12px;
+  }
+  &.vir-scr {
+    height: calc(100vh - 360px);
+  }
+  &.nav-exp {
+    padding: 0 12px;
+    .navigation-menu-item {
+      .m-text {
+        padding: 8px 10px;
+        font-size: 15px;
+        line-height: 22px;
+      }
+    }
+  }
+  .navigation-menu-item {
+    .m-content {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      line-height: normal;
+      padding: 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      color: $color;
+      .mat-icon {
+        color: $des;
+      }
+      &.active {
+        background-color: #f0f2f5;
+        color: $primary;
+        .mat-icon {
+          color: $primary;
+        }
+        &:hover {
+          background-color: #f0f2f5;
+        }
+      }
+      &:hover {
+        background-color: #f0f2f5;
+      }
+      &.lg-avatar {
+        .mat-icon {
+          width: 33px;
+          height: 33px;
+          border-radius: 50%;
+          overflow: hidden;
+        }
+      }
+    }
+    .m-text {
+      padding: 7px 10px;
+      font-weight: 600;
+      flex: 1;
+      font-family: $font;
+      line-height: normal;
+      font-size: 15px;
+    }
+  }
+
+  .pwstatus {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .acc-status {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #f1f2f5;
+      bottom: 0;
+      left: 24px;
+      border: 2px solid #f1f2f5;
+      &.is-success {
+        background-color: #2e9a49;
+      }
+      &.is-away {
+        background-color: #ff9000;
+      }
+    }
+  }
+}
+
+
+.report-container {
+  background-color: #fff;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+  margin: 30px auto;
+  .report-action-bar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+  }
+}
+
+.report-wrapper {
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  font-family: "Khmer OS Battambang";
+  line-height: normal;
+  .owner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-gap: 10px;
+    text-align: center;
+    margin-top: 10px;
+    .owner-grid-item {
+      border: 1px solid #333;
+      height: 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .report-header {
+    margin-bottom: 6px;
+    padding: 0 14px;
+    position: relative;
+    .left-tbox {
+      text-align: center;
+    }
+    .left-tbox-g-title{
+      font-family: $khmuol;
+      padding-top: 26px;
+      div{
+        font-size: 13px;  
+        font-family:  $khmuol;
+      }
+    }
+    .bavacana {
+      text-align: center;
+      font-family:  $khmuol;
+      div{
+        font-size: 13px;  
+        font-family:  $khmuol;
+
+      }
+    }
+    .center-title{
+      font-family: $khmuol;
+      text-align: center;
+      font-size: 13px;  
+      margin: 0;
+    }
+  }
+
+  .bottom-dt {
+    width: 360px;
+    text-align: center;
+    margin-right: 90px;
+  }
+  .tb-master-print {
+    border-spacing: 0;
+    border-collapse: collapse;
+    td,
+    th {
+      border: 1px solid #333;
+      line-height: normal;
+      padding: 4px;
+    }
+  }
+  table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: collapse;
+  }
+  .center {
+    text-align: center;
+  }
+  th.rotate {
+    white-space: nowrap;
+  }
+
+  th.rotate > div {
+    writing-mode: vertical-lr;
+    -ms-writing-mode: tb-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 6px 0;
+
+  }
+  th.rotate > div > span {
+    // border-bottom: 1px solid #ccc;
+    padding: 0;
+  }
+}
+.d-flex {
+  display: flex;
+}
+
+.rpnote{
+  padding: 8px 30px;
+  .title{
+    text-decoration: underline;
+    font-weight: bold;
+  }
+  ol{
+    padding: 0 64px;
+  }
+}
+
+.app-container-nav {
+  min-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 24px 0;
+  position: relative;
+  z-index: 111;
+  background: #0000;
+}
+
+.options-dashboard.primary.mat-button {
+  font-weight: 600;
+  border-radius: 100px;
+  margin: 0 0 0 12px;
+  font-size: 15px;
+  background-color: #1a73e8;
+  color: #fff;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,\.SFNSText-Regular,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,Battambang,Siemreap,Khmer OS Battambang;
+  padding: 3px 20px;
+  box-shadow: 0 2px 4px 0 #0000000f;
+  transition: opacity .2s cubic-bezier(.35,0,.65,1)!important;
+}

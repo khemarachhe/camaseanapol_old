@@ -12,6 +12,8 @@ $spacer: 1rem;
 $font:'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular',Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,'Battambang','Siemreap', cursive;
 $appFontTitle: system-ui, -apple-system, BlinkMacSystemFont, ".SFNSText-Regular",Roboto, Open Sans, Helvetica Neue, Helvetica, Arial, sans-serif, cursive,"Moul", "Khmer OS Moul", "Battambang", "Khmer OS Battambang";
 $googleFont:'Roboto','Open Sans',Helvetica,sans-serif,'Khmer OS Battambang';
+$googleFontTitle: "Google Sans",system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular',Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,'Moul','Siemreap', 'Battambang','khmer_os_muol_light', cursive;
+$fontTitle:"Google Sans",system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular',Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,'Moul','Battambang','Siemreap', 'khmer_os_muol_light', cursive;
 
 $color:rgb(5, 5, 5);
 $khmuol: 'khmer_os_muol_light';
@@ -23,3 +25,7 @@ $lightShadow: 0 12px 28px 0 rgba(0,0,0, 0.2),0 2px 4px 0 rgba(0,0,0, 0.1),inset 
 $boxShadow: 0 1px 2px rgba(0,0,0, 0.2);
 $borderRadius:max(0px, min(8px, ((100vw - 4px) - 100%) * 9999)) / 8px;
 $light: #fff;
+$whiteColor: #fff;
+$secondary-text:#65676b;
+$secondary:#e4e6eb;
+$des:#5f6368;

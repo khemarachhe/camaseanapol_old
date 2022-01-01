@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthLayoutComponent } from './shared';
 import { AngularFireAuthGuard, redirectUnauthorizedTo, redirectLoggedInTo } from '@angular/fire/compat/auth-guard';
 import { AppLayoutComponent } from './shared/layouts/app-layout/app-layout.component';
+import { ReportLayoutComponent } from './shared/layouts/report-layout/report-layout.component';
 
 const routes: Routes = [
   {
@@ -19,7 +20,16 @@ const routes: Routes = [
     component: AppLayoutComponent,
     loadChildren: () => import('./modules/home/home.module').then(m => m.HomeModule)
   },
+  {
+    path: 'reports',
+    canActivate: [AngularFireAuthGuard],
+    data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
+    component: ReportLayoutComponent,
+    loadChildren: () => import('./modules/reports/reports.module').then(m => m.ReportsModule)
+  },
 ];
+
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

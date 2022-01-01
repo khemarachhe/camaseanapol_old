@@ -18,6 +18,7 @@ import { LottieModule } from 'ngx-lottie';
 import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 import { CheckedItemPipe } from './pipes/checked-item.pipe';
 import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
+import { DashboardNavComponent } from './components/dashboard-nav/dashboard-nav.component';
 
 const modules = [
   CommonModule,
@@ -41,7 +42,8 @@ const components = [
   AppLayoutComponent,
   SpringboardComponent,
   CheckedItemPipe,
-  ReportLayoutComponent
+  ReportLayoutComponent,
+  DashboardNavComponent
 ];
 @NgModule({
   declarations: [
