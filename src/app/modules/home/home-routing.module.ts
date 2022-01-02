@@ -7,11 +7,15 @@ import { DeputyHeadOfDelegationFormComponent } from './deputy-head-of-delegation
 import { GolferFormComponent } from './golfer-form/golfer-form.component';
 import { HeadOfDelegationFormComponent } from './head-of-delegation-form/head-of-delegation-form.component';
 import { HomeComponent } from './home/home.component';
+import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component';
+import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'head-of-delegation/:id', component: HeadOfDelegationFormComponent },
+  { path: 'head-of-delegation/:id/spouse/:sid', component: SpouseOfHodComponent },
   { path: 'deputy-head-of-delegation/:id', component: DeputyHeadOfDelegationFormComponent },
+  { path: 'deputy-head-of-delegation/:id/spouse/:sid', component: SpouseOfDhodComponent },
   { path: 'delegates/:id', component: DelegatesFormComponent },
   { path: 'golfer/:id', component: GolferFormComponent },
 

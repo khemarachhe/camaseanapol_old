@@ -70,13 +70,31 @@ export class DelegatesFormComponent implements OnInit {
   hotel_checkIn_date: AbstractControl;
   hotel_checkOut_date: AbstractControl;
 
+  hotel_borne1: AbstractControl;
+  hotel_borne2: AbstractControl;
+  hotel_borne3: AbstractControl;
+
+  hotel_room_type1: AbstractControl;
+  hotel_room_price_usd1: AbstractControl;
+  hotel_room_price_riel1: AbstractControl;
+
+  hotel_room_type2: AbstractControl;
+  hotel_room_price_usd2: AbstractControl;
+  hotel_room_price_riel2: AbstractControl;
+
+  hotel_room_type3: AbstractControl;
+  hotel_room_price_usd3: AbstractControl;
+  hotel_room_price_riel3: AbstractControl;
+
   ITEM;
   id;
   formType = formType.form3;
   SELECTED_PHOTO: any = null;
   SELECTED_PHOTO_CP: any = null;
+  SELECTED_PHOTO_H: any = null;
   URL: any = null;
   CP_URL: any = null;
+  H_URL: any = null;
 
   personTypeList = personType
   genderList = Genders
@@ -86,12 +104,14 @@ export class DelegatesFormComponent implements OnInit {
 
   @ViewChild('photoFile') photoFile: ElementRef;
   @ViewChild('photoFileCP') photoFileCP: ElementRef;
+  @ViewChild('photoFileH') photoFileH: ElementRef;
   filteredStatesCountry: any;
   filteredStatesDesignation: any
   filteredOptionUsers: Observable<any[]>;
 
   yesNoSelected;
   shirtSizeSelected;
+  isBorne1 = false
 
   constructor(
     private printService: PrintService,
@@ -131,8 +151,13 @@ export class DelegatesFormComponent implements OnInit {
               // golf_play, golf_shirt_size, golf_handicap,
               photo, photo_cp,
 
-              hotel_address, hotel_borne, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
+              hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+
+              hotel_borne1, hotel_borne2, hotel_borne3,
+              hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
+              hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
+              hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
             } = this.ITEM
 
             // this.yesNoSelected = golf_play;
@@ -154,12 +179,28 @@ export class DelegatesFormComponent implements OnInit {
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               // golf_handicap,
 
-              hotel_address, hotel_borne,
+              hotel_address,
               hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date.toDate() : null,
               hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date.toDate() : null,
               hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
+              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+
+              hotel_borne1, hotel_borne2, hotel_borne3,
+
+              hotel_room_type1: hotel_room_type1 || false,
+              hotel_room_price_usd1: hotel_room_price_usd1 || null,
+              hotel_room_price_riel1: hotel_room_price_riel1 || null,
+
+              hotel_room_type2: hotel_room_type2 || false,
+              hotel_room_price_usd2: hotel_room_price_usd2 || null,
+              hotel_room_price_riel2: hotel_room_price_riel2 || null,
+
+              hotel_room_type3: hotel_room_type3 || false,
+              hotel_room_price_usd3: hotel_room_price_usd3 || null,
+              hotel_room_price_riel3: hotel_room_price_riel3 || null,
             })
+
+            this.isBorne1 = !hotel_borne1 && (hotel_borne2 || hotel_borne3) || false
 
             this.SELECTED_DESIGNATION = designationData || [];
 
@@ -169,6 +210,10 @@ export class DelegatesFormComponent implements OnInit {
 
             if (photo_cp) {
               this.CP_URL = photo_cp?.downloadUrl;
+            }
+
+            if (photo_booking) {
+              this.H_URL = photo_booking?.downloadUrl;
             }
 
             if (meal_vegetarian === true) {
@@ -181,11 +226,45 @@ export class DelegatesFormComponent implements OnInit {
               this.meal_other_description.enable()
             }
 
+
+            if (hotel_room_type1 === true) {
+              this.hotel_room_price_usd1.enable();
+              this.hotel_room_price_riel1.enable()
+            } else {
+              this.hotel_room_price_usd1.disable();
+              this.hotel_room_price_riel1.disable()
+            }
+
+            if (hotel_room_type2 === true) {
+              this.hotel_room_price_usd2.enable();
+              this.hotel_room_price_riel2.enable()
+            } else {
+              this.hotel_room_price_usd2.disable();
+              this.hotel_room_price_riel2.disable()
+            }
+
+            if (hotel_room_type3 === true) {
+              this.hotel_room_price_usd3.enable();
+              this.hotel_room_price_riel3.enable()
+            } else {
+              this.hotel_room_price_usd3.disable();
+              this.hotel_room_price_riel3.disable()
+            }
+
           }
         })
       } else {
 
         this.meal_other_description.disable()
+
+        this.hotel_room_price_usd1.disable();
+        this.hotel_room_price_riel1.disable()
+
+        this.hotel_room_price_usd2.disable();
+        this.hotel_room_price_riel2.disable()
+
+        this.hotel_room_price_usd3.disable();
+        this.hotel_room_price_riel3.disable()
       }
 
       this.autoStore.fetchAutoCountry(docs => {
@@ -228,6 +307,80 @@ export class DelegatesFormComponent implements OnInit {
     }
   }
 
+  onChangeHotelBorne1(event) {
+    this.isBorne1 = false
+    if (event.checked === true) {
+      this.hotel_borne2.patchValue(false);
+      this.hotel_borne3.patchValue(false);
+    }
+  }
+
+  onChangeHotelBorne2(event) {
+    this.isBorne1 = false
+    if (event.checked === true) {
+      this.isBorne1 = true
+      this.hotel_borne1.patchValue(false);
+      this.hotel_borne3.patchValue(false);
+    }
+  }
+
+  onChangeHotelBorne3(event) {
+    this.isBorne1 = false
+    if (event.checked === true) {
+      this.isBorne1 = true
+      this.hotel_borne1.patchValue(false);
+      this.hotel_borne2.patchValue(false);
+    }
+  }
+
+  onChangeRoomType1(event) {
+    if (event.checked === true) {
+      this.hotel_room_type2.patchValue(false);
+      this.hotel_room_type3.patchValue(false);
+
+      this.hotel_room_price_usd2.disable();
+      this.hotel_room_price_riel2.disable();
+
+      this.hotel_room_price_usd3.disable();
+      this.hotel_room_price_riel3.disable();
+
+      this.hotel_room_price_usd1.enable();
+      this.hotel_room_price_riel1.enable();
+    }
+  }
+
+  onChangeRoomType2(event) {
+    if (event.checked === true) {
+      this.hotel_room_type1.patchValue(false);
+      this.hotel_room_type3.patchValue(false);
+
+      this.hotel_room_price_usd1.disable();
+      this.hotel_room_price_riel1.disable();
+
+      this.hotel_room_price_usd3.disable();
+      this.hotel_room_price_riel3.disable();
+
+      this.hotel_room_price_usd2.enable();
+      this.hotel_room_price_riel2.enable();
+    }
+  }
+
+  onChangeRoomType3(event) {
+    if (event.checked === true) {
+      this.hotel_room_type2.patchValue(false);
+      this.hotel_room_type1.patchValue(false);
+
+      this.hotel_room_price_usd2.disable();
+      this.hotel_room_price_riel2.disable();
+
+      this.hotel_room_price_usd1.disable();
+      this.hotel_room_price_riel1.disable();
+
+      this.hotel_room_price_usd3.enable();
+      this.hotel_room_price_riel3.enable();
+    }
+  }
+
   displayItemCountry(item: any): string {
     return item ? item.en_short_name : item;
   }
@@ -261,6 +414,18 @@ export class DelegatesFormComponent implements OnInit {
         this.CP_URL = event.target.result;
       }
       this.photoFileCP.nativeElement.value = "";
+    }
+  }
+
+  onSelectedFileH(event) {
+    if (event && event.target.files.length > 0) {
+      this.SELECTED_PHOTO_H = event.target.files[0];
+      const reader = new FileReader();
+      reader.readAsDataURL(event.target.files[0]);
+      reader.onload = (event) => {
+        this.H_URL = event.target.result;
+      }
+      this.photoFileH.nativeElement.value = "";
     }
   }
 
@@ -322,8 +487,6 @@ export class DelegatesFormComponent implements OnInit {
       golf_handicap: [null],
 
       hotel_address: [null],
-      hotel_borne: [null],
-      photo_booking: [null],
       hotel_checkIn_date: [null],
       hotel_checkOut_date: [null],
       hotel_room_type: [null],
@@ -336,6 +499,22 @@ export class DelegatesFormComponent implements OnInit {
       hotel_room_checkOut: [null],
       hotel_remark_payment: [null],
       hotel_contact: [null],
+
+      hotel_borne1: [null],
+      hotel_borne2: [null],
+      hotel_borne3: [null],
+
+      hotel_room_type1: [null],
+      hotel_room_price_usd1: [null],
+      hotel_room_price_riel1: [null],
+
+      hotel_room_type2: [null],
+      hotel_room_price_usd2: [null],
+      hotel_room_price_riel2: [null],
+
+      hotel_room_type3: [null],
+      hotel_room_price_usd3: [null],
+      hotel_room_price_riel3: [null],
 
     });
     this.title = this.form.controls["title"];
@@ -377,6 +556,22 @@ export class DelegatesFormComponent implements OnInit {
 
     this.hotel_checkIn_date = this.form.controls["hotel_checkIn_date"];
     this.hotel_checkOut_date = this.form.controls["hotel_checkOut_date"];
+
+    this.hotel_borne1 = this.form.controls["hotel_borne1"];
+    this.hotel_borne2 = this.form.controls["hotel_borne2"];
+    this.hotel_borne3 = this.form.controls["hotel_borne3"];
+
+    this.hotel_room_type1 = this.form.controls["hotel_room_type1"];
+    this.hotel_room_price_usd1 = this.form.controls["hotel_room_price_usd1"];
+    this.hotel_room_price_riel1 = this.form.controls["hotel_room_price_riel1"];
+
+    this.hotel_room_type2 = this.form.controls["hotel_room_type2"];
+    this.hotel_room_price_usd2 = this.form.controls["hotel_room_price_usd2"];
+    this.hotel_room_price_riel2 = this.form.controls["hotel_room_price_riel2"];
+
+    this.hotel_room_type3 = this.form.controls["hotel_room_type3"];
+    this.hotel_room_price_usd3 = this.form.controls["hotel_room_price_usd3"];
+    this.hotel_room_price_riel3 = this.form.controls["hotel_room_price_riel3"];
 
   }
 
@@ -432,11 +627,37 @@ export class DelegatesFormComponent implements OnInit {
     });
   }
 
+  async onRemovePhotoH() {
+    const { photo_booking } = this.ITEM
+    await this.storage.deleteFile(photo_booking);
+    this.H_URL = null;
+    this.SELECTED_PHOTO_H = null;
+    this.photoFileH.nativeElement.value = "";
+
+    this.store.removePhotoH(this.ITEM, (success, error) => {
+      if (success) {
+        this.form.enable();
+        this.snackBar.open("Remove booking hotel receipt successfully.", "done", {
+          duration: 2000
+        });
+      } else {
+        this.snackBar.open(error, "Error");
+      }
+    });
+  }
+
   async _save(f: any) {
+
     if (!this.URL || !this.CP_URL) {
       alert("Please attached a photo")
       return
     }
+
+    if (this.isBorne1 && !this.H_URL) {
+      alert("Hotel booking information is required")
+      return
+    }
+
     if (this.form.valid) {
       this.form.disable();
       const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -447,12 +668,17 @@ export class DelegatesFormComponent implements OnInit {
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
         // golf_play, golf_shirt_size, golf_handicap,
 
-        hotel_address, hotel_borne, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
+        hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
 
+        hotel_borne1, hotel_borne2, hotel_borne3,
+
+        hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
+        hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
+        hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
       } = f
 
-      const { uid } = this.auth
+      const { uid, profile } = this.auth
 
       const designationData = this.SELECTED_DESIGNATION.map(m => ({ key: m.key, name: m.name })) || []
       const designationKey = this.SELECTED_DESIGNATION.map(m => m.key) || []
@@ -469,6 +695,7 @@ export class DelegatesFormComponent implements OnInit {
         page_key: ConvertService.pageKey(),
         status: recordStatus.active,
         form_type: this.formType,
+        member: profile.member || null,
 
         title,
         full_name,
@@ -516,13 +743,14 @@ export class DelegatesFormComponent implements OnInit {
 
         photo: this.ITEM ? this.ITEM.photo : null,
         photo_cp: this.ITEM ? this.ITEM.photo_cp : null,
+        photo_booking: this.ITEM ? this.ITEM.photo_booking : null,
 
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
         // golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
         // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
         // golf_handicap,
 
-        hotel_address, hotel_borne, photo_booking,
+        hotel_address,
 
         hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date : null,
         hotel_checkIn_date_key: hotel_checkIn_date ? ConvertService.toDateKey(hotel_checkIn_date) : null,
@@ -530,8 +758,21 @@ export class DelegatesFormComponent implements OnInit {
         hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date : null,
         hotel_checkOut_date_key: hotel_checkOut_date ? ConvertService.toDateKey(hotel_checkOut_date) : null,
 
-        hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
+        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+
+        hotel_borne1, hotel_borne2, hotel_borne3,
+
+        hotel_room_type1: hotel_room_type1 || false,
+        hotel_room_price_usd1: hotel_room_price_usd1 || null,
+        hotel_room_price_riel1: hotel_room_price_riel1 || null,
+
+        hotel_room_type2: hotel_room_type2 || false,
+        hotel_room_price_usd2: hotel_room_price_usd2 || null,
+        hotel_room_price_riel2: hotel_room_price_riel2 || null,
+
+        hotel_room_type3: hotel_room_type3 || false,
+        hotel_room_price_usd3: hotel_room_price_usd3 || null,
+        hotel_room_price_riel3: hotel_room_price_riel3 || null,
 
       };
 
@@ -549,6 +790,14 @@ export class DelegatesFormComponent implements OnInit {
         }
         const file = await this.storage.upload([this.SELECTED_PHOTO_CP])
         item.photo_cp = file[0]
+      }
+
+      if (this.SELECTED_PHOTO_H) {
+        if (item?.photo_booking) {
+          await this.storage.deleteFile(item?.photo_booking);
+        }
+        const file = await this.storage.upload([this.SELECTED_PHOTO_H])
+        item.photo_booking = file[0]
       }
 
       this.store.addForm1(item, (success, error) => {

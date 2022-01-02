@@ -5,7 +5,7 @@ import { AuthService } from '../services/auth.service';
 import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector';
 import { DataService } from '../services/data.service';
 import { lastValueFrom, Subscription } from 'rxjs';
-import { pushToArray } from 'src/app/services/mapping.service';
+import { MappingService, pushToArray } from 'src/app/services/mapping.service';
 import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
@@ -32,27 +32,47 @@ export class FormStore {
     private presence: PresenceService,
   ) { }
 
-  async fetchFormArray(item, uid){
+  async fetchFormArray(item, uid) {
     const docs = await this.ds.dbRef().collection("audiences", ref => ref
-    .where("create_by", "==", uid)
-    .where("form_type.key", "==", item.key)
-    .where("status.key", "==", recordStatus.active.key)
+      .where("create_by", "==", uid)
+      .where("form_type.key", "==", item.key)
+      .where("status.key", "==", recordStatus.active.key)
     ).get().toPromise()
-    return pushToArray(docs)
+    return MappingService.orderByDesc(pushToArray(docs), "update_date")
   }
 
-  formDoc(key, callback){
-    this.ds.dbRef().collection("audiences").doc(key).valueChanges().subscribe(doc=>{
+  formDoc(key, callback) {
+    this.ds.dbRef().collection("audiences").doc(key).valueChanges().subscribe(doc => {
       callback(doc)
     })
   }
-  
+
   addForm1(item: any, callback) {
     this.process = true
-    this.ds.dbRef().collection("audiences").doc(item.key).set(item, {merge: true}).then(()=>{
+    this.ds.dbRef().collection("audiences").doc(item.key).set(item, { merge: true }).then(() => {
       this.process = false
       callback(true, null)
-    }).catch(error=>{
+    }).catch(error => {
+      this.process = false
+      callback(false, error)
+    })
+  }
+
+  addSpouse(item: any, callback) {
+    this.process = true
+    const batch = this.ds.batch()
+    const ref = this.ds.firestore().collection("audiences")
+
+    batch.set(ref.doc(item.key), item, { merge: true })
+    batch.update(ref.doc(item.ref), {
+      ref: item.key,
+      isHeader: true
+    })
+
+    batch.commit().then(() => {
+      this.process = false
+      callback(true, null)
+    }).catch(error => {
       this.process = false
       callback(false, error)
     })
@@ -62,10 +82,10 @@ export class FormStore {
     this.process = true
     this.ds.dbRef().collection("audiences").doc(item.key).update({
       photo: null
-    }).then(()=>{
+    }).then(() => {
       this.process = false
       callback(true, null)
-    }).catch(error=>{
+    }).catch(error => {
       this.process = false
       callback(false, error)
     })
@@ -75,10 +95,23 @@ export class FormStore {
     this.process = true
     this.ds.dbRef().collection("audiences").doc(item.key).update({
       photo_cp: null
-    }).then(()=>{
+    }).then(() => {
       this.process = false
       callback(true, null)
-    }).catch(error=>{
+    }).catch(error => {
+      this.process = false
+      callback(false, error)
+    })
+  }
+
+  removePhotoH(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({
+      photo_booking: null
+    }).then(() => {
+      this.process = false
+      callback(true, null)
+    }).catch(error => {
       this.process = false
       callback(false, error)
     })

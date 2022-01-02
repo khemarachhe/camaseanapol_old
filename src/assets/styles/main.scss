@@ -86,7 +86,7 @@
           border-bottom: 1px solid $black;
 
           &.pb{
-            padding-bottom: 60px;
+            padding-bottom: 20px;
           }
 
           .label {
@@ -224,6 +224,7 @@
 
               .price-input {
                 border-bottom: 1px dotted $black !important;
+                text-align: center;
               }
             }
 
@@ -268,13 +269,19 @@
         }
 
         .label-input-container-top {
-          width: 100%;
+          width: 50%;
           margin-top: 20px;
         }
 
         .input-checkboxes-container {
           width: 100%;
           margin-top: 20px;
+
+          .rightside-container{
+            width: 100%;
+            border-bottom: none;
+            padding: 0px;
+          }
 
           .d-meal{
             display: flex;
@@ -417,12 +424,22 @@
             width: 100%;
           }
           .main {
-            font-size: 28px;
+            font-size: 26px;
             margin: 0px;
+            align-items: center;
+            display: flex;
+            cursor: pointer;
+
+            mat-icon{
+              font-size: 24px;
+            }
           }
 
           .sub-main {
             font-size: 14px;
+            .fr{
+              color: #d50000;
+            }
           }
         }
 
@@ -449,6 +466,10 @@
             max-height: 230px;
             margin-left: 15px;
 
+            &.mw{
+              max-height: 430px;
+            }
+
             .change-profile{
               position: absolute;
               bottom: 10px;
@@ -467,11 +488,22 @@
               margin-bottom: 20px;
             }
             .main {
-              font-size: 28px;
+              font-size: 26px;
+              margin: 0px;
+              align-items: center;
+              display: flex;
+              cursor: pointer;
+
+              mat-icon{
+                font-size: 24px;
+              }
             }
   
             .sub-main {
               font-size: 14px;
+              .fr{
+                color: #d50000;
+              }
             }
           }
           
@@ -764,10 +796,21 @@
 
             .main {
               font-size: 10px;
+              margin: 0px;
+              align-items: center;
+              display: flex;
+              cursor: pointer;
+
+              mat-icon{
+                font-size: 9px;
+              }
             }
 
             .sub-main {
               font-size: 5px;
+              .fr{
+                color: #d50000;
+              }
             }
           }
 

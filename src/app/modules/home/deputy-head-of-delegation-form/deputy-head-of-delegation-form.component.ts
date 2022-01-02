@@ -388,7 +388,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         // golf_play, golf_shirt_size, golf_handicap,
       } = f
 
-      const { uid } = this.auth
+      const { uid, profile } = this.auth
 
       const item: IHeadOfDelegationForm = {
         key: this.ITEM ? this.ITEM.key : this.ds.createId(),
@@ -402,6 +402,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         page_key: ConvertService.pageKey(),
         status: recordStatus.active,
         form_type: this.formType,
+        member: profile.member || null,
 
         title,
         full_name,
@@ -482,6 +483,11 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  _addSpouse() {
+    const { key, ref } = this.ITEM
+    this.router.navigate([`/deputy-head-of-delegation/${key}/spouse/${ref || 'draft'}`]);
   }
 
 }

@@ -1,4 +1,10 @@
 
+export const BORNE_ARRAY = [
+  { key: 1, text: 'Borne by Organizing Committee' },
+  { key: 2, text: 'Borne by Delegate' },
+  { key: 3, text: 'Accompanying Person' },
+]
+
 export const MEMBER_TYPE = [
   { key: 1, text: 'Member Type' },
   { key: 2, text: 'Dialogue Partners' },
@@ -50,10 +56,11 @@ export const MONTHS_PERIOD = [
 
 export const formType = {
   form1: { key: 1, text: 'Head of Delegation (HOD)' },
+  form15: { key: 1.5, text: 'Spouse of(HOD)' },
   form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
+  form25: { key: 2.5, text: 'Spouse of(DHOD)' },
   form3: { key: 3, text: 'Delegates' },
   form4: { key: 4, text: 'GOLFER' },
-  form5: { key: 5, text: 'SPOUSE' },
 }
 
 export const formTypeArray = [
