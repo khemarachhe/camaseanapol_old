@@ -106,11 +106,11 @@ export interface IUserGate {
     updated_at: any;
     updated_by: string;
 
-    member: any;
+    member?: any;
     role?:any;
     displayName?:string;
-    gateName:string;
-    gateNameKey:string;
-    deviceName:string;
-    deviceNameKey:string;
+    gateName?:string;
+    gateNameKey?:string;
+    deviceName?:string;
+    deviceNameKey?:string;
 }
