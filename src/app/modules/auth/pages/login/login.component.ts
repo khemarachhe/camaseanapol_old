@@ -77,8 +77,6 @@ export class LoginComponent implements OnInit {
     let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
     memberItems = sortBy(memberItems, ["type.key", "name"])
 
-    console.log('memberItems', memberItems);
-
     this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
 
     const countryItems = await this.auth.fetchCountryCode();

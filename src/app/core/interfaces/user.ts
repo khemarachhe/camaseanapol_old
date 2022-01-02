@@ -18,6 +18,10 @@ export interface IHeadOfDelegationForm {
     page_key: number;
     status: any;
     form_type?: any;
+    member: any;
+    ref?: string;
+    isSpouse?: any;
+    isHeader?: any;
 
     title: string;
     full_name: string;
@@ -30,6 +34,7 @@ export interface IHeadOfDelegationForm {
     name_on_identification_pass: any;
     photo: any,
     photo_cp: any,
+    photo_booking?: any,
 
     organization: any;
     organization_address: any;
@@ -80,16 +85,27 @@ export interface IHeadOfDelegationForm {
     golf_handicap?: any;
 
     hotel_address?: any;
-    hotel_borne?: any;
-    photo_booking?: any;
+
+    hotel_borne1?: any;
+    hotel_borne2?: any;
+    hotel_borne3?: any;
 
     hotel_checkIn_date?: any;
     hotel_checkIn_date_key?: any;
     hotel_checkOut_date?: any;
     hotel_checkOut_date_key?: any;
-    hotel_room_type?: any;
-    hotel_room_price_usd?: any;
-    hotel_room_price_riel?: any;
+
+    hotel_room_type1?: any;
+    hotel_room_price_usd1?: any;
+    hotel_room_price_riel1?: any;
+
+    hotel_room_type2?: any;
+    hotel_room_price_usd2?: any;
+    hotel_room_price_riel2?: any;
+
+    hotel_room_type3?: any;
+    hotel_room_price_usd3?: any;
+    hotel_room_price_riel3?: any;
 
     hotel_room_note?: any;
     hotel_room_rate_included?: any;
@@ -100,17 +116,17 @@ export interface IHeadOfDelegationForm {
 
 }
 export interface IUserGate {
-   key: string;
+    key: string;
     created_at: any;
     created_by: string;
     updated_at: any;
     updated_by: string;
 
     member?: any;
-    role?:any;
-    displayName?:string;
-    gateName?:string;
-    gateNameKey?:string;
-    deviceName?:string;
-    deviceNameKey?:string;
+    role?: any;
+    displayName?: string;
+    gateName?: string;
+    gateNameKey?: string;
+    deviceName?: string;
+    deviceNameKey?: string;
 }

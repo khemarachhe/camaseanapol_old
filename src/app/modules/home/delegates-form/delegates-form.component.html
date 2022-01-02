@@ -68,7 +68,7 @@
             </div>
 
             <div class="field-container field-container-0">
-              <label class="label">Delegates/Spouse: <span class="fr">*</span></label>
+              <label class="label">Delegates/Accompany: <span class="fr">*</span></label>
               <mat-select class="c-select" formControlName="person_type" [compareWith]="compareObjects">
                 <mat-option *ngFor="let item of personTypeList;" [value]="item">
                   {{ item?.text }}
@@ -152,8 +152,13 @@
                 <img [src]="URL" />
               </ng-container>
               <ng-container *ngIf="!URL">
-                <p class="main">Photo</p>
-                <p class="sub-main">(PASSPORT SIZE)</p>
+                <p class="main" (click)="photoFile.click()">
+                  <mat-icon class="mat-icon" role="img">
+                    add_photo_alternate
+                  </mat-icon>
+                  Photo
+                </p>
+                <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
               </ng-container>
               <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
 
@@ -204,6 +209,11 @@
                   <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker2></mat-datepicker>
                 </div>
+
+                <div class="subfield-container subfield-container-0">
+                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
+                </div>
+                
               </div>
             </div>
           </div>
@@ -222,8 +232,13 @@
                   <img [src]="CP_URL" />
                 </ng-container>
                 <ng-container *ngIf="!CP_URL">
-                  <p class="main">Photo</p>
-                  <p class="sub-main">(COPY OF PASSPORT)</p>
+                  <p class="main" (click)="photoFileCP.click()">
+                    <mat-icon class="mat-icon" role="img">
+                      add_photo_alternate
+                    </mat-icon>
+                    Photo
+                  </p>
+                  <p class="sub-main">(COPY OF PASSPORT<span class="fr">*</span>)</p>
                 </ng-container>
                 <input #photoFileCP type="file" accept='image/*' (change)="onSelectedFileCP($event)"
                   style="display:none;" />
@@ -418,18 +433,58 @@
                 <input class="input-dotted" placeholder="Enter address" formControlName="hotel_address">
               </div>
 
-              <div class="input-checkboxes-container">
-                <div class="label-checkbox-container">
-                  <input type="checkbox">
-                  <span>Borne by Organizing Committee</span>
-                </div>
-                <div class="label-checkbox-container">
-                  <input type="checkbox">
-                  <span>Borne by Delegate</span>
-                </div>
-                <div class="label-checkbox-container">
-                  <input type="checkbox">
-                  <span>Accompanying Person</span>
+              <div class="input-checkboxes-container df">
+                <section>
+                  <mat-checkbox formControlName="hotel_borne1" (change)="onChangeHotelBorne1($event)">Borne by
+                    Organizing Committee
+                  </mat-checkbox>
+                </section>
+
+                <section>
+                  <mat-checkbox formControlName="hotel_borne2" (change)="onChangeHotelBorne2($event)">Borne by
+                    Delegate
+                  </mat-checkbox>
+                </section>
+
+                <section>
+                  <mat-checkbox formControlName="hotel_borne3" (change)="onChangeHotelBorne3($event)">Accompanying
+                    Person
+                  </mat-checkbox>
+                </section>
+
+                <div class="rightside-container" *ngIf="isBorne1">
+                  <div class="attachement-file-container">
+                    <p>Hotel booking information</p>
+                    <p class="p-note"><strong>Note:</strong> Please attached your hotel booking information. </p>
+
+                    <div class="photo-container mw">
+                      <div class="btn-close" *ngIf="H_URL">
+                        <button mat-icon-button (click)="onRemovePhotoH()">
+                          <mat-icon class="mat-18">close</mat-icon>
+                        </button>
+                      </div>
+                      <ng-container *ngIf="H_URL">
+                        <img [src]="H_URL" />
+                      </ng-container>
+                      <ng-container *ngIf="!H_URL">
+                        <p class="main" (click)="photoFileH.click()">
+                          <mat-icon class="mat-icon" role="img">
+                            add_photo_alternate
+                          </mat-icon>
+                          Photo
+                        </p>
+                        <p class="sub-main">(HOTEL BOOKING RECEIPT<span class="fr">*</span>)</p>
+                      </ng-container>
+                      <input #photoFileH type="file" accept='image/*' (change)="onSelectedFileH($event)"
+                        style="display:none;" />
+
+                      <div (click)="photoFileH.click()" class="change-profile">
+                        <mat-icon class="mat-icon" role="img">
+                          photo_camera
+                        </mat-icon>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -459,50 +514,47 @@
                   </tr>
                   <tr>
                     <td colspan="2">
-                      <div class="label-checkbox-container">
-                        <input type="checkbox">
-                        <span>Deluxe (Single)</span>
-                      </div>
+                      <section>
+                        <mat-checkbox formControlName="hotel_room_type1" (change)="onChangeRoomType1($event)">Deluxe
+                          (Single)
+                        </mat-checkbox>
+                      </section>
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input">
-                      <span class="for-print">...$</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_usd1">
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input">
-                      <span class="for-print">...</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_riel1">
                     </td>
                   </tr>
                   <tr>
                     <td colspan="2">
-                      <div class="label-checkbox-container">
-                        <input type="checkbox">
-                        <span>Premium (Single)</span>
-                      </div>
+                      <section>
+                        <mat-checkbox formControlName="hotel_room_type2" (change)="onChangeRoomType2($event)">Premium
+                          (Single)
+                        </mat-checkbox>
+                      </section>
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input not-for-print">
-                      <span class="for-print">...$</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_usd2">
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input">
-                      <span class="for-print">...</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_usd2">
                     </td>
                   </tr>
                   <tr>
                     <td colspan="2">
-                      <div class="label-checkbox-container">
-                        <input type="checkbox">
-                        <span>Grand Premium (Single)</span>
-                      </div>
+                      <section>
+                        <mat-checkbox formControlName="hotel_room_type3" (change)="onChangeRoomType3($event)">Grand
+                          Premium (Single)
+                        </mat-checkbox>
+                      </section>
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input">
-                      <span class="for-print">...$</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_usd3">
                     </td>
                     <td class="center">
-                      <input type="text" class="price-input">
-                      <span class="for-print">...</span>
+                      <input type="text" class="price-input" formControlName="hotel_room_price_usd3">
                     </td>
                   </tr>
                   <tr>

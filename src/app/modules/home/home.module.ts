@@ -10,6 +10,8 @@ import { DeputyHeadOfDelegationFormComponent } from './deputy-head-of-delegation
 import { CheckInComponent } from './check-in/check-in.component';
 import { AudienceCardComponent } from './audience-card/audience-card.component';
 import { SetupGateComponent } from './setup-gate/setup-gate.component';
+import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
+import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component';
 
 @NgModule({
   declarations: [
@@ -21,6 +23,8 @@ import { SetupGateComponent } from './setup-gate/setup-gate.component';
     CheckInComponent,
     AudienceCardComponent,
     SetupGateComponent,
+    SpouseOfHodComponent,
+    SpouseOfDhodComponent,
   ],
   imports: [
     CommonModule,

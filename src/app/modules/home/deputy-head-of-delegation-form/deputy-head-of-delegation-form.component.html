@@ -124,8 +124,13 @@
                 <img [src]="URL" />
               </ng-container>
               <ng-container *ngIf="!URL">
-                <p class="main">Photo</p>
-                <p class="sub-main">(PASSPORT SIZE)</p>
+                <p class="main" (click)="photoFile.click()">
+                  <mat-icon class="mat-icon" role="img">
+                    add_photo_alternate
+                  </mat-icon>
+                  Photo
+                </p>
+                <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
               </ng-container>
               <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
 
@@ -177,6 +182,11 @@
                   <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker2></mat-datepicker>
                 </div>
+
+                <div class="subfield-container subfield-container-0">
+                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
+                </div>
+                
               </div>
             </div>
           </div>
@@ -195,8 +205,13 @@
                   <img [src]="CP_URL" />
                 </ng-container>
                 <ng-container *ngIf="!CP_URL">
-                  <p class="main">Photo</p>
-                  <p class="sub-main">(COPY OF PASSPORT)</p>
+                  <p class="main" (click)="photoFileCP.click()">
+                    <mat-icon class="mat-icon" role="img">
+                      add_photo_alternate
+                    </mat-icon>
+                    Photo
+                  </p>
+                  <p class="sub-main">(COPY OF PASSPORT<span class="fr">*</span>)</p>
                 </ng-container>
                 <input #photoFileCP type="file" accept='image/*' (change)="onSelectedFileCP($event)"
                   style="display:none;" />
@@ -386,6 +401,8 @@
 
     <div class="form-action-submit">
       <div class="page-action-container">
+        <button mat-button *ngIf="ITEM" (click)="_addSpouse()"
+          class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
           class="smbtn">Submit</button>
       </div>

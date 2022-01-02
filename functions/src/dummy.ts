@@ -33,7 +33,6 @@ export const invoiceTypesObj = {
     otherFee: { key: 10, text: "Other Fee" },
 };
 
-
 export const invoiceTypesArray = [
     { key: 1, text: "Testing" },
     { key: 2, text: "Tuition Fee" },

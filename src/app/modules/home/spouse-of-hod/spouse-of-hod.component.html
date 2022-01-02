@@ -1,0 +1,691 @@
+<form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection>
+    <div class="close-abs-button">
+        <button mat-icon-button [routerLink]="['/head-of-delegation/' + hId ]">
+            <mat-icon class="mat-18">arrow_back</mat-icon>
+        </button>
+    </div>
+    <div class="firesite__bg--container">
+        <div class="firesite__bg--top">
+            <svg width="5494" height="5614" viewBox="0 0 5494 5614" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity=".5"
+                    d="M5134.73 3946.02c-44.22 489.57-1391.4 1154.88-2007.46 1023.73-616.06-131.15-1802.35-1281.82-1715.71-1816.35 86.63-534.52 1590.06-956.61 2142.86-819.11 552.81 137.51 1624.54 1122.17 1580.31 1611.73z"
+                    fill="#607D8B" fill-opacity=".12"></path>
+                <path
+                    d="M3897.07 3349.92c-353.17 337.39-2360.09 1092.15-2893.89 582.57-533.796-509.58-146.734-2480.36 447.6-2917.86 594.33-437.508 2647.89 33.35 2918.99 439.62 271.11 406.26-119.52 1558.28-472.7 1895.67z"
+                    fill="#0f72c5"></path>
+                <path opacity=".5" fill-rule="evenodd" clip-rule="evenodd"
+                    d="M1887.06 4085.96c783.09-91.81 1772.02-508.68 2010.01-736.04 127.79-122.08 260.49-350.81 364.96-612.27-252.59-200.67-512.44-354.81-707.61-403.36-552.8-137.51-2056.23 284.59-2142.86 819.11-38.44 237.18 173.73 595.66 475.5 932.56z"
+                    fill="#185ABC"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="page-container form-page-container" id="print">
+        <div class="header-box-container">
+            <h1 class="title">40<sup>th</sup> ASEANPOL CONFERENCE</h1>
+            <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
+            <p class="location">Phnom Penh, Cambodia</p>
+        </div>
+
+        <div class="form-name-description-container">
+            <h1 class="form-name">Registration Form</h1>
+            <div class="form-desription-container">
+                <p>
+                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+                    email to
+                    <a>aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
+                </p>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h1 class="section-title">1. SPOUSE</h1>
+            <div class="section-content">
+
+                <div class="blocks-container">
+                    <div class="leftside-container">
+                        <div class="field-container field-container-0">
+                            <label class="label">Salutation/Title: <span class="fr">*</span></label>
+                            <input class="value-input" placeholder="Enter salutation / title" formControlName="title">
+                        </div>
+
+                        <div class="field-container field-container-0">
+                            <label class="label">Full Name: <span class="fr">*</span></label>
+                            <input class="value-input" placeholder="Enter full name" formControlName="full_name">
+                        </div>
+
+                        <div class="field-container field-container-0">
+                            <label class="label">Position/Rank: <span class="fr">*</span></label>
+                            <input class="value-input" placeholder="Enter position / rank" formControlName="rank">
+                        </div>
+
+                        <div class="field-container field-container-0">
+                            <label class="label">Gender: <span class="fr">*</span></label>
+                            <mat-select class="c-select" formControlName="gender" [compareWith]="compareObjects">
+                                <mat-option *ngFor="let item of genderList;" [value]="item">
+                                    {{ item?.text }}
+                                </mat-option>
+                            </mat-select>
+                        </div>
+
+                        <div class="field-container field-container-0">
+                            <label class="label">Preferred Name on Identification Pass:</label>
+                            <input class="value-input" placeholder="Enter preferred name"
+                                formControlName="name_on_identification_pass">
+                        </div>
+
+                        <div class="field-container">
+                            <label class="label subfield-title">Contact Details</label>
+
+                            <div class="subfields-container">
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Organization: <span class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter organization"
+                                        formControlName="organization">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Address of Organization: <span
+                                            class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter address"
+                                        formControlName="organization_address">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Telephone no: <span class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter telephone no"
+                                        formControlName="telephone_no">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Mobile no: <span class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter mobile no"
+                                        formControlName="mobile_no">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Fax no:</label>
+                                    <input class="subfield-value-input" placeholder="Enter fax no"
+                                        formControlName="fax_no">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Email address: <span class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter email"
+                                        formControlName="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rightside-container">
+                        <div class="btn-close-profile" *ngIf="URL">
+                            <button mat-icon-button (click)="onRemovePhoto()">
+                                <mat-icon class="mat-18">close</mat-icon>
+                            </button>
+                        </div>
+                        <div class="photo-container">
+                            <ng-container *ngIf="URL">
+                                <img [src]="URL" />
+                            </ng-container>
+                            <ng-container *ngIf="!URL">
+                                <p class="main" (click)="photoFile.click()">
+                                    <mat-icon class="mat-icon" role="img">
+                                        add_photo_alternate
+                                    </mat-icon>
+                                    Photo
+                                </p>
+                                <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
+                            </ng-container>
+                            <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)"
+                                style="display:none;" />
+
+                            <div (click)="photoFile.click()" class="change-profile">
+                                <mat-icon class="mat-icon" role="img">
+                                    photo_camera
+                                </mat-icon>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blocks-container">
+                    <div class="leftside-container">
+                        <div class="field-container pb">
+                            <label class="label subfield-title">Passport Details</label>
+
+                            <div class="subfields-container">
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Passport No: <span class="fr">*</span></label>
+                                    <input class="subfield-value-input" placeholder="Enter passport no."
+                                        formControlName="passport_no">
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Place of Issue: <span class="fr">*</span></label>
+                                    <input class="autocomplete" type="text" [matAutocomplete]="autoCountry"
+                                        formControlName="passport_place_of_issue">
+                                    <mat-autocomplete #autoCountry="matAutocomplete" [displayWith]="displayItemCountry">
+                                        <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
+                                            {{state?.en_short_name }}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Date of Issue: <span class="fr">*</span></label>
+                                    <input class="input-date" type="text" (click)="adpicker1.open()"
+                                        formControlName="passport_date_of_issue" [matDatepicker]="adpicker1"
+                                        placeholder="Choose a date" />
+                                    <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
+                                    <mat-datepicker #adpicker1></mat-datepicker>
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Date of Expiry: <span class="fr">*</span></label>
+                                    <input class="input-date" type="text" (click)="adpicker2.open()"
+                                        formControlName="passport_date_of_expiry" [matDatepicker]="adpicker2"
+                                        placeholder="Choose a date" />
+                                    <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
+                                    <mat-datepicker #adpicker2></mat-datepicker>
+                                </div>
+
+                                <div class="subfield-container subfield-container-0">
+                                    <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
+                                  </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rightside-container">
+                        <div class="attachement-file-container">
+                            <p>Attach Scanned Copy of Passport</p>
+                            <p class="p-note"><strong>Note:</strong> The attached copy passport must include photo page.
+                            </p>
+
+                            <div class="photo-container">
+                                <div class="btn-close" *ngIf="CP_URL">
+                                    <button mat-icon-button (click)="onRemovePhotoCP()">
+                                        <mat-icon class="mat-18">close</mat-icon>
+                                    </button>
+                                </div>
+                                <ng-container *ngIf="CP_URL">
+                                    <img [src]="CP_URL" />
+                                </ng-container>
+                                <ng-container *ngIf="!CP_URL">
+                                    <p class="main" (click)="photoFileCP.click()">
+                                        <mat-icon class="mat-icon" role="img">
+                                            add_photo_alternate
+                                        </mat-icon>
+                                        Photo
+                                    </p>
+                                    <p class="sub-main">(COPY OF PASSPORT<span class="fr">*</span>)</p>
+                                </ng-container>
+                                <input #photoFileCP type="file" accept='image/*' (change)="onSelectedFileCP($event)"
+                                    style="display:none;" />
+
+                                <div (click)="photoFileCP.click()" class="change-profile">
+                                    <mat-icon class="mat-icon" role="img">
+                                        photo_camera
+                                    </mat-icon>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blocks-container">
+                    <div class="leftside-container" style="border-right: 0px;">
+                        <div class="field-container" style="border-bottom: 0px;">
+                            <label class="label subfield-title">Flight Details</label>
+
+                            <div class="table-0-unresponsive-container">
+                                <table class="table-0">
+                                    <tr>
+                                        <td>Date Time of Arrival</td>
+                                        <td class="td-input">
+                                            <div class="input-flight">
+                                                <div class="input-r">
+                                                    <input class="input-date" type="text" (click)="adpicker5.open()"
+                                                        formControlName="arrival_date" [matDatepicker]="adpicker5"
+                                                        placeholder="Choose a date" />
+                                                    <mat-datepicker-toggle matSuffix [for]="adpicker5">
+                                                    </mat-datepicker-toggle>
+                                                    <mat-datepicker #adpicker5></mat-datepicker>
+                                                </div>
+                                                <div class="input-l">
+                                                    <h4>Time</h4>
+                                                    <input class="hm" type="text" formControlName="arrival_date_hh"
+                                                        placeholder="HH">
+                                                    <input class="hm" type="text" formControlName="arrival_date_mm"
+                                                        placeholder="MM">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Flight No.</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter flight no."
+                                                formControlName="arrival_date_flight_no">
+                                        </td>
+                                        <td>Airline</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter airline's name"
+                                                formControlName="arrival_date_airline">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date Time of Departure</td>
+                                        <td class="td-input">
+                                            <div class="input-flight">
+                                                <div class="input-r">
+                                                    <input class="input-date" type="text" (click)="adpicker6.open()"
+                                                        formControlName="departure_date" [matDatepicker]="adpicker6"
+                                                        placeholder="Choose a date" />
+                                                    <mat-datepicker-toggle matSuffix [for]="adpicker6">
+                                                    </mat-datepicker-toggle>
+                                                    <mat-datepicker #adpicker6></mat-datepicker>
+                                                </div>
+                                                <div class="input-l">
+                                                    <h4>Time</h4>
+                                                    <input class="hm" type="text" formControlName="departure_date_hh"
+                                                        placeholder="HH">
+                                                    <input class="hm" type="text" formControlName="departure_date_mm"
+                                                        placeholder="MM">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Flight No.</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter flight no."
+                                                formControlName="departure_date_flight_no">
+                                        </td>
+                                        <td>Airline</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter airline's name"
+                                                formControlName="departure_date_airline">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="table-0-responsive-container">
+                                <table class="table-0">
+                                    <tr>
+                                        <td>Date Time of Arrival</td>
+                                        <td class="td-input">
+                                            <div class="input-flight">
+                                                <div class="input-r">
+                                                    <input class="input-date" type="text" (click)="adpicker3.open()"
+                                                        formControlName="arrival_date" [matDatepicker]="adpicker3"
+                                                        placeholder="Choose a date" />
+                                                    <mat-datepicker-toggle matSuffix [for]="adpicker3">
+                                                    </mat-datepicker-toggle>
+                                                    <mat-datepicker #adpicker3></mat-datepicker>
+                                                </div>
+                                                <div class="input-l">
+                                                    <h4>Time</h4>
+                                                    <input class="hm" type="text" formControlName="arrival_date_hh"
+                                                        placeholder="HH">
+                                                    <input class="hm" type="text" formControlName="arrival_date_mm"
+                                                        placeholder="MM">
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flight No.</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter flight no."
+                                                formControlName="arrival_date_flight_no">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Airline</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter airline's name"
+                                                formControlName="arrival_date_airline">
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <table class="table-0">
+                                    <tr>
+                                        <td>Date Time of Departure</td>
+                                        <td class="td-input">
+                                            <div class="input-flight">
+                                                <div class="input-r">
+                                                    <input class="input-date" type="text" (click)="adpicker4.open()"
+                                                        formControlName="departure_date" [matDatepicker]="adpicker4"
+                                                        placeholder="Choose a date" />
+                                                    <mat-datepicker-toggle matSuffix [for]="adpicker4">
+                                                    </mat-datepicker-toggle>
+                                                    <mat-datepicker #adpicker4></mat-datepicker>
+                                                </div>
+                                                <div class="input-l">
+                                                    <h4>Time</h4>
+                                                    <input class="hm" type="text" formControlName="departure_date_hh"
+                                                        placeholder="HH">
+                                                    <input class="hm" type="text" formControlName="departure_date_mm"
+                                                        placeholder="MM">
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flight No.</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter flight no."
+                                                formControlName="departure_date_flight_no">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Airline</td>
+                                        <td class="td-input">
+                                            <input type="text" placeholder="Enter airline's name"
+                                                formControlName="departure_date_airline">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">Others (please specify):</label>
+                                <input placeholder="Enter description" formControlName="flight_other">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blocks-container">
+                    <div class="leftside-container" style="border-right: 0px;">
+                        <div class="field-container">
+                            <label class="label subfield-title">Dietary Restrictions</label>
+                            <label class="subfield-subtitle">(All meals are provided is Halal Certified)</label>
+
+                            <div class="input-checkboxes-container">
+
+                                <section>
+                                    <mat-checkbox formControlName="meal_vegetarian"
+                                        (change)="onChangeMeaVegetarian($event)">Vegetarian
+                                    </mat-checkbox>
+                                </section>
+
+                                <div class="d-meal">
+                                    <section>
+                                        <mat-checkbox formControlName="meal_other" (change)="onChangeMealOther($event)">
+                                            Others (please
+                                            specify):
+                                        </mat-checkbox>
+                                    </section>
+
+                                    <div class="label-checkbox-container">
+                                        <input type="text" placeholder="Enter your options"
+                                            formControlName="meal_other_description">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blocks-container">
+                    <div class="leftside-container" style="border-right: 0px;">
+                        <div class="field-container">
+                            <label class="label subfield-title">Hotel Accommodation</label>
+
+                            <div class="label-input-container label-input-container-top">
+                                <label class="label">Address:</label>
+                                <input class="input-dotted" placeholder="Enter address" formControlName="hotel_address">
+                            </div>
+
+                            <div class="input-checkboxes-container df">
+                                <section>
+                                    <mat-checkbox formControlName="hotel_borne1" (change)="onChangeHotelBorne1($event)">
+                                        Borne by
+                                        Organizing Committee
+                                    </mat-checkbox>
+                                </section>
+
+                                <section>
+                                    <mat-checkbox formControlName="hotel_borne2" (change)="onChangeHotelBorne2($event)">
+                                        Borne by
+                                        Delegate
+                                    </mat-checkbox>
+                                </section>
+
+                                <section>
+                                    <mat-checkbox formControlName="hotel_borne3" (change)="onChangeHotelBorne3($event)">
+                                        Accompanying
+                                        Person
+                                    </mat-checkbox>
+                                </section>
+
+                                <div class="rightside-container" *ngIf="isBorne1">
+                                    <div class="attachement-file-container">
+                                        <p>Hotel booking information</p>
+                                        <p class="p-note"><strong>Note:</strong> Please attached your hotel booking
+                                            information. </p>
+
+                                        <div class="photo-container mw">
+                                            <div class="btn-close" *ngIf="H_URL">
+                                                <button mat-icon-button (click)="onRemovePhotoH()">
+                                                    <mat-icon class="mat-18">close</mat-icon>
+                                                </button>
+                                            </div>
+                                            <ng-container *ngIf="H_URL">
+                                                <img [src]="H_URL" />
+                                            </ng-container>
+                                            <ng-container *ngIf="!H_URL">
+                                                <p class="main" (click)="photoFileH.click()">
+                                                    <mat-icon class="mat-icon" role="img">
+                                                        add_photo_alternate
+                                                    </mat-icon>
+                                                    Photo
+                                                </p>
+                                                <p class="sub-main">(HOTEL BOOKING RECEIPT<span class="fr">*</span>)</p>
+                                            </ng-container>
+                                            <input #photoFileH type="file" accept='image/*'
+                                                (change)="onSelectedFileH($event)" style="display:none;" />
+
+                                            <div (click)="photoFileH.click()" class="change-profile">
+                                                <mat-icon class="mat-icon" role="img">
+                                                    photo_camera
+                                                </mat-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-1-unresponsive-container">
+                                <table class="table-1">
+                                    <tr>
+                                        <td style="width: 25%;">Check-in Date:</td>
+                                        <td style="width: 25%;" class="hotel-room">
+                                            <input class="input-date" type="text" (click)="adpicker7.open()"
+                                                formControlName="hotel_checkIn_date" [matDatepicker]="adpicker7"
+                                                placeholder="Choose a date" />
+                                            <mat-datepicker-toggle matSuffix [for]="adpicker7"></mat-datepicker-toggle>
+                                            <mat-datepicker #adpicker7></mat-datepicker>
+
+                                        </td>
+                                        <td style="width: 25%;">Check-out Date:</td>
+                                        <td style="width: 25%;" class="hotel-room">
+                                            <input class="input-date" type="text" (click)="adpicker8.open()"
+                                                formControlName="hotel_checkOut_date" [matDatepicker]="adpicker8"
+                                                placeholder="Choose a date" />
+                                            <mat-datepicker-toggle matSuffix [for]="adpicker8"></mat-datepicker-toggle>
+                                            <mat-datepicker #adpicker8></mat-datepicker>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="center" colspan="2">Type of Room Required</td>
+                                        <td class="center">Rate (USD/room/night)</td>
+                                        <td class="center">Rate (RIEL/room/night)</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <section>
+                                                <mat-checkbox formControlName="hotel_room_type1"
+                                                    (change)="onChangeRoomType1($event)">Deluxe
+                                                    (Single)
+                                                </mat-checkbox>
+                                            </section>
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_usd1">
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_riel1">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <section>
+                                                <mat-checkbox formControlName="hotel_room_type2"
+                                                    (change)="onChangeRoomType2($event)">Premium
+                                                    (Single)
+                                                </mat-checkbox>
+                                            </section>
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_usd2">
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_usd2">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <section>
+                                                <mat-checkbox formControlName="hotel_room_type3"
+                                                    (change)="onChangeRoomType3($event)">Grand
+                                                    Premium (Single)
+                                                </mat-checkbox>
+                                            </section>
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_usd3">
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input"
+                                                formControlName="hotel_room_price_usd3">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            <div class="label-input-container">
+                                                <label class="label">Note:</label>
+                                                <input class="input-dotted" placeholder="Enter note"
+                                                    formControlName="hotel_room_note">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="table-1-responsive-container">
+                                <table class="table-1">
+                                    <tr>
+                                        <td style="width: 50%;">Check-in Date:</td>
+                                        <td style="width: 50%;">Check-out Date:</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 50%;"><input type="text" class="price-input"
+                                                style="width: 100%;"></td>
+                                        <td style="width: 50%;"><input type="text" class="price-input"
+                                                style="width: 100%;"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="center" colspan="2" style="line-height: 30px;">
+                                            <div class="label-checkbox-container">
+                                                <input type="checkbox">
+                                                <span>Deluxe (Single)</span>
+                                            </div>
+
+                                            <div class="label-checkbox-container">
+                                                <input type="checkbox">
+                                                <span>Premium (Single)</span>
+                                            </div>
+
+                                            <div class="label-checkbox-container">
+                                                <input type="checkbox">
+                                                <span>Grand Premium (Single)</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="center">Rate (USD/room/night)</td>
+                                        <td class="center">Rate (RIEL/room/night)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="center">
+                                            <input type="text" class="price-input" style="width: 100%;">
+                                            <span class="for-print">...$</span>
+                                        </td>
+                                        <td class="center">
+                                            <input type="text" class="price-input" style="width: 100%;">
+                                            <span class="for-print">...</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            <div class="label-input-container" style="margin-top: 0px;">
+                                                <label class="label">Note:</label>
+                                                <input class="input-dotted" placeholder="Enter note"
+                                                    formControlName="hotel_room_note">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">Room Rate Included:</label>
+                                <input class="input-dotted" placeholder="Enter room rate included"
+                                    formControlName="hotel_room_rate_included">
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">Check-in:</label>
+                                <input class="input-dotted" placeholder="Enter check-in"
+                                    formControlName="hotel_room_checkIn">
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">Check-out:</label>
+                                <input class="input-dotted" placeholder="Enter check-out"
+                                    formControlName="hotel_room_checkOut">
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">Remarks for Payment:</label>
+                                <input class="input-dotted" placeholder="Enter remark for payment"
+                                    formControlName="hotel_remark_payment">
+                            </div>
+
+                            <div class="label-input-container">
+                                <label class="label">(More Information. Please Contact):</label>
+                                <input class="input-dotted" placeholder="Enter contact more information"
+                                    formControlName="hotel_contact">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-action-submit">
+            <div class="page-action-container">
+                <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
+                    class="smbtn">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>

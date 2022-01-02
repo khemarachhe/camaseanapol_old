@@ -162,6 +162,11 @@
     color: #fff;
     min-width: 76px;
     padding: 4px;
+
+    &.btn-l{
+      padding: 4px 15px;
+      margin-right: 10px;
+    }
   }
 }
 .app-center {
