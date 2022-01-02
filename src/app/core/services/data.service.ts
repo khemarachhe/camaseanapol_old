@@ -199,6 +199,10 @@ export class DataService {
     return this.db.collection('designation', ref)
   }
 
+  memberCountriesInstitutionsRef(ref?: QueryFn) {
+    return this.db.collection('member_countries_institutions', ref)
+  }
+
   dbRef() {
     return this.db;
   }

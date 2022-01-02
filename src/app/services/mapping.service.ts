@@ -11,7 +11,7 @@ import firebase from 'firebase/compat/app';
 export class MappingService {
   static autoComplete(stateCtrl: AbstractControl, data: any[], type: string, field?: string) {
     return stateCtrl.valueChanges.pipe(startWith(''),
-      map(state => state ? this.filterStates(data, stateCtrl.value, type, field) : data.slice())
+      map(state => state ? this.filterStates(data, stateCtrl?.value, type, field) : data.slice())
     );
   }
 
