@@ -2,12 +2,14 @@
 @import "~@angular/material/theming";
 
 @import "./styles/variables.scss";
+@import "./styles/constants";
 @import "./assets/styles/app.scss";
 @import "./styles/fonts.scss";
 @import "./styles/auth.scss";
 @import "./styles/header.scss";
 @import "./styles/sidebar.scss";
 @import "./styles/buttons.scss";
+@import "./styles/tables";
 @import "./styles/app.scss";
 @import "./styles/app-loading.scss";
 @import "./styles/responsive.scss";

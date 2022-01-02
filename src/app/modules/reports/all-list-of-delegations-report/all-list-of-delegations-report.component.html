@@ -1,0 +1,169 @@
+
+<div class="app-container-nav has-border-bottom" style="min-width: unset;">
+    <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+        aria-label="Example icon-button with a menu">
+        <span>ជ្រើសរើសប្រទេស</span>
+        <i class="material-icons">arrow_drop_down</i>
+    </button>
+    <mat-menu #menuInspection="matMenu">
+        <div class="options-lags" (click)="$event.stopPropagation();">
+     
+        </div>
+    </mat-menu>
+
+
+
+    <div class="flex1"></div>
+    <button mat-button class="options-dashboard primary" (click)="null">
+        <i class="material-icons">print</i>
+        <span>បោះពុម្ព</span>
+    </button>
+</div>
+<div class="report-container">
+
+    <div class="report-wrapper" id="print">
+
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <div class="report-header">
+                                <!-- <div class="d-flex">
+                                    <div class="left-tbox left-tbox-g-title">
+                                        <div>ក្រសួងមហាផ្ទៃ</div>
+                                        <div>អគ្គនាយកដ្ឋានអន្តោប្រវេសន៍</div>
+                                        <div>នាយកដ្ឋានជនបរទេសអន្តោប្រវេស ជាអ្នកវិនិយោគឯកជន</div>
+                                        <div>
+                                            លេខ:
+                                        </div>
+                                    </div>
+                                    <div class="flex-1"></div>
+                                    <div class="bavacana">
+                                        <div>ព្រះរាជាណាចក្រកម្ពុជា</div>
+                                        <div>ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                                        <div class="star">3</div>
+                                    </div>
+                                </div> -->
+
+                                <div class="d-flex" style="align-items: center; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <p class="center-title">
+                                            List of Delegation in ASEANAPOL Conference
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="tb-master-print">
+                       
+                                <tbody class="table-body">
+
+                                    <tr class="table-row" >
+                                        <th class="table-col center" colspan="6">
+                                            <strong>ប្រ៊ុយណេ</strong>
+                                        </th>
+                                    </tr>
+                                    <tr class="table-row" >
+                                        <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
+                                        <th class="table-col center" rowspan="2"  style="width: 100px;"> Name</th>
+                                        <th class="table-col center" rowspan="2"  > Designation</th>
+                                        <th class="table-col center" rowspan="2" > Rank/Position </th>
+
+                                        <th class="table-col center " colspan="2" style="width: 100px;">
+                                            Flight Schedule
+                                        </th>
+                                   
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            Arrival
+                                        </th>
+                                        <th>
+                                            Departure
+                                        </th>
+                                    </tr>
+
+                                    <tr *ngFor="let item of [1,1,1];let i=index">
+                                        <td class="table-col center">{{i+1}}</td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                      
+                                    </tr>
+
+                                    <tr class="table-row" >
+                                        <th class="table-col center" colspan="6">
+                                            <strong>សិង្ហបុរី</strong>
+                                        </th>
+                                    </tr>
+                                    <tr class="table-row" >
+                                        <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
+                                        <th class="table-col center" rowspan="2"  style="width: 100px;"> Name</th>
+                                        <th class="table-col center" rowspan="2"  > Designation</th>
+                                        <th class="table-col center" rowspan="2" > Rank/Position </th>
+
+                                        <th class="table-col center " colspan="2" style="width: 100px;">
+                                            Flight Schedule
+                                        </th>
+                                   
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            Arrival
+                                        </th>
+                                        <th>
+                                            Departure
+                                        </th>
+                                    </tr>
+
+                                    <tr *ngFor="let item of [1,1,1];let i=index">
+                                        <td class="table-col center">{{i+1}}</td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                      
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                           
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td>
+                        <div class="page-footer-space"></div>
+                    </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</div>

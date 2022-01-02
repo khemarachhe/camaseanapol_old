@@ -1,0 +1,155 @@
+
+<div class="app-container-nav has-border-bottom" style="min-width: unset;">
+    <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+        aria-label="Example icon-button with a menu">
+        <span>ជ្រើសរើសប្រទេស</span>
+        <i class="material-icons">arrow_drop_down</i>
+    </button>
+    <mat-menu #menuInspection="matMenu">
+        <div class="options-lags" (click)="$event.stopPropagation();">
+     
+        </div>
+    </mat-menu>
+
+
+
+    <div class="flex1"></div>
+    <button mat-button class="options-dashboard primary" (click)="null">
+        <i class="material-icons">print</i>
+        <span>បោះពុម្ព</span>
+    </button>
+</div>
+
+<div class="report-container">
+
+    <div class="report-wrapper" id="print">
+
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <div class="report-header">
+                                <!-- <div class="d-flex">
+                                    <div class="left-tbox left-tbox-g-title">
+                                        <div>ក្រសួងមហាផ្ទៃ</div>
+                                        <div>អគ្គនាយកដ្ឋានអន្តោប្រវេសន៍</div>
+                                        <div>នាយកដ្ឋានជនបរទេសអន្តោប្រវេស ជាអ្នកវិនិយោគឯកជន</div>
+                                        <div>
+                                            លេខ:
+                                        </div>
+                                    </div>
+                                    <div class="flex-1"></div>
+                                    <div class="bavacana">
+                                        <div>ព្រះរាជាណាចក្រកម្ពុជា</div>
+                                        <div>ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                                        <div class="star">3</div>
+                                    </div>
+                                </div> -->
+
+                                <div class="d-flex" style="align-items: center; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <p class="center-title">
+                                            បញ្ជីឈ្មោះប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="tb-master-print">
+                                <thead class="table-header">
+                                
+                                    <tr class="table-row" >
+                                        <th class="table-col center"  style="width: 26px;">ល.រ</th>
+                                        <th class="table-col center"   > ប្រទេស</th>
+                                        <th class="table-col center"   > ប្រធានប្រតិភូ</th>
+                                        <th class="table-col center"   > ឋានៈ</th>
+                                        <th class="table-col center"   > សរុប</th>
+                                        <th class="table-col center"   > ប្រតិភូពេញសិទ្ធិ</th>
+                                        <th class="table-col center"   > ភរិយា</th>
+                                        <th class="table-col center"   >មន្ត្រីអមដំណើរ </th>
+                                        <th class="table-col center"   > កីឡាករហ្គោល </th>
+                                    </tr>
+                                 
+
+                                </thead>
+                                <tbody class="table-body">
+                                    <tr *ngFor="let item of [1,1,1];let i=index">
+                                        <td class="table-col center">{{i+1}}</td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                        <td class="table-col ">
+
+                                        </td>
+                                      
+                                    </tr>
+
+                                    <tr>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   > សរុប </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+                                        <td class="table-col center"   >  </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <!-- <div class="rpnote">
+                                <strong class="title">សំគាល់:</strong>
+                                <ol>
+                                    <li>
+                                        <p>គណៈប្រតិភូមានចំនួនសរុប 15 រូបក្នុងនោះ:</p>
+                                        <p>- ភរិយាមានចំនួន 01 រូប</p>
+                                        <p>- គណៈប្រតិភូពេញសិទ្ធិ មានចំនួន 05 រូប</p>
+                                        <p>- គណៈប្រតិភូអមដំណើរ មានចំនួន 05 រូប</p>
+                                        <p>- កីឡាករហ្គោល មានចំនួន 04 រូប</p>
+                                    </li>
+
+                                    <li>
+                                        <p>ការមកដល់ចែកជា 2ក្រុម:</p>
+                                        <p>- មកដល់ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក តាមជើងហោះហើរ MI602</p>
+                                        <p>- មកដល់ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក តាមជើងហោះហើរ MI602</p>
+                                    </li>
+                                    <li>
+                                        <p>ធ្វើមាតុភូមិនិវត្តន៍ ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក តាមជើងហោះហើរ MI602</p>
+                                    </li>
+                                </ol>
+                            </div> -->
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td>
+                        <div class="page-footer-space"></div>
+                    </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</div>
