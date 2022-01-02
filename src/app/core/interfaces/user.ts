@@ -61,4 +61,6 @@ export interface IUserGate {
     displayName?:string;
     gateName:string;
     gateNameKey:string;
+    deviceName:string;
+    deviceNameKey:string;
 }

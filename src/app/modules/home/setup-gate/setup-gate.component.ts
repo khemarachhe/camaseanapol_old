@@ -34,7 +34,8 @@ export class SetupGateComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({
       user: [null, [Validators.required, MappingService.validSelected.bind(this)]],
-      gate: [null, [Validators.required], this.checkExistRef()]
+      gate: [null, [Validators.required], this.checkExistRef()],
+      deviceName: [null, [Validators.required], this.checkExistDeviceRef()]
     })
     this.user = this.form.controls['user']
     const users = await this.store.fetchUsers();
@@ -63,24 +64,50 @@ export class SetupGateComponent implements OnInit {
     }
   }
 
-  _optionSelected(event:MatAutocompleteSelectedEvent){
-    const {value}=event?.option;
+
+  private checkExistDeviceRef() {
+    return (control: AbstractControl) => {
+      const value = control?.value;
+      const item: IUserGate = this.form?.value?.user || null;
+      if (typeof value === 'string') {
+        return this.db.usersRef(ref => ref.where('deviceNameKey', '==', toNameKey(value)).limit(1))
+          .get()
+          .pipe(
+            debounceTime(1000),
+            take(1),
+            map(arr => {
+              if (item?.deviceNameKey !== toNameKey(value)) {
+                const val = !arr.empty ? { nameAvailable: true } : null;
+                return val;
+              }
+              return null;
+            })
+          )
+      }
+    }
+  }
+
+  _optionSelected(event: MatAutocompleteSelectedEvent) {
+    const { value } = event?.option;
     this.form.patchValue({
-      gate:value?.gateName
+      gate: value?.gateName,
+      deviceName:value?.deviceName
     })
   }
 
   _onSave(f: any) {
     if (this.form.valid) {
       this.form.disable()
-      const { user, gate } = f;
+      const { user, gate, deviceName } = f;
       const { uid } = this.auth
       const item: IUserGate = {
         ...user,
         updated_at: this.db.serverTimestamp(),
         updated_by: uid,
         gateName: gate,
-        gateNameKey: toNameKey(gate)
+        gateNameKey: toNameKey(gate),
+        deviceName: deviceName,
+        deviceNameKey: toNameKey(deviceName)
       }
       this.store.save(item).then(() => {
         this.snackBar.open(`Gate has been connect with this account successful.`, "Done", { duration: 3000 });
