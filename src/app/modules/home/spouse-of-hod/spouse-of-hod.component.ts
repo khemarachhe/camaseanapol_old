@@ -89,6 +89,7 @@ export class SpouseOfHodComponent implements OnInit {
   ITEM;
   id;
   hId: string;
+  bId: string;
   formType = formType.form15;
   SELECTED_PHOTO: any = null;
   SELECTED_PHOTO_CP: any = null;
@@ -134,6 +135,7 @@ export class SpouseOfHodComponent implements OnInit {
     this.route.params.forEach(async params => {
       this.id = params["sid"];
       this.hId = params["id"];
+      this.bId = params["bid"];
 
       const designationItems = await this.baseStore.fetchList(this.ds.designationRef(ref => ref.where("status.key", "==", 1)))
       this.filteredStatesDesignation = MappingService.autoComplete(this.designation, MappingService.orderBy(designationItems, "name"), "name");
@@ -166,8 +168,8 @@ export class SpouseOfHodComponent implements OnInit {
             // this.shirtSizeSelected = golf_shirt_size;
 
             this.form.patchValue({
-              title, full_name, person_type, rank, 
-              gender: gender, 
+              title, full_name, person_type, rank,
+              gender: gender,
               name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue,
               passport_date_of_issue: passport_date_of_issue ? passport_date_of_issue.toDate() : null,
@@ -289,6 +291,14 @@ export class SpouseOfHodComponent implements OnInit {
         ).subscribe(res => { });
 
     })
+  }
+
+  onBack() {
+    if(this.bId === 'add'){
+      this.router.navigate([`/head-of-delegation/${this.hId}`]);
+    }else{
+      this.router.navigate([`/`]);
+    }
   }
 
   onChangeMeaVegetarian(event) {
@@ -809,9 +819,9 @@ export class SpouseOfHodComponent implements OnInit {
 
       this.store.addSpouse(item, (success, error) => {
         if (success) {
-          const {key, ref} = item
+          const { key, ref } = item
           this.form.enable();
-          this.router.navigate([`head-of-delegation/${ref}/spouse/${key}`]);
+          this.router.navigate([`head-of-delegation/${ref}/spouse/${key}/${this.bId}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {
             duration: 2000
           });

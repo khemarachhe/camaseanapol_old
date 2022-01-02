@@ -27,13 +27,11 @@ export class HomeComponent implements OnInit {
     public adStore: AudiencesStore,
     private dialog: MatDialog,
 
-    
+
   ) { }
 
   ngOnInit(): void {
-    const {uid} = this.auth;
-    console.log(this.auth);
-    
+    const { uid } = this.auth;
     this.adStore.fetchData(uid)
   }
 
@@ -56,9 +54,36 @@ export class HomeComponent implements OnInit {
   }
 
   async onLink(item) {
-    const { uid } = this.auth
-    const data = await this.store.fetchFormArray(item, uid)
-    this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
+    // const { uid } = this.auth
+    // const data = await this.store.fetchFormArray(item, uid)
+    // this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
+    this.router.navigate([`${item?.link}/draft`])
+  }
+
+  create(item: any) {
+    const { form_type } = item
+    switch (form_type.key) {
+      case 1:
+        this.router.navigate([`/head-of-delegation/${item?.key}`]);
+        break;
+      case 1.5:
+        this.router.navigate([`head-of-delegation/${item?.ref}/spouse/${item?.key}/home`]);
+        break;
+      case 2:
+        this.router.navigate([`/deputy-head-of-delegation/${item?.key}`]);
+        break;
+      case 2.5:
+        this.router.navigate([`deputy-head-of-delegation/${item?.ref}/spouse/${item?.key}/home`]);
+        break;
+      case 3:
+        this.router.navigate([`/delegates/${item?.key}`]);
+        break;
+      case 4:
+        this.router.navigate([`/golfer/${item?.key}`]);
+        break;
+      default:
+        break;
+    }
   }
 
 }

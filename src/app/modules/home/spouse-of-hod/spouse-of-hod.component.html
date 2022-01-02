@@ -1,6 +1,6 @@
 <form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection>
     <div class="close-abs-button">
-        <button mat-icon-button [routerLink]="['/head-of-delegation/' + hId ]">
+        <button mat-icon-button (click)="onBack()">
             <mat-icon class="mat-18">arrow_back</mat-icon>
         </button>
     </div>
