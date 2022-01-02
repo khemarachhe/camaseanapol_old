@@ -108,6 +108,8 @@ export interface IUserGate {
 
     role?: any;
     displayName?: string;
-    gateName: string;
-    gateNameKey: string;
+    gateName?: string;
+    gateNameKey?: string;
+
+    member: any;
 }

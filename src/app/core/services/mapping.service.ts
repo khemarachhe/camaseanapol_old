@@ -521,6 +521,11 @@ const uatCourses = [
   "AESP 106"
 ]
 
+export function sortBy(data: any[], fields: any[]) {
+  const list = _.sortBy(data, fields);
+  return list;
+}
+
 export function orderBy(data: Array<any>, field: string) {
   return _.orderBy(data, [field])
 }
