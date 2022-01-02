@@ -912,10 +912,16 @@ mat-option {
     margin: 0;
     tr{
       td, th{
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid #e3e3e3;
         vertical-align: middle;
         text-align: left;
         padding: 8px 24px;
+      }
+      &:hover{
+        td{
+          background-color: #e8f0fe;
+          cursor: pointer;
+        }
       }
     }
   }

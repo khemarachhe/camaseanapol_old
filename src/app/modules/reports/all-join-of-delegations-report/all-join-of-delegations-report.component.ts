@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PrintService } from 'src/app/services/print.service';
 
 @Component({
   selector: 'app-all-join-of-delegations-report',
@@ -7,9 +8,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AllJoinOfDelegationsReportComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+    private ps:PrintService
+  ) { }
 
   ngOnInit(): void {
   }
 
+  print() {
+    this.ps.print('#print', 'a4l');
+  }
 }
