@@ -20,6 +20,7 @@ import { CheckedItemPipe } from './pipes/checked-item.pipe';
 import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
 import { DashboardNavComponent } from './components/dashboard-nav/dashboard-nav.component';
 import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component';
+import { FilterSumArrayPipe } from './pipes/filter-sum-array.pipe';
 
 const modules = [
   CommonModule,
@@ -45,7 +46,8 @@ const components = [
   SpringboardComponent,
   CheckedItemPipe,
   ReportLayoutComponent,
-  DashboardNavComponent
+  DashboardNavComponent,
+  FilterSumArrayPipe,
 ];
 @NgModule({
   declarations: [

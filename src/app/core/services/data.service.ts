@@ -28,6 +28,7 @@ export class DataService {
     .where('create_by','==', userKey)
     );
   }
+  
   autoColelctionDaikaRef(provinceKey: string) {
     return this.db.collection('judgments', ref => ref
       .where('status.key', '==', 1)
@@ -182,6 +183,13 @@ export class DataService {
     return firebase.firestore.FieldValue.serverTimestamp();
   }
 
+  compareWith(o1: any, o2: any): boolean {
+    if (o2) return o1?.key === o2?.key;
+  }
+  displayName(item: any): string {
+    return item ? item.name : item;
+  }
+
   fireFieldValue() {
     return firebase.firestore.FieldValue;
   }
@@ -207,6 +215,13 @@ export class DataService {
 
   memberCountriesInstitutionsRef(ref?: QueryFn) {
     return this.db.collection('member_countries_institutions', ref)
+  }
+  contactsRef(ref?: QueryFn) {
+    return this.db.collection('contacts', ref)
+  }
+
+  audiencesDBRef(ref?: QueryFn) {
+    return this.db.collection('audiences', ref)
   }
 
   dbRef() {

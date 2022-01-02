@@ -369,6 +369,10 @@ export class ConvertService {
   }
 }
 
+export function sumArray(data: Array<any>, field: string) {
+  if (!data) return 0;
+  return data.reduce((a, b) => a + Number(b[field]), 0)
+}
 
 export function toUpperCase(value: string) {
   if (value === "" || value === undefined) {

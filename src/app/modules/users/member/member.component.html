@@ -1,0 +1,67 @@
+<div class="page-container full" *mobxAutorun>
+    <div class="action-bar">
+      <div class="nav-content">
+        <h3 class="head-title">
+            សមាជិក
+        </h3>
+        <div class="action-item">
+          <button mat-button (click)="create(null)" class="enbutton primary">បង្កើតសមាជិក</button>
+        </div>
+      </div>
+      <nav mat-tab-nav-bar>
+        <a mat-tab-link *ngFor="let link of tabs" [routerLink]="link.path" routerLinkActive #rla="routerLinkActive"
+          [active]="rla.isActive">{{link.label}}</a>
+      </nav>
+    </div>
+  
+    <div class="page-doc">
+        <table class="as-table-wrapper">
+          <thead>
+            <tr>
+              <th class="center" style="width: 80px;">
+                ល.រ
+              </th>
+              <th class="left">
+                ឈ្មោះ
+              </th>
+              <th class="left">
+                ប្រភេទសមាជិក
+              </th>
+              <th>
+              </th>
+            </tr>
+          </thead>
+          <tbody #container>
+            <tr *ngFor="let item of store?.data; let i = index">
+              <td class="center">
+                {{item?.order}}
+              </td>
+              <td>
+                <div class="rows ">
+                  <div class="tb-logo" style="margin-right: 8px;">
+                    <img [src]="item?.file?.downloadUrl || URL" alt="" width="100%">
+                  </div>
+                  <strong>{{item?.name}}</strong>
+                </div>
+              </td>
+              <td>
+                  {{item?.type?.text}}
+              </td>
+              <td style="width: 64px;">
+                <div class="card-list-action">
+                  <button mat-icon-button [matMenuTriggerFor]="menu">
+                    <i class="material-icons">more_vert</i>
+                  </button>
+                  <mat-menu #menu="matMenu">
+                    <button mat-menu-item (click)="create(item)">
+                      <mat-icon>edit</mat-icon>
+                      <span>កែប្រែ</span>
+                    </button>
+                  </mat-menu>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+    </div>
+  </div>

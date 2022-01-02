@@ -42,5 +42,11 @@ export const Tabs = {
     occupation: [
         { path: '/apps/occupation', label: 'បញ្ជីមុខងារ' },
     ],
+    members: [
+        { path: '/apps/members', label: 'បញ្ជី' },
+    ],
+    contacts: [
+        { path: '/apps/contacts', label: 'បញ្ជី' },
+    ],
 }
 

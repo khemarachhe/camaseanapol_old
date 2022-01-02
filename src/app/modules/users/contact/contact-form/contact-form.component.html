@@ -1,0 +1,104 @@
+<form [formGroup]="form" class="dialog-content-wrapper">
+    <div class="dialog-header">
+        <h2 mat-dialog-title>{{title}}</h2>
+        <div class="space1"></div>
+        <div mat-button mat-icon-button (click)="dialogRef.close()">
+            <mat-icon class="mat-18">clear</mat-icon>
+        </div>
+    </div>
+    <mat-dialog-content class="form-wrapper">
+        <div class="photo-pro">
+            <div class="avatar">
+                <img [src]="URL" />
+                <div (click)="photoFile.click()" class="change-profile">
+                    <mat-icon class="mat-icon" role="img">
+                        photo_camera
+                    </mat-icon>
+                </div>
+            </div>
+            <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
+        </div>
+  
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Name</mat-label>
+                <input #inputRef  cdkFocusInitial matInputAutofocus formControlName="name" matInput placeholder="Name">
+                <mat-error *ngIf="form.controls['name'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Designation</mat-label>
+                <input  formControlName="designation" required
+                    matInput placeholder="Designation">
+                <mat-error *ngIf="form.controls['designation'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input  formControlName="email" required
+                    matInput placeholder="Email">
+                <mat-error *ngIf="form.controls['email'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Phone</mat-label>
+                <input  formControlName="phone" required
+                    matInput placeholder="Phone number">
+                <mat-error *ngIf="form.controls['phone'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-hashtag">
+            <h4>For member's contact</h4>
+            <div class="form-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>Member</mat-label>
+                    <input formControlName="member" [matAutocomplete]="autoUnit" matInput placeholder="Select member">
+                    <mat-autocomplete [displayWith]="ds.displayName" #autoUnit="matAutocomplete">
+                        <mat-option *ngFor="let item of filteredOptionMember | async;let i=index" [value]="item">
+                            {{item?.name}}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <mat-error *ngIf="form.controls['member'].hasError('required')">
+                        This field is required.
+                    </mat-error>
+                    <mat-error *ngIf="form.controls['member'].hasError('validKey')">
+                        Please select item from list.
+                    </mat-error>
+
+                    <button *ngIf="form?.value?.member" matSuffix mat-icon-button aria-label="Clear"
+                        (click)="addTag(form?.value?.member)" type="submit">
+                        <mat-icon>add_circle</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+            <mat-chip-list class="example-chip">
+                <mat-chip class="example-box" *ngFor="let tag of store?.country_members" (removed)="removeTag(tag)">
+                    {{tag?.name}}
+                    <button matChipRemove>
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-list>
+        </div>
+
+
+    </mat-dialog-content>
+    <mat-progress-bar mode="determinate" [value]="storage?.uploadPercent | async " *ngIf="storage?.startUpload">
+    </mat-progress-bar>
+    <mat-dialog-actions align="end">
+        <div class="flex1"></div>
+        <a mat-button mat-dialog-close class="cancel-btn">Cancel</a>
+        <button class="submit-btn" mat-button type="submit" (click)="_onSave(form.value)">Save</button>
+    </mat-dialog-actions>
+</form>

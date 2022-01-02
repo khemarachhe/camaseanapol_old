@@ -5,16 +5,6 @@
         <div class="ac-ln-background"></div>
         <div class="sticky-content">
             <ul class="navigation-menu nav-exp" style="margin-top: 16px; margin-bottom: 16px;">
-                <li class="navigation-menu-item">
-                    <a class="m-content" [routerLink]="['/reports/list-of-delegations']" routerLinkActive="active">
-                        <mat-icon class="mat-18">
-                            calendar_today
-                        </mat-icon>
-                        <div class="m-text">
-                            បញ្ជីឈ្មោះគណៈប្រតិភូ
-                        </div>
-                    </a>
-                </li>
 
                 <li class="navigation-menu-item">
                     <a [routerLink]="['/reports/list-of-chairperson-delegations']" routerLinkActive="active" class="m-content">
@@ -23,6 +13,17 @@
                         </mat-icon>
                         <div class="m-text">
                             បញ្ជីឈ្មោះប្រធាន និង តួលេខសរុប
+                        </div>
+                    </a>
+                </li>
+
+                <li class="navigation-menu-item">
+                    <a class="m-content" [routerLink]="['/reports/list-of-delegations']" routerLinkActive="active">
+                        <mat-icon class="mat-18">
+                            calendar_today
+                        </mat-icon>
+                        <div class="m-text">
+                            បញ្ជីឈ្មោះគណៈប្រតិភូ
                         </div>
                     </a>
                 </li>
@@ -38,7 +39,7 @@
                     </a>
                 </li>
 
-                <li class="navigation-menu-item">
+                <!-- <li class="navigation-menu-item">
                     <a class="m-content" [routerLink]="['/reports/all-join-of-delegations']" routerLinkActive="active">
                         <mat-icon class="mat-18">
 
@@ -52,7 +53,7 @@
                             បញ្ជីរាយនាមគណៈប្រតិភូក្នុងកិច្ចប្រជុំ
                         </div>
                     </a>
-                </li>
+                </li> -->
 
             </ul>
 

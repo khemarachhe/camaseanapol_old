@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ReportStore } from 'src/app/core/stores/report.store';
 import { PrintService } from 'src/app/services/print.service';
 
 @Component({
@@ -8,11 +10,18 @@ import { PrintService } from 'src/app/services/print.service';
 })
 export class ListOfDelegationsReportComponent implements OnInit {
 
+  ITEM;
   constructor(
-    private ps:PrintService
+    private ps:PrintService,
+    private store: ReportStore,
+    private route: ActivatedRoute,
+
   ) { }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    this.route.queryParams.subscribe(async queryParams => {
+      this.ITEM = await this.store.fetchReport2(queryParams)
+    })
   }
 
   print() {
