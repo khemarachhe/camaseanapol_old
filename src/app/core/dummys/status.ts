@@ -6,7 +6,7 @@ export const BORNE_ARRAY = [
 ]
 
 export const MEMBER_TYPE = [
-  { key: 1, text: 'Member Type' },
+  { key: 1, text: 'Member Countries' },
   { key: 2, text: 'Dialogue Partners' },
   { key: 3, text: 'Observer' },
 ]
@@ -714,3 +714,4 @@ export const PHOTO_LIB = {
   EMPTY_COVER: '/src/assets/images/GDI-Doc-Cover-2.jpg'
 }
 export type ImageSizeType = '200' | '400' | '680' | '720' | '1024' | '1280' | '1920'
+

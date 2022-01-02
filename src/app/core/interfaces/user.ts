@@ -1,3 +1,5 @@
+import { IFile } from "src/app/services/fireStorage.service";
+
 export interface IUser {
     key: string;
     uid: string;
@@ -129,4 +131,45 @@ export interface IUserGate {
     gateNameKey?: string;
     deviceName?: string;
     deviceNameKey?: string;
+}
+
+
+export interface IMember {
+    key: string,
+    created_at: any;
+    created_by: string;
+    updated_by?: string;
+    updated_at?: any;
+    keyword: string[];
+    status: any;
+    date_key: number;
+    page_key: number;
+    //store info
+    order:number;
+    file?: IFile,
+    name: string;
+    nameKey:string;
+    country?:any;
+    type:any;
+}
+
+export interface IContact {
+    key: string,
+    created_at: any;
+    created_by: string;
+    updated_by?: string;
+    updated_at?: any;
+    keyword: string[];
+    status: any;
+    date_key: number;
+    page_key: number;
+    //store info
+    file?: IFile,
+    name: string;
+    nameKey:string;
+    email:string;
+    phone:string;
+    designation:string;
+    country_members:any[];
+    country_members_obj:any;
 }

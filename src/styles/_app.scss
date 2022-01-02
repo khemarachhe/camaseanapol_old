@@ -163,7 +163,7 @@
     min-width: 76px;
     padding: 4px;
 
-    &.btn-l{
+    &.btn-l {
       padding: 4px 15px;
       margin-right: 10px;
     }
@@ -285,6 +285,7 @@
   .mat-form-field {
     width: 100%;
   }
+ 
 }
 
 .check-in-container {
@@ -355,12 +356,6 @@ mat-select {
       width: unset;
       text-align: left;
     }
-  }
-}
-
-mat-option {
-  .mat-option-text {
-    text-align: center !important;
   }
 }
 
@@ -485,7 +480,7 @@ mat-option {
   grid-template-columns: 256px 1fr;
   grid-gap: 0;
   overflow-y: auto;
-  background-color: #EFF2F5;
+  background-color: #eff2f5;
   .complementary {
     max-width: 360px;
     position: sticky;
@@ -528,7 +523,7 @@ mat-option {
     grid-template-columns: 256px 1fr;
   }
 }
-.page-doc{
+.page-doc {
   padding: 30px;
   position: relative;
 }
@@ -603,11 +598,11 @@ mat-option {
     }
     .m-text {
       padding: 7px 10px;
-      font-weight: 600;
+      font-weight: 500;
       flex: 1;
-      font-family: $font;
+      font-family: $appFont;
       line-height: normal;
-      font-size: 15px;
+      font-size: 14px;
     }
   }
 
@@ -785,11 +780,12 @@ mat-option {
     font-size: 14px;
     background: #1a73e8;
     color: #fff;
-    font-family: system-ui,-apple-system,BlinkMacSystemFont,\.SFNSText-Regular,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,Battambang,Siemreap,cursive;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+      \.SFNSText-Regular, Roboto, Open Sans, Helvetica Neue, Helvetica, Arial,
+      sans-serif, Battambang, Siemreap, cursive;
     border-radius: 50px;
   }
 }
-
 
 .action-bar {
   background: #fff;
@@ -839,9 +835,6 @@ mat-option {
   }
 }
 
-
-
-
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
   background-color: $primary !important;
 }
@@ -854,7 +847,7 @@ mat-option {
     background-color: transparent;
   }
 
-  .input-date{
+  .input-date {
     flex: 1;
     margin-left: 10px;
     background-color: #fff;
@@ -865,27 +858,28 @@ mat-option {
     outline: 0 !important;
     padding: 9px 11px !important;
     box-sizing: border-box;
-    color: rgba(0,0,0,.9);
+    color: rgba(0, 0, 0, 0.9);
     width: 80% !important;
-    font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Open Sans,
+      Helvetica Neue, Helvetica, Arial, sans-serif;
     border-radius: 3px;
     box-sizing: border-box;
     text-align: center;
   }
 }
 
-.field-container{
-  &.fs-multi{
+.field-container {
+  &.fs-multi {
     display: flex;
     flex-direction: column;
   }
-  .field-multi-select{
+  .field-multi-select {
     flex-direction: row;
     display: flex;
     width: 100%;
     margin: 0px 5px 0 0px;
   }
-  .field-list{
+  .field-list {
     margin-top: 15px;
   }
 }
@@ -905,7 +899,6 @@ mat-option {
   border-top-right-radius: 3px !important;
   height: 3px !important;
 }
-
 
 .mat-nav-bar {
   &.mat-accordion {
@@ -954,18 +947,19 @@ mat-option {
   font-size: 15px;
   background-color: #fff;
   color: #00758f;
-  font-family: system-ui,-apple-system,BlinkMacSystemFont,\.SFNSText-Regular,Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,Battambang,Siemreap,Khmer OS Battambang;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, \.SFNSText-Regular,
+    Roboto, Open Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Battambang,
+    Siemreap, Khmer OS Battambang;
   box-shadow: 0 2px 4px 0 #0000000f;
 }
 
-
-.app-home-listing-container{
+.app-home-listing-container {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: 1295px;
 
-  .app-home-listing{
+  .app-home-listing {
     background: #fff;
     border-radius: 18px;
     overflow: hidden;
@@ -973,24 +967,104 @@ mat-option {
     box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
     transition: all 0.3s cubic-bezier(0, 0, 0.5, 1);
   }
-  .home-listing-table{
+  .home-listing-table {
     width: 100%;
     border-collapse: collapse;
     border-spacing: 0;
     margin: 0;
-    tr{
-      td, th{
+    tr {
+      td,
+      th {
         border-bottom: 1px solid #e3e3e3;
         vertical-align: middle;
         text-align: left;
         padding: 12px 24px;
       }
-      &:hover{
-        td{
+      &:hover {
+        td {
           background-color: #e8f0fe;
           cursor: pointer;
         }
       }
     }
+  }
+}
+.ac-ln-background {
+  background-color: rgba(255, 255, 255, 0.7);
+  transition-property: background-color, backdrop-filter,
+    -webkit-backdrop-filter;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+
+.tooltipClass {
+  font-family: $appFont !important;
+  font-size: 16px;
+  background-color: rgba(#000, 0.8) !important;
+  box-shadow: 0 6px 14px 0 rgba(#000, 0.3), 0 2px 4px 0 rgba(#000, 0.1);
+  text-transform: capitalize;
+}
+
+.photo-pro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  .avatar {
+    background-size: cover;
+    margin: 0;
+    object-fit: contain;
+    vertical-align: middle;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    box-shadow: 0 5px 28px 0 rgb(0 0 0 / 10%);
+    position: relative;
+    margin-bottom: 24px;
+    img {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      border-radius: 100px;
+      border: 0;
+    }
+
+    .change-profile {
+      position: absolute;
+      bottom: 0;
+      right: 8px;
+      background-color: #fff;
+      padding: 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+}
+.rows{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.form-hashtag {
+  background: $secondary;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 0 6px;
+  h4 {
+    margin-bottom: 4px;
+    font-size: 14px;
+    padding-bottom: 0;
+    font-family: $appFont;
+  }
+  .mat-standard-chip {
+    font-family: $appFont;
   }
 }

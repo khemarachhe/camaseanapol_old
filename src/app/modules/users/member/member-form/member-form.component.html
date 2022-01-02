@@ -1,0 +1,79 @@
+<form [formGroup]="form" class="dialog-content-wrapper">
+    <div class="dialog-header">
+        <h2 mat-dialog-title>{{title}}</h2>
+        <div class="space1"></div>
+        <div mat-button mat-icon-button (click)="dialogRef.close()">
+            <mat-icon class="mat-18">clear</mat-icon>
+        </div>
+    </div>
+    <mat-dialog-content class="form-wrapper">
+        <div class="photo-pro">
+            <div class="avatar">
+                <img [src]="URL" />
+                <div (click)="photoFile.click()" class="change-profile">
+                    <mat-icon class="mat-icon" role="img">
+                        photo_camera
+                    </mat-icon>
+                </div>
+            </div>
+            <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Order</mat-label>
+                <input #inputRef type="number" cdkFocusInitial matInputAutofocus formControlName="order" required
+                    matInput placeholder="Member no">
+                <mat-error *ngIf="form.controls['order'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Name</mat-label>
+                <input formControlName="name" matInput placeholder="Name">
+                <mat-error *ngIf="form.controls['name'].hasError('required')">
+                    This field is required.
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Member type</mat-label>
+                <mat-select formControlName="type" required [compareWith]="ds?.compareWith">
+                    <mat-option *ngFor="let item of MEMBER_TYPE;let j=index;" [value]="item">
+                        {{item?.text}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Country</mat-label>
+                <input [matAutocomplete]="autoAccountType" required
+                    formControlName="country" matInput placeholder="Select country" />
+                <mat-autocomplete [displayWith]="ds.displayName"
+                    #autoAccountType="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredOptionCountry | async;let i = index" [value]="item">
+                        {{ item?.name }}
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['country'].hasError('required')">
+                    This field is required.
+                </mat-error>
+                <mat-error *ngIf="form.controls['country'].hasError('validKey')">
+                   Please select item from list.
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+       
+    </mat-dialog-content>
+    <mat-progress-bar mode="determinate" [value]="storage?.uploadPercent | async " *ngIf="storage?.startUpload">
+    </mat-progress-bar>
+    <mat-dialog-actions align="end">
+        <div class="flex1"></div>
+        <a mat-button mat-dialog-close class="cancel-btn">Cancel</a>
+        <button class="submit-btn" mat-button type="submit" (click)="_onSave(form.value)">Save</button>
+    </mat-dialog-actions>
+</form>
