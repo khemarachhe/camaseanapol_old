@@ -1,8 +1,8 @@
 import * as functions from 'firebase-functions';
 import * as admin from "firebase-admin";
-import { pushToArray, pushToObject, toDateKey } from './mapping.service';
+import { pushToArray, pushToObject, sortBy, toDateKey } from './mapping.service';
 import * as CryptoJS from 'crypto-js';
-import { CONFIG } from './dummy';
+import { CONFIG, formType } from './dummy';
 
 const cors = require('cors')({ origin: true });
 const corsHandler = cors;
@@ -344,6 +344,87 @@ export const scanCardCheckIn = functions.https.onRequest(async (req, res) => {
         } catch (error) {
 
             return res.status(200).send({ data: null, error: error, code: 500, message: "Server no found11", success: false })
+        }
+    });
+});
+
+// STATISTIC
+
+export const fetchReport1 = functions.https.onRequest(async (req, res) => {
+    return corsHandler(req, res, () => {
+        try {
+
+            const db = admin.firestore();
+            const ref = db.collection("audiences").where("status.key", "==", 1);;
+            const memberRef = db.collection("member_countries_institutions").where("status.key", "==", 1);
+
+            return admin.firestore().runTransaction(async transaction => {
+
+                let memberData: any = [];
+                const memberDocs = await transaction.get(memberRef.select("key", "name", "type"));
+                memberData = memberDocs.empty ? [] : memberDocs.docs.map(m => ({
+                    key: m.data().key,
+                    name: m.data().name,
+                    type: m.data().type,
+                }));
+                memberData = sortBy(memberData, ["type.key", "name"])
+
+                // GET DATA
+                let condition = null;
+                condition = ref
+                condition = condition.select("member", "form_type", "full_name", "rank"
+                );
+
+                const reportDocRef = await transaction.get(condition);
+                let reportAllDocs = reportDocRef.empty ? [] : reportDocRef.docs.map(m => ({
+                    member: m.data().member,
+                    form_type: m.data().form_type,
+                    full_name: m.data().full_name,
+                    rank: m.data().rank,
+
+                }));
+
+                const memberStatistic = memberData.map((v: any) => {
+                    const sByMember = reportAllDocs.filter((m: any) => m.member && m.member.key === v.key)
+
+                    const hodData = sByMember.find(m => m.form_type && m.form_type.key === formType.form1.key)
+
+                    const total = sByMember.length;
+                    const totalH = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
+                    const totalS = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || m.form_type.key === formType.form25.key).length;
+
+                    const totalD = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key).length
+                    const totalG = sByMember.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
+
+                    return ({
+                        key: v.key,
+                        name: v.name,
+                        hodName: hodData ? hodData.full_name : null,
+                        hodRank: hodData ? hodData.rank : null,
+                        total,
+                        totalH,
+                        totalS,
+
+                        totalD,
+                        totalG,
+                    })
+                })
+
+                // return memberStatistic;
+
+                return res.status(200).send({ data: memberStatistic, error: null, success: true });
+
+            })
+                .then(data => {
+
+                    return res.status(200).send({ data: data, error: null, success: true });
+                }).catch(error => {
+
+                    return res.status(500).send({ data: null, error: error, success: false })
+                })
+        } catch (error) {
+
+            return res.status(500).send({ data: null, error: error, success: false })
         }
     });
 });

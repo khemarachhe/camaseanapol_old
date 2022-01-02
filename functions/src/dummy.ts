@@ -1,6 +1,16 @@
 export const CONFIG = {
     eKey: "123456$#@$^@1ERF",
 }
+
+export const formType = {
+    form1: { key: 1, text: 'Head of Delegation (HOD)' },
+    form15: { key: 1.5, text: 'Spouse of(HOD)' },
+    form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
+    form25: { key: 2.5, text: 'Spouse of(DHOD)' },
+    form3: { key: 3, text: 'Delegates' },
+    form4: { key: 4, text: 'GOLFER' },
+  }
+  
 export const SCAN_CARD_TYPE = {
     students: { key: 1, name: 'Students', kh_name: 'សិស្ស' },
     lectures: { key: 2, name: 'Lectures', kh_name: 'សាស្ត្រាចារ្យ' },
