@@ -1,0 +1,75 @@
+import { action, observable} from 'mobx';
+import { Injectable, NgZone } from '@angular/core';
+import { DataService } from '../services/data.service';
+import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { Observable, Subscription } from 'rxjs';
+import { orderBy } from '../services/mapping.service';
+
+@Injectable({ providedIn: 'root' })
+export class AudiencesStore {
+  @observable public data = [];
+  @observable public educationData = [];
+  @observable public subjectScore = [];
+  @observable public selectedGrade = null;
+  @observable public selectedProgram = null;
+  
+  @observable public sessionShift = [];
+  @observable public campusGroup = [];
+  @observable public loading = false;
+  @observable public config = null;
+  @observable public process = false;
+  @observable public empty = false;
+  @observable public adding: boolean = false;
+
+  @observable public done = false;
+  @observable public fetch = false;
+  @observable public lastVisible: any = new Date();
+
+  @observable public templateItems: any[] = [];
+  @observable public templateGroups: any[] = [];
+  @observable public totalTemplateItems: 0;
+
+  @observable public options: any[] = [];
+  @observable public STRING_TOPIC: any[] = [];
+  @observable public TOPIC_STRINGS: any[] = [];
+  @observable public TOPIC_FILE: any[] = [];
+
+  @observable public STRING_TOPIC_ANSWERS: any[] = [];
+  @observable public WORD_BANK: any[] = [];
+
+  @observable public programTermItems: any[] = [];
+  @observable public fetching: boolean = false;
+
+
+  selectedFiles: any;
+  uploadFolder;
+  uploads: any[];
+  allPercentage: Observable<any>;
+  files: Observable<any>;
+
+  subscribeBaseData: Subscription = null;
+  constructor(private ds: DataService,
+    private db: AngularFirestore,
+  ) { }
+  @action
+  unsubscribe() {
+    this.subscribeBaseData && this.subscribeBaseData.unsubscribe();
+    this.options = [];
+    this.data = [];
+    this.WORD_BANK = [];
+  }
+  @action
+  fetchData(uid, callback?: (items: any[]) => void) {
+    this.loading = true;
+    this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
+    const ref = this.ds.audiencesRef(uid)
+    this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
+      this.data = docs;
+      console.log('data', this.data);
+      
+      this.empty = docs.length === 0;
+      this.loading = false;
+      callback && callback(this.data)
+    })
+  }
+}

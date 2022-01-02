@@ -6,6 +6,7 @@ import { formTypeArray } from 'src/app/core/dummys/status';
 import { FormStore } from 'src/app/core/stores/form.store';
 import { MatDialog } from '@angular/material/dialog';
 import { SetupGateComponent } from '../setup-gate/setup-gate.component';
+import { AudiencesStore } from 'src/app/core/stores/audiences.store';
 
 @Component({
   selector: 'app-home',
@@ -23,10 +24,17 @@ export class HomeComponent implements OnInit {
     public auth: AuthStore,
     private router: Router,
     private store: FormStore,
+    public adStore: AudiencesStore,
     private dialog: MatDialog,
+
+    
   ) { }
 
   ngOnInit(): void {
+    const {uid} = this.auth;
+    console.log(this.auth);
+    
+    this.adStore.fetchData(uid)
   }
 
   _onSignOut = () => {
