@@ -13,7 +13,7 @@ export class GateStore {
 
     @action
     fetchUsers = async () => {
-        const items = await lastValueFrom(this.ds.usersRef(ref => ref.where('role.key', '==', 2)).get())
+        const items = await lastValueFrom(this.ds.usersRef(ref => ref.where('role.key', '==', 1)).get())
         return pushToArray(items)
     }
 
