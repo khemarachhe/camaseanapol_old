@@ -1,43 +1,60 @@
 import { Injectable } from '@angular/core';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
-import { observable, action, } from 'mobx';
+import { action, observable } from 'mobx';
 import { Observable } from 'rxjs';
-import { ImageSizeType, PHOTO_LIB } from '../core/dummys/status';
-import { DataService } from '../core/services/data.service';
+import { DataService } from 'src/app/core/services/data.service';
+export interface IFile {
+  key: string;
+  filename: string;
+  name: string;
+  downloadUrl: string;
+  downloadURL: string;
+  fileType: string;
+  type: string;
+  fileSize: number;
+}
 @Injectable({
   providedIn: 'root'
 })
 export class FireStorageService {
-  fileUrl: string = null;
+  fileUrl: any = null;
 
-  loading: boolean = false;
   constructor(private storage: AngularFireStorage,
     private ds: DataService) { }
 
 
+  @observable uploadPercent: Observable<number>;
+  @observable startUpload: boolean = false;
 
-  async getDownloadUrlResizeImage(filename: string, size: string) {
-    if (filename) {
-      this.loading = true;
-      const ext = filename.split('.').pop()
-      const fPath = filename.split('/');
-      const pathItems = fPath.slice(1, fPath.length - 1)
-      const fileSplit = filename.split('.');
-      const filePathName = fileSplit[0].split('/');
-      const file_name = filePathName[filePathName.length - 1]
-      let folderPath: string = '';
-      pathItems.map(p => {
-        folderPath = `${folderPath}/${p}`
-      })
-      folderPath = `${folderPath}/thumbs/${file_name}_${size}.${ext}`;
-      const ref = this.storage.ref(folderPath);
-      const imgUrl = await ref.getDownloadURL().toPromise().then(res => {
-        return res
-      }).catch(error => PHOTO_LIB.EMPTY_AVATAR)
-      this.loading = false;
-      return imgUrl
+  @action
+  async upload(fileItems: any[]) {
+    const selectedFiles: any[] = [];
+
+    for await (const file of fileItems) {
+      this.startUpload = true;
+      const soundPath = `/files/${this.ds.createId()}${file.name}`;
+      const soundTask = this.uploadSelectedFile(file, soundPath);
+
+      this.uploadPercent = soundTask.percentageChanges();
+      const downloadURL: any = (await soundTask.then(async (f) => {
+        return f.ref.getDownloadURL()
+      }));
+      let fileType = file.type.split('/').slice(0, -1).join('/');
+      const files: IFile = {
+        key: this.ds.createId(),
+        filename: soundPath,
+        name: file.name,
+        downloadUrl: downloadURL,
+        downloadURL: downloadURL,
+        fileType: file.type,
+        type: fileType,
+        fileSize: file.size,
+      }
+      selectedFiles.push(files)
+      this.startUpload = false;
     }
-    return PHOTO_LIB.EMPTY_AVATAR;
+
+    return selectedFiles
   }
 
   uploadFile(event, filePath) {
@@ -63,55 +80,17 @@ export class FireStorageService {
     };
   }
 
-  storageRef(filePath: string) {
+  storageRef(filePath) {
     return this.storage.ref(filePath);
-  }
-
-  @observable uploadPercent: Observable<number>;
-  @observable startUpload: boolean = false;
-
-  @action
-  async upload(fileItems: any[]) {
-    const selectedFiles: any[] = [];
-
-    for await (const file of fileItems) {
-      this.startUpload = true;
-      const soundPath = `/files/${this.ds.createId()}${file.name}`;
-      const soundTask = this.uploadSelectedFile(file, soundPath);
-
-      this.uploadPercent = soundTask.percentageChanges();
-      const downloadURL: any = (await soundTask.then(async (f) => {
-        return f.ref.getDownloadURL()
-      }));
-      let fileType = file.type.split('/').slice(0, -1).join('/');
-      const files = {
-        key: this.ds.createId(),
-        filename: soundPath,
-        name: file.name,
-        downloadUrl: downloadURL,
-        fileType: file.type,
-        type: fileType,
-        fileSize: file.size,
-      }
-      selectedFiles.push(files)
-      this.startUpload = false;
-    }
-
-    return selectedFiles
-  }
-
-  async delete(fileItems: any[]) {
-    for await (const file of fileItems) {
-      this.storage.ref(file.filename).delete()
-    }
   }
 
   async deleteFile(file: any) {
     this.storage.ref(file.filename).delete()
   }
 
-
 }
+
+export type ImageSizeType = '200' | '400' | '680' | '720' | '1024' | '1280' | '1920'
 
 export function transformImageSameTokenNo(uri: string, size: ImageSizeType) {
   const [pathUrl, token, rawPath] = UrlToPath(uri)
@@ -134,7 +113,7 @@ export function fileNameAddSize(pathUrl: string, size?: ImageSizeType) {
   const imgname = pathUrl.split('/').pop()?.split('.').slice(0, -1).join('.') || pathUrl.split('/').pop() || ''
   const path = pathUrl.split('/').slice(0, -1).join('/')
   const urlWithoutExt = pathUrl.replace(/\.[^/.]+$/, '') || ''
-  const ext = pathUrl.replace(urlWithoutExt, '') || ''
+  const ext = pathUrl.replace(urlWithoutExt, '') || '';
   const imgSize = size ? `_${size}x${size}` : ''
   const name = `${imgname}${imgSize}${ext}`
   return [path, name]

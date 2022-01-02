@@ -57,80 +57,29 @@
                             <strong>រៀបចំទិន្នន័យ</strong>
                         </mat-panel-title>
                         <mat-panel-description *ngIf="!expansions.one">
-                            មន្ត្រីសមត្ថកិច្ច, ប្រភេទអាជីវកម្ម, តួនាទី, ទិន្នន័យខេត្ត/ក្រុង, សញ្ជាតិ, ប្រភេទទិដ្ឋការ
+                            សមាជិក, ទំនាក់ទំនង
                         </mat-panel-description>
                     </mat-expansion-panel-header>
                     <ul class="navigation-menu" style="padding: 0;">
+
                         <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/user-account']" routerLinkActive="active">
+                            <div class="m-content" [routerLink]="['/apps/members']" routerLinkActive="active">
                                 <mat-icon>
-                                    supervised_user_circle
+                                    people_alt
                                 </mat-icon>
                                 <span class="m-text">
-                                    មន្ត្រីសមត្ថកិច្ច
-                                </span>
-                            </div>
-                        </li>
-                        <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/business-type']" routerLinkActive="active">
-                                <mat-icon>
-                                    business_center
-                                </mat-icon>
-                                <span class="m-text">
-                                    ប្រភេទអាជីវកម្ម
-                                </span>
-                            </div>
-                        </li>
-                        <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/occupation']" routerLinkActive="active">
-                                <mat-icon>
-                                    work
-                                </mat-icon>
-                                <span class="m-text">
-                                    មុខងារពលករ
-                                </span>
-                            </div>
-                        </li>
-                        <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/user-role']" routerLinkActive="active">
-                                <mat-icon>
-                                    perm_contact_calendar
-                                </mat-icon>
-                                <span class="m-text">
-                                    តួនាទី
+                                    សមាជិក
                                 </span>
                             </div>
                         </li>
 
                         <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/geo']" routerLinkActive="active">
+                            <div class="m-content" [routerLink]="['/apps/contacts']" routerLinkActive="active">
                                 <mat-icon>
-                                    map
+                                    contacts
                                 </mat-icon>
                                 <span class="m-text">
-                                    ទិន្នន័យខេត្ត/ក្រុង
-                                </span>
-                            </div>
-                        </li>
-
-                        <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/nationality']" routerLinkActive="active">
-                                <mat-icon>
-                                    public
-                                </mat-icon>
-                                <span class="m-text">
-                                    សញ្ជាតិ
-                                </span>
-                            </div>
-                        </li>
-
-                        <li class="navigation-menu-item">
-                            <div class="m-content" [routerLink]="['/apps/visa-type']" routerLinkActive="active">
-                                <mat-icon>
-                                    badge
-                                </mat-icon>
-                                <span class="m-text">
-                                    ប្រភេទទិដ្ឋការ
+                                    ទំនាក់ទំនង
                                 </span>
                             </div>
                         </li>
@@ -143,7 +92,4 @@
     <div class="main-content" style="height: calc(100vh - 60px);">
         <router-outlet></router-outlet>
     </div>
-    <!-- <div class="complementary">
-        <chart-and-inspect></chart-and-inspect>
-    </div> -->
 </main>
