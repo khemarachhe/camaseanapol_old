@@ -100,7 +100,7 @@ export interface IHeadOfDelegationForm {
 
 }
 export interface IUserGate {
-    key: string;
+   key: string;
     created_at: any;
     created_by: string;
     updated_at: any;
