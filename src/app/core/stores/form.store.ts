@@ -49,7 +49,33 @@ export class FormStore {
   
   addForm1(item: any, callback) {
     this.process = true
-    this.ds.dbRef().collection("audiences").doc(item.key).set(item).then(()=>{
+    this.ds.dbRef().collection("audiences").doc(item.key).set(item, {merge: true}).then(()=>{
+      this.process = false
+      callback(true, null)
+    }).catch(error=>{
+      this.process = false
+      callback(false, error)
+    })
+  }
+
+  removePhoto(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({
+      photo: null
+    }).then(()=>{
+      this.process = false
+      callback(true, null)
+    }).catch(error=>{
+      this.process = false
+      callback(false, error)
+    })
+  }
+
+  removePhotoCP(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({
+      photo_cp: null
+    }).then(()=>{
       this.process = false
       callback(true, null)
     }).catch(error=>{

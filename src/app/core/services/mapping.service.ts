@@ -2,11 +2,7 @@ import { AbstractControl } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import * as _ from 'lodash';
 import { map, startWith } from 'rxjs/operators';
-import 'rxjs/add/operator/debounceTime';
-import 'rxjs/add/operator/distinctUntilChanged';
-import 'rxjs/add/operator/switchMap';
 import * as moment from 'moment';
-import { Observable } from 'rxjs';
 import { ConvertService } from './convert.service';
 
 @Injectable({
@@ -524,6 +520,13 @@ const uatCourses = [
   "AESP 105",
   "AESP 106"
 ]
+
+export function orderBy(data: Array<any>, field: string) {
+  return _.orderBy(data, [field])
+}
+export function orderByDesc(data: Array<any>, field: string) {
+  return _.orderBy(data, [field], ['desc'])
+}
 
 export function dateKeyToDate(dateKey: string | number) {
   return Number(moment(dateKey, 'YYYYMMDD').toDate())

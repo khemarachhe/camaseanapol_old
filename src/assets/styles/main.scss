@@ -17,6 +17,10 @@
     font-size: 16px;
     font-family: $title-font;
   }
+
+  .location {
+    margin: 0;
+  }
 }
 
 .form-name-description-container {
@@ -81,10 +85,18 @@
           padding: 20px;
           border-bottom: 1px solid $black;
 
+          &.pb{
+            padding-bottom: 60px;
+          }
+
           .label {
             font-size: 14px;
             font-weight: bold;
             font-family: $primary-font;
+
+            .fr{
+              color: #d50000;
+            }
           };
 
           .value-input, .subfield-value-input {
@@ -94,6 +106,8 @@
             padding: 10px 0px;
             margin-left: 10px;
             border-bottom: 1px solid $black;
+            border-bottom-style: dotted;
+            text-align: center;
           }
 
           .subfield-title {
@@ -117,6 +131,9 @@
               .subfield-label {
                 font-size: 14px;
                 font-family: $primary-font;
+                .fr{
+                  color: #d50000;
+                }
               };
 
               &:first-child {
@@ -150,14 +167,32 @@
                 width: 100%;
                 border: none;
                 outline: none;
-                padding: 10px;
+                padding: 10px 0px;
+                border-bottom: 1px dotted $black;
+                text-align: center;
               }
             }
-
-            .td-input {
-              padding: 0px;
-            }
           }
+        }
+
+        .table-0-unresponsive-container {
+          display: block;
+        }
+
+        .table-0-responsive-container {
+          display: none;
+
+          .td-input {
+            width: 50%;
+          }
+        }
+
+        .table-1-unresponsive-container {
+          display: block;
+        }
+
+        .table-1-responsive-container {
+          display: none;
         }
 
         .table-1 {
@@ -180,7 +215,7 @@
                 width: 100%;
                 border: none;
                 outline: none;
-                padding: 10px;
+                padding: 10px 0px;
               }
 
               input[type=checkbox] {
@@ -188,8 +223,7 @@
               }
 
               .price-input {
-                width: auto !important;
-                border-bottom: 1px solid $black !important;
+                border-bottom: 1px dotted $black !important;
               }
             }
 
@@ -225,7 +259,7 @@
             border: none;
             padding: 10px 0px;
             margin-left: 20px;
-            border-bottom: 1px solid $black;
+            border-bottom: 1px dotted $black;
 
             &.input-dotted {
               border-bottom-style: dotted;
@@ -241,6 +275,14 @@
         .input-checkboxes-container {
           width: 100%;
           margin-top: 20px;
+
+          .d-meal{
+            display: flex;
+
+            section{
+              margin-top: 10px;
+            }
+          }
 
           .label-checkbox-container {
             margin-bottom: 8px;
@@ -260,6 +302,8 @@
               padding: 10px 0px;
               margin-left: 20px;
               border-bottom: 1px solid $black;
+              border-bottom-style: dotted;
+              text-align: center;
             }
           }
         }
@@ -293,8 +337,10 @@
 
               .label-value-container {
                 display: flex;
+                align-items: center;
 
                 h4 {
+                  margin: 0;
                   font-size: 14px;
                   font-weight: bold;
                   font-family: $primary-font;
@@ -312,6 +358,7 @@
                   padding: 5px 0px;
                   margin: 0px 10px;
                   border-bottom: 1px dotted $black;
+                  text-align: center;
                 }
               }
             }
@@ -335,10 +382,11 @@
 
         display: flex;
         justify-content: flex-end;
+        position: relative;
 
         .photo-container {
           width: 300px;
-          height: 400px;
+          height: 386px;
           border: 1px solid $black;
 
           display: flex;
@@ -350,9 +398,27 @@
           line-height: 30px;
           font-weight: bold;
           font-family: $primary-font;
-
+          position: relative;
+          border-radius: 5px;
+          .change-profile{
+            position: absolute;
+            bottom: 10px;
+            left: -19px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid $black;
+            padding: 6px;
+            border-radius: 100%;
+            cursor: pointer;
+          }
+          img{
+            width: 100%;
+          }
           .main {
             font-size: 28px;
+            margin: 0px;
           }
 
           .sub-main {
@@ -362,10 +428,64 @@
 
         .attachement-file-container {
           width: 100%;
-          text-align: left;
+          text-align: center;
 
+          .photo-container {
+            border: 1px solid $black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+  
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            font-family: $primary-font;
+            position: relative;
+            border-radius: 5px;
+
+            width: auto;
+            padding-top: 20px;
+            max-height: 230px;
+            margin-left: 15px;
+
+            .change-profile{
+              position: absolute;
+              bottom: 10px;
+              left: -19px;
+              background-color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border: 1px solid $black;
+              padding: 6px;
+              border-radius: 100%;
+              cursor: pointer;
+            }
+            img{
+              max-width: 300px;
+              margin-bottom: 20px;
+            }
+            .main {
+              font-size: 28px;
+            }
+  
+            .sub-main {
+              font-size: 14px;
+            }
+          }
+          
           p {
             font-size: 14px;
+            font-weight: bold;
+            font-family: $primary-font;
+            margin: 0px;
+          }
+
+          .p-note{
+            margin: 3px 0px 8px 0;
+            color: #666;
+            font-size: 12px;
             font-weight: bold;
             font-family: $primary-font;
           }
@@ -401,6 +521,10 @@
 
     .date, .location {
       font-size: 12px;
+    }
+
+    .location {
+      margin: 0;
     }
   }
 
@@ -449,6 +573,10 @@
               font-size: 10px;
               font-weight: bold;
               font-family: $primary-font;
+
+              .fr{
+                color: #d50000;
+              }
             };
 
             .value-input, .subfield-value-input {
@@ -478,6 +606,9 @@
                 .subfield-label {
                   font-size: 10px;
                   font-family: $primary-font;
+                  .fr{
+                    color: #d50000;
+                  }
                 };
 
                 &:first-child {
@@ -646,5 +777,107 @@
         }
       }
     }
+  }
+}
+
+@media screen and (max-width: 850px) {
+  .page-container {
+    padding: 20px;
+  }
+
+  .form-name-description-container {
+    .form-desription-container p {
+      margin: 0;
+    }
+  }
+
+  .section-container {
+
+    .section-content {
+
+      .blocks-container {
+        display: flex;
+        flex-wrap: wrap;
+
+        .leftside-container, .rightside-container {
+          width: 100%;
+        }
+
+        .leftside-container {
+          border-right: none !important;
+
+          .table-0-unresponsive-container {
+            display: none;
+          }
+
+          .table-0-responsive-container {
+            display: block;
+          }
+
+          .table-1-unresponsive-container {
+            display: none;
+          }
+
+          .table-1-responsive-container {
+            display: block;
+          }
+
+          .field-container-0, .subfield-container-0 {
+            flex-wrap: wrap;
+          }
+
+          .field-container {
+            .value-input, .subfield-value-input {
+              flex: unset;
+              width: 100%;
+              margin-left: 0px;
+              margin-top: 5px;
+            }
+
+            .clothes-info-container-0 {
+              flex-wrap: wrap;
+
+              .clothes-container, .info-container {
+                width: 100%;
+              }
+            }
+          }
+
+          .label-input-container {
+            flex-wrap: wrap;
+            margin-top: 20px;
+
+            input {
+              flex: unset;
+              width: 100%;
+              margin-left: 0px;
+              margin-top: 5px;
+            }
+          }
+
+          .label-checkbox-container {
+            flex-wrap: wrap;
+
+            input[type=text] {
+              width: 100%;
+              margin-top: 5px;
+            }
+          }
+        }
+
+        .rightside-container {
+          .photo-container {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .page-container {
+    margin: 0px;
+    // box-shadow: none;
   }
 }

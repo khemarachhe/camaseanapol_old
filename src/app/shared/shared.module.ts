@@ -16,6 +16,10 @@ import { TooltipModule } from 'primeng/tooltip';
 import { HttpClientModule } from '@angular/common/http';
 import { LottieModule } from 'ngx-lottie';
 import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
+import { CheckedItemPipe } from './pipes/checked-item.pipe';
+import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
+import { DashboardNavComponent } from './components/dashboard-nav/dashboard-nav.component';
+import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component';
 
 const modules = [
   CommonModule,
@@ -35,9 +39,13 @@ const modules = [
   LottieModule
 ];
 const components = [
+  HomeLayoutComponent,
   AuthLayoutComponent,
   AppLayoutComponent,
   SpringboardComponent,
+  CheckedItemPipe,
+  ReportLayoutComponent,
+  DashboardNavComponent
 ];
 @NgModule({
   declarations: [

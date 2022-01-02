@@ -1,0 +1,20 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { AllJoinOfDelegationsReportComponent } from './all-join-of-delegations-report/all-join-of-delegations-report.component';
+import { AllListOfDelegationsReportComponent } from './all-list-of-delegations-report/all-list-of-delegations-report.component';
+import { ListChairpersonDelegationsReportComponent } from './list-chairperson-delegations-report/list-chairperson-delegations-report.component';
+import { ListOfDelegationsReportComponent } from './list-of-delegations-report/list-of-delegations-report.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'list-of-delegations', pathMatch: 'full' },
+  { path: 'list-of-delegations', component: ListOfDelegationsReportComponent },
+  { path: 'all-list-of-delegations', component: AllListOfDelegationsReportComponent },
+  { path: 'all-join-of-delegations', component: AllJoinOfDelegationsReportComponent },
+  { path: 'list-of-chairperson-delegations', component: ListChairpersonDelegationsReportComponent },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ReportRoutingModule { }

@@ -15,16 +15,21 @@ export interface IHeadOfDelegationForm {
     update_date?: Date;
     update_date_key?: any;
     update_by?: any;
-    page_key:number;
+    page_key: number;
     status: any;
     form_type?: any;
 
     title: string;
     full_name: string;
-    designation: string;
+    designation?: any;
+    designationData?: any;
+    designationKey?: any;
+    person_type?: any;
     rank: string;
     gender: any;
     name_on_identification_pass: any;
+    photo: any,
+    photo_cp: any,
 
     organization: any;
     organization_address: any;
@@ -36,31 +41,76 @@ export interface IHeadOfDelegationForm {
     passport_no: any;
     passport_place_of_issue: any;
     passport_date_of_issue: any;
+    passport_date_of_issue_key: any;
     passport_date_of_expiry: any;
+    passport_date_of_expiry_key: any;
 
     arrival_date: any;
+    arrival_date_key: any;
+    arrival_date_hh: any;
+    arrival_date_mm: any;
     arrival_date_flight_no: any;
     arrival_date_airline: any;
 
     departure_date: any;
+    departure_date_key: any;
+    departure_date_hh: any;
+    departure_date_mm: any;
     departure_date_flight_no: any;
     departure_date_airline: any;
     flight_other: any;
 
-    meals_provide: any;
-    meals_other: any;
+    meal_vegetarian: any;
+    meal_other: any;
+    meal_other_description: any;
+
+    size_a?: string;
+    size_b?: string;
+    size_c?: string;
+    size_d?: string;
+    size_e?: string;
+    size_f?: string;
+    size_g?: string;
+    size_h?: string;
+    size_i?: string;
+    size_j?: string;
+
+    golf_play?: any;
+    golf_shirt_size?: any;
+    golf_handicap?: any;
+
+    hotel_address?: any;
+    hotel_borne?: any;
+    photo_booking?: any;
+
+    hotel_checkIn_date?: any;
+    hotel_checkIn_date_key?: any;
+    hotel_checkOut_date?: any;
+    hotel_checkOut_date_key?: any;
+    hotel_room_type?: any;
+    hotel_room_price_usd?: any;
+    hotel_room_price_riel?: any;
+
+    hotel_room_note?: any;
+    hotel_room_rate_included?: any;
+    hotel_room_checkIn?: any;
+    hotel_room_checkOut?: any;
+    hotel_remark_payment?: any;
+    hotel_contact?: any;
+
 }
 export interface IUserGate {
-    key: string;
-    created_at:any;
-    created_by:string;
-    updated_at:any;
-    updated_by:string;
+   key: string;
+    created_at: any;
+    created_by: string;
+    updated_at: any;
+    updated_by: string;
 
+    member?: any;
     role?:any;
     displayName?:string;
-    gateName:string;
-    gateNameKey:string;
-    deviceName:string;
-    deviceNameKey:string;
+    gateName?:string;
+    gateNameKey?:string;
+    deviceName?:string;
+    deviceNameKey?:string;
 }

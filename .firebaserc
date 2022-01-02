@@ -2,5 +2,14 @@
   "projects": {
     "default": "camaseanapol-26e31",
     "y": "camaseanapol-26e31"
+  },
+  "targets": {
+    "camaseanapol-26e31": {
+      "hosting": {
+        "camaseanapol": [
+          "camaseanapol"
+        ]
+      }
+    }
   }
 }
