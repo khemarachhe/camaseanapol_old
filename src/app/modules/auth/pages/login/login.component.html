@@ -13,6 +13,28 @@
             <div class="ms-error" *ngIf="errorMessage">{{errorMessage}}</div>
             <form [formGroup]="form" *ngIf="!isSendCode else formOTP;">
                 <div class="p-fluid">
+                    <div class="phone-auth nom">
+                        <mat-form-field class="member" appearance="fill">
+                            <mat-label>Member Countries and Institutions</mat-label>
+                            <input type="text" placeholder="Select a member countries and institutions" matInput
+                                formControlName="member" [matAutocomplete]="autoMember">
+                            <mat-autocomplete [displayWith]="displayFn" autoActiveFirstOption
+                                #autoMember="matAutocomplete" class="country-code-item">
+                                <mat-option *ngFor="let item of filteredOptionsMember | async" [value]="item">
+                                    <div class="rows">
+                                        <span class="i-title">{{item?.name}}</span>
+                                        <!-- <div class="i-text">{{item?.name}}</div> -->
+                                    </div>
+                                </mat-option>
+                            </mat-autocomplete>
+                            <mat-error class="error-message" *ngIf="form.controls['member'].hasError('validKey')">
+                                <div>Please item from list.</div>
+                            </mat-error>
+                            <mat-error *ngIf="form.controls['member'].hasError('required')">
+                                This field is required.
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
                     <div class="phone-auth">
                         <mat-form-field class="country-code" appearance="fill">
                             <mat-label>Country Code</mat-label>

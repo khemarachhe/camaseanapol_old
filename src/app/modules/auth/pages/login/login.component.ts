@@ -8,6 +8,7 @@ import { WindowService } from 'src/app/services/window.service';
 import firebase from 'firebase/compat/app';
 import { DataService } from 'src/app/core/services/data.service';
 import { Observable } from 'rxjs';
+import { BaseStore } from 'src/app/core/stores/base.store';
 
 @Component({
   selector: 'app-login',
@@ -29,6 +30,7 @@ export class LoginComponent implements OnInit {
 
   form: FormGroup;
   countryCode: AbstractControl;
+  member: AbstractControl;
 
   formCode: FormGroup;
   hide: boolean = true;
@@ -39,6 +41,7 @@ export class LoginComponent implements OnInit {
   isSendCode: boolean;
 
   filteredOptionsCountry: Observable<any[]>;
+  filteredOptionsMember: Observable<any[]>;
   loading: boolean = true;
   constructor(
     private fb: FormBuilder,
@@ -47,14 +50,19 @@ export class LoginComponent implements OnInit {
     private win: WindowService,
     private changeRef: ChangeDetectorRef,
     public ds: DataService,
+    private baseStore: BaseStore,
+
   ) { }
 
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({
       countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+      member: [null, [Validators.required, MappingService.validSelected.bind(this)]],
       phone: [null, [Validators.required]]
     })
     this.countryCode = this.form.controls['countryCode'];
+    this.member = this.form.controls['member'];
+
     this.form.disable();
     this.formCode = this.fb.group({
       code1: [null, [Validators.required], this.onCode1.bind(this)],
@@ -64,8 +72,13 @@ export class LoginComponent implements OnInit {
       code5: [null, [Validators.required], this.onCode5.bind(this)],
       code6: [null, [Validators.required], this.onCode6.bind(this)],
     })
+
+    let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
+    memberItems = MappingService.orderBy(memberItems, "type.key")
+    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name', 'name')
+
     const countryItems = await this.auth.fetchCountryCode();
-    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name','dial_code')
+    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
     this.form.patchValue({
       countryCode: countryItems?.find((m, index) => index === 0) || null,
     })

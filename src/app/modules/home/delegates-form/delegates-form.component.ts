@@ -10,6 +10,7 @@ import { formType, Genders, personType, PHOTO_LIB, recordStatus, SHIRT_SIZE, Yes
 import { IHeadOfDelegationForm } from 'src/app/core/interfaces/user';
 import { ConvertService } from 'src/app/core/services/convert.service';
 import { DataService } from 'src/app/core/services/data.service';
+import { pushObjArray, removeObjArray } from 'src/app/core/services/mapping.service';
 import { AutoCompleteStore } from 'src/app/core/stores/autocomplete.store';
 import { BaseStore } from 'src/app/core/stores/base.store';
 import { FormStore } from 'src/app/core/stores/form.store';
@@ -65,6 +66,10 @@ export class DelegatesFormComponent implements OnInit {
   golf_play: AbstractControl;
   golf_shirt_size: AbstractControl;
   golf_handicap: AbstractControl;
+
+  hotel_checkIn_date: AbstractControl;
+  hotel_checkOut_date: AbstractControl;
+
   ITEM;
   id;
   formType = formType.form3;
@@ -77,12 +82,14 @@ export class DelegatesFormComponent implements OnInit {
   genderList = Genders
   yesNoList = YesNo
   shirtSizeList = SHIRT_SIZE
+  SELECTED_DESIGNATION = []
+
   @ViewChild('photoFile') photoFile: ElementRef;
   @ViewChild('photoFileCP') photoFileCP: ElementRef;
   filteredStatesCountry: any;
   filteredStatesDesignation: any
   filteredOptionUsers: Observable<any[]>;
-  
+
   yesNoSelected;
   shirtSizeSelected;
 
@@ -106,8 +113,8 @@ export class DelegatesFormComponent implements OnInit {
     this.route.params.forEach(async params => {
       this.id = params["id"];
 
-      const designation = await this.baseStore.fetchList(this.ds.designationRef(ref => ref.where("status.key", "==", 1)))
-      this.filteredStatesDesignation = MappingService.autoComplete(this.designation, designation, "name");
+      const designationItems = await this.baseStore.fetchList(this.ds.designationRef(ref => ref.where("status.key", "==", 1)))
+      this.filteredStatesDesignation = MappingService.autoComplete(this.designation, MappingService.orderBy(designationItems, "name"), "name");
 
       if (this.id !== 'draft') {
 
@@ -115,7 +122,7 @@ export class DelegatesFormComponent implements OnInit {
           this.ITEM = doc
 
           if (this.ITEM) {
-            const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
+            const { title, full_name, designationData, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
               arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
               meal_vegetarian, meal_other, meal_other_description,
@@ -123,13 +130,16 @@ export class DelegatesFormComponent implements OnInit {
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               // golf_play, golf_shirt_size, golf_handicap,
               photo, photo_cp,
+
+              hotel_address, hotel_borne, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
             } = this.ITEM
 
             // this.yesNoSelected = golf_play;
             // this.shirtSizeSelected = golf_shirt_size;
 
             this.form.patchValue({
-              title, full_name, designation, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
+              title, full_name, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue,
               passport_date_of_issue: passport_date_of_issue ? passport_date_of_issue.toDate() : null,
               passport_date_of_expiry: passport_date_of_expiry ? passport_date_of_expiry.toDate() : null,
@@ -143,7 +153,15 @@ export class DelegatesFormComponent implements OnInit {
 
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               // golf_handicap,
+
+              hotel_address, hotel_borne,
+              hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date.toDate() : null,
+              hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date.toDate() : null,
+              hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
             })
+
+            this.SELECTED_DESIGNATION = designationData || [];
 
             if (photo) {
               this.URL = photo?.downloadUrl;
@@ -250,7 +268,7 @@ export class DelegatesFormComponent implements OnInit {
     this.form = this.fb.group({
       title: [null, Validators.required],
       full_name: [null, Validators.required],
-      designation: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+      designation: [null, [MappingService.validSelected.bind(this)]],
       person_type: [null, Validators.required],
 
       rank: [null, Validators.required],
@@ -303,6 +321,22 @@ export class DelegatesFormComponent implements OnInit {
       golf_shirt_size: [null],
       golf_handicap: [null],
 
+      hotel_address: [null],
+      hotel_borne: [null],
+      photo_booking: [null],
+      hotel_checkIn_date: [null],
+      hotel_checkOut_date: [null],
+      hotel_room_type: [null],
+      hotel_room_price_usd: [null],
+      hotel_room_price_riel: [null],
+
+      hotel_room_note: [null],
+      hotel_room_rate_included: [null],
+      hotel_room_checkIn: [null],
+      hotel_room_checkOut: [null],
+      hotel_remark_payment: [null],
+      hotel_contact: [null],
+
     });
     this.title = this.form.controls["title"];
     this.full_name = this.form.controls["full_name"];
@@ -341,6 +375,19 @@ export class DelegatesFormComponent implements OnInit {
     this.golf_shirt_size = this.form.controls["golf_shirt_size"];
     this.golf_handicap = this.form.controls["golf_handicap"];
 
+    this.hotel_checkIn_date = this.form.controls["hotel_checkIn_date"];
+    this.hotel_checkOut_date = this.form.controls["hotel_checkOut_date"];
+
+  }
+
+  onSelectionChange(event) {
+    const { value } = event.option;
+    this.SELECTED_DESIGNATION = pushObjArray(this.SELECTED_DESIGNATION, value)
+    this.designation.reset();
+  }
+
+  onRemove(item) {
+    this.SELECTED_DESIGNATION = removeObjArray(this.SELECTED_DESIGNATION, item.key)
   }
 
   clickToPrint(item: any) {
@@ -399,9 +446,16 @@ export class DelegatesFormComponent implements OnInit {
 
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
         // golf_play, golf_shirt_size, golf_handicap,
+
+        hotel_address, hotel_borne, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
+
       } = f
 
       const { uid } = this.auth
+
+      const designationData = this.SELECTED_DESIGNATION.map(m => ({ key: m.key, name: m.name })) || []
+      const designationKey = this.SELECTED_DESIGNATION.map(m => m.key) || []
 
       const item: IHeadOfDelegationForm = {
         key: this.ITEM ? this.ITEM.key : this.ds.createId(),
@@ -418,7 +472,9 @@ export class DelegatesFormComponent implements OnInit {
 
         title,
         full_name,
-        designation,
+        designation: null,
+        designationData: designationData,
+        designationKey: designationKey,
         person_type,
         rank,
         gender,
@@ -465,6 +521,17 @@ export class DelegatesFormComponent implements OnInit {
         // golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
         // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
         // golf_handicap,
+
+        hotel_address, hotel_borne, photo_booking,
+
+        hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date : null,
+        hotel_checkIn_date_key: hotel_checkIn_date ? ConvertService.toDateKey(hotel_checkIn_date) : null,
+
+        hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date : null,
+        hotel_checkOut_date_key: hotel_checkOut_date ? ConvertService.toDateKey(hotel_checkOut_date) : null,
+
+        hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact
 
       };
 

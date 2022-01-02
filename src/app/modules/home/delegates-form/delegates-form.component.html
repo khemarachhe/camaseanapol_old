@@ -1,7 +1,7 @@
 <form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection>
   <div class="close-abs-button">
     <button mat-icon-button [routerLink]="['/']">
-      <mat-icon class="mat-18">clear</mat-icon>
+      <mat-icon class="mat-18">arrow_back</mat-icon>
     </button>
   </div>
   <div class="firesite__bg--container">
@@ -76,14 +76,26 @@
               </mat-select>
             </div>
 
-            <div class="field-container field-container-0">
-              <label class="label">Designation: <span class="fr">*</span></label>
-              <input class="autocomplete" type="text" [matAutocomplete]="autoDesignation" formControlName="designation">
-              <mat-autocomplete #autoDesignation="matAutocomplete" [displayWith]="displayItemName">
-                <mat-option *ngFor="let state of filteredStatesDesignation | async" [value]="state">
-                  {{state?.name }}
-                </mat-option>
-              </mat-autocomplete>
+            <div class="field-container field-container-0 fs-multi">
+              <div class="field-multi-select">
+                <label class="label">Designation: <span class="fr">*</span></label>
+                <input class="autocomplete" type="text" [matAutocomplete]="autoDesignation"
+                  formControlName="designation">
+                <mat-autocomplete (optionSelected)="onSelectionChange($event)" #autoDesignation="matAutocomplete"
+                  [displayWith]="displayItemName">
+                  <mat-option *ngFor="let state of filteredStatesDesignation | async" [value]="state">
+                    {{state?.name }}
+                  </mat-option>
+                </mat-autocomplete>
+              </div>
+              <div class="field-list">
+                <mat-chip-list aria-label="Fish selection">
+                  <mat-chip *ngFor="let item of SELECTED_DESIGNATION">
+                    {{item?.name}}
+                    <mat-icon matChipRemove (click)="onRemove(item)">cancel</mat-icon>
+                  </mat-chip>
+                </mat-chip-list>
+              </div>
             </div>
 
             <div class="field-container field-container-0">
@@ -403,7 +415,7 @@
 
               <div class="label-input-container label-input-container-top">
                 <label class="label">Address:</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter address" formControlName="hotel_address">
               </div>
 
               <div class="input-checkboxes-container">
@@ -425,9 +437,20 @@
                 <table class="table-1">
                   <tr>
                     <td style="width: 25%;">Check-in Date:</td>
-                    <td style="width: 25%;"></td>
+                    <td style="width: 25%;" class="hotel-room">
+                      <input class="input-date" type="text" (click)="adpicker7.open()"
+                        formControlName="hotel_checkIn_date" [matDatepicker]="adpicker7" placeholder="Choose a date" />
+                      <mat-datepicker-toggle matSuffix [for]="adpicker7"></mat-datepicker-toggle>
+                      <mat-datepicker #adpicker7></mat-datepicker>
+
+                    </td>
                     <td style="width: 25%;">Check-out Date:</td>
-                    <td style="width: 25%;"></td>
+                    <td style="width: 25%;" class="hotel-room">
+                      <input class="input-date" type="text" (click)="adpicker8.open()"
+                        formControlName="hotel_checkOut_date" [matDatepicker]="adpicker8" placeholder="Choose a date" />
+                      <mat-datepicker-toggle matSuffix [for]="adpicker8"></mat-datepicker-toggle>
+                      <mat-datepicker #adpicker8></mat-datepicker>
+                    </td>
                   </tr>
                   <tr>
                     <td class="center" colspan="2">Type of Room Required</td>
@@ -486,7 +509,7 @@
                     <td colspan="4">
                       <div class="label-input-container">
                         <label class="label">Note:</label>
-                        <input class="input-dotted" placeholder="enter address">
+                        <input class="input-dotted" placeholder="Enter note" formControlName="hotel_room_note">
                       </div>
                     </td>
                   </tr>
@@ -539,7 +562,7 @@
                     <td colspan="4">
                       <div class="label-input-container" style="margin-top: 0px;">
                         <label class="label">Note:</label>
-                        <input class="input-dotted" placeholder="enter address">
+                        <input class="input-dotted" placeholder="Enter note" formControlName="hotel_room_note">
                       </div>
                     </td>
                   </tr>
@@ -548,27 +571,30 @@
 
               <div class="label-input-container">
                 <label class="label">Room Rate Included:</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter room rate included"
+                  formControlName="hotel_room_rate_included">
               </div>
 
               <div class="label-input-container">
                 <label class="label">Check-in:</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter check-in" formControlName="hotel_room_checkIn">
               </div>
 
               <div class="label-input-container">
                 <label class="label">Check-out:</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter check-out" formControlName="hotel_room_checkOut">
               </div>
 
               <div class="label-input-container">
                 <label class="label">Remarks for Payment:</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter remark for payment"
+                  formControlName="hotel_remark_payment">
               </div>
 
               <div class="label-input-container">
                 <label class="label">(More Information. Please Contact):</label>
-                <input class="input-dotted" placeholder="enter address">
+                <input class="input-dotted" placeholder="Enter contact more information"
+                  formControlName="hotel_contact">
               </div>
             </div>
           </div>
@@ -577,7 +603,8 @@
     </div>
     <div class="form-action-submit">
       <div class="page-action-container">
-        <button mat-button (click)="null" class="smbtn">Save</button>
+        <button mat-button [disabled]="!form?.valid || store?.process || SELECTED_DESIGNATION?.length === 0"
+          (click)="_save(form?.value)" class="smbtn">Submit</button>
       </div>
     </div>
   </div>

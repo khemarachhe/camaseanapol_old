@@ -230,6 +230,14 @@ app-login {
   flex-direction: row;
   align-items: center;
   margin-bottom: 16px;
+
+  &.nom{
+    margin: 0px;
+  }
+  .member{
+    width: 100%;
+
+  }
   .country-code {
     width: 95px;
   }
@@ -244,6 +252,7 @@ app-login {
     align-items: center;
     .i-title {
       flex: 1;
+      text-align: left;
     }
     .i-text {
       font-family: $font;
