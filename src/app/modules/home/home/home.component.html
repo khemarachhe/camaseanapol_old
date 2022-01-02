@@ -69,6 +69,35 @@
         </div>
 
     </div>
+
+    <div class="app-home-listing-container">
+        <div class="app-home-listing">
+            <table class="home-listing-table">
+                <tr>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        Rank/Position
+                    </th>
+                    <th>
+                        Arrival
+                    </th>
+                    <th>
+                        Departure
+                    </th>
+                </tr>
+
+                <tr *ngFor="let item of adStore?.data">
+                    <td>{{item?.full_name}}</td>
+                    <td>{{item?.rank}}</td>
+                    <td>{{item?.arrival_date?.toDate() | date}}</td>
+                    <td>{{item?.departure_date?.toDate() | date}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
     <div class="copy-right">
         <h4>Copyright © 2022 General Commissariat of National Police, Cambodia.</h4>
         <p>All rights reserved.</p>
