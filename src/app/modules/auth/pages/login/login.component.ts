@@ -9,6 +9,7 @@ import firebase from 'firebase/compat/app';
 import { DataService } from 'src/app/core/services/data.service';
 import { Observable } from 'rxjs';
 import { BaseStore } from 'src/app/core/stores/base.store';
+import { sortBy } from 'src/app/core/services/mapping.service';
 
 @Component({
   selector: 'app-login',
@@ -74,8 +75,11 @@ export class LoginComponent implements OnInit {
     })
 
     let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
-    memberItems = MappingService.orderBy(memberItems, "type.key")
-    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name', 'name')
+    memberItems = sortBy(memberItems, ["type.key", "name"])
+
+    console.log('memberItems', memberItems);
+
+    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
 
     const countryItems = await this.auth.fetchCountryCode();
     this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
@@ -133,6 +137,10 @@ export class LoginComponent implements OnInit {
     return item?.dial_code || '';
   }
 
+  displayFnName(item: any): string {
+    return item?.name || '';
+  }
+
   onKeydownCode(event, index) {
     let value = this.formCode?.value;
     value[index] = event?.key;
@@ -142,7 +150,7 @@ export class LoginComponent implements OnInit {
       const code = `${code1}${code2}${code3}${code4}${code5}${code6}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, res => { })
+        this.auth.loginWithUser(user, this.form.value, res => { })
       }).catch(err => {
         this.errorMessage = err;
       });
@@ -179,7 +187,7 @@ export class LoginComponent implements OnInit {
       const code = `${code1}${code2}${code3}${code4}${code5}${code6}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, res => { })
+        this.auth.loginWithUser(user, this.form.value, res => { })
       }).catch(err => {
         this.errorMessage = err;
       });
