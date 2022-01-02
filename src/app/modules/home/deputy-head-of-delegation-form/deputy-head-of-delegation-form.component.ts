@@ -487,7 +487,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
 
   _addSpouse() {
     const { key, ref } = this.ITEM
-    this.router.navigate([`/deputy-head-of-delegation/${key}/spouse/${ref || 'draft'}`]);
+    this.router.navigate([`/deputy-head-of-delegation/${key}/spouse/${ref || 'draft'}/add`]);
   }
 
 }

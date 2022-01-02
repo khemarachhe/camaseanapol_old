@@ -23,7 +23,10 @@ export class DataService {
   }
 
   audiencesRef(userKey) {
-    return this.db.collection("audiences", ref => ref.where("status.key", "==", 1).where('create_by','==', userKey));
+    return this.db.collection("audiences", ref => ref
+    .where("status.key", "==", 1)
+    .where('create_by','==', userKey)
+    );
   }
   autoColelctionDaikaRef(provinceKey: string) {
     return this.db.collection('judgments', ref => ref

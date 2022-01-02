@@ -3,7 +3,7 @@ import { Injectable, NgZone } from '@angular/core';
 import { DataService } from '../services/data.service';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Observable, Subscription } from 'rxjs';
-import { orderBy } from '../services/mapping.service';
+import { orderBy, sortBy } from '../services/mapping.service';
 
 @Injectable({ providedIn: 'root' })
 export class AudiencesStore {
@@ -64,8 +64,7 @@ export class AudiencesStore {
     this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
     const ref = this.ds.audiencesRef(uid)
     this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
-      this.data = docs;
-      console.log('data', this.data);
+      this.data = sortBy(docs, ['form_type.key']);
       
       this.empty = docs.length === 0;
       this.loading = false;

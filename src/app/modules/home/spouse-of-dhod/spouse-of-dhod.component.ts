@@ -89,6 +89,7 @@ export class SpouseOfDhodComponent implements OnInit {
   ITEM;
   id;
   hId: string;
+  bId: string;
   formType = formType.form25;
   SELECTED_PHOTO: any = null;
   SELECTED_PHOTO_CP: any = null;
@@ -134,6 +135,7 @@ export class SpouseOfDhodComponent implements OnInit {
     this.route.params.forEach(async params => {
       this.id = params["sid"];
       this.hId = params["id"];
+      this.bId = params["bid"];
 
       const designationItems = await this.baseStore.fetchList(this.ds.designationRef(ref => ref.where("status.key", "==", 1)))
       this.filteredStatesDesignation = MappingService.autoComplete(this.designation, MappingService.orderBy(designationItems, "name"), "name");
@@ -291,6 +293,14 @@ export class SpouseOfDhodComponent implements OnInit {
     })
   }
 
+  onBack() {
+    if(this.bId === 'add'){
+      this.router.navigate([`/head-of-delegation/${this.hId}`]);
+    }else{
+      this.router.navigate([`/`]);
+    }
+  }
+  
   onChangeMeaVegetarian(event) {
     if (event.checked === true) {
       this.meal_other.patchValue(false);
@@ -811,7 +821,7 @@ export class SpouseOfDhodComponent implements OnInit {
         if (success) {
           const {key, ref} = item
           this.form.enable();
-          this.router.navigate([`deputy-head-of-delegation/${ref}/spouse/${key}`]);
+          this.router.navigate([`deputy-head-of-delegation/${ref}/spouse/${key}/${this.bId}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {
             duration: 2000
           });

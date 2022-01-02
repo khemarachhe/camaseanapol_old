@@ -4,9 +4,9 @@ export const CONFIG = {
 
 export const formType = {
     form1: { key: 1, text: 'Head of Delegation (HOD)' },
-    form15: { key: 1.5, text: 'Spouse of(HOD)' },
+    form15: { key: 1.5, text: 'Spouse of (HOD)' },
     form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
-    form25: { key: 2.5, text: 'Spouse of(DHOD)' },
+    form25: { key: 2.5, text: 'Spouse of (DHOD)' },
     form3: { key: 3, text: 'Delegates' },
     form4: { key: 4, text: 'GOLFER' },
   }

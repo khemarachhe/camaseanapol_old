@@ -68,7 +68,13 @@
             <table class="home-listing-table">
                 <tr>
                     <th>
+                        No
+                    </th>
+                    <th>
                         Name
+                    </th>
+                    <th>
+                        Designation
                     </th>
                     <th>
                         Rank/Position
@@ -79,13 +85,45 @@
                     <th>
                         Departure
                     </th>
+                    <!-- <th></th> -->
                 </tr>
 
-                <tr *ngFor="let item of adStore?.data">
+                <tr *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
+                    <td>{{i+1}}</td>
                     <td>{{item?.full_name}}</td>
+                    <td>
+                        <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+                        <span *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+                            <ng-container *ngFor="let d of item?.designationData; let last = last">
+                                <span *ngIf="!last">{{d?.name}} / </span>
+                                <span *ngIf="last">{{d?.name}}</span>
+                            </ng-container>
+                        </span>
+                    </td>
                     <td>{{item?.rank}}</td>
-                    <td>{{item?.arrival_date?.toDate() | date}}</td>
-                    <td>{{item?.departure_date?.toDate() | date}}</td>
+                    <td>
+                        {{item?.arrival_date?.toDate() | date}}
+                        <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
+                            {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+                    </td>
+                    <td>
+                        {{item?.departure_date?.toDate() | date}}
+                        <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
+                            {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+                    </td>
+                    <!-- <td style="width: 64px;">
+                        <div class="card-list-action">
+                            <button mat-icon-button [matMenuTriggerFor]="menu">
+                                <i class="material-icons">more_vert</i>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                                <button mat-menu-item (click)="create(item)">
+                                    <mat-icon>edit</mat-icon>
+                                    <span>Edit</span>
+                                </button>
+                            </mat-menu>
+                        </div>
+                    </td> -->
                 </tr>
             </table>
         </div>
@@ -94,6 +132,7 @@
     <div class="copy-right">
         <h4>Copyright © 2022 General Commissariat of National Police, Cambodia.</h4>
         <p>All rights reserved.</p>
-        <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign out</a>
+        <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+            out</a>
     </div>
 </div>

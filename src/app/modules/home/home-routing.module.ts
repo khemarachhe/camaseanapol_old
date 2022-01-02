@@ -13,9 +13,9 @@ import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'head-of-delegation/:id', component: HeadOfDelegationFormComponent },
-  { path: 'head-of-delegation/:id/spouse/:sid', component: SpouseOfHodComponent },
+  { path: 'head-of-delegation/:id/spouse/:sid/:bid', component: SpouseOfHodComponent },
   { path: 'deputy-head-of-delegation/:id', component: DeputyHeadOfDelegationFormComponent },
-  { path: 'deputy-head-of-delegation/:id/spouse/:sid', component: SpouseOfDhodComponent },
+  { path: 'deputy-head-of-delegation/:id/spouse/:sid/:bid', component: SpouseOfDhodComponent },
   { path: 'delegates/:id', component: DelegatesFormComponent },
   { path: 'golfer/:id', component: GolferFormComponent },
 
