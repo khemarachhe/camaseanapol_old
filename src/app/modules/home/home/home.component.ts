@@ -54,9 +54,10 @@ export class HomeComponent implements OnInit {
   }
 
   async onLink(item) {
-    const { uid } = this.auth
-    const data = await this.store.fetchFormArray(item, uid)
-    this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
+    // const { uid } = this.auth
+    // const data = await this.store.fetchFormArray(item, uid)
+    // this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
+    this.router.navigate([`${item?.link}/draft`])
   }
 
   create(item: any) {

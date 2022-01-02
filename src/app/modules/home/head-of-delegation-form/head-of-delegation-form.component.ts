@@ -495,4 +495,8 @@ export class HeadOfDelegationFormComponent implements OnInit {
     this.router.navigate([`/head-of-delegation/${key}/spouse/${ref || 'draft'}/add`]);
   }
 
+  _addNew() {
+    this.router.navigate([`/head-of-delegation/draft`]);
+  }
+
 }

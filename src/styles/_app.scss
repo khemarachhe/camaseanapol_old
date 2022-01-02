@@ -158,7 +158,7 @@
   }
   .smbtn {
     background-color: $primary;
-    border-radius: 30px;
+    border-radius: 5px;
     color: #fff;
     min-width: 76px;
     padding: 4px;
@@ -167,6 +167,13 @@
       padding: 4px 15px;
       margin-right: 10px;
     }
+  }
+  .smbtn-l {
+    background-color: $secondary;
+    border-radius: 5px;
+    color: #111;
+    margin-right: 10px;
+    padding: 4px 12px;
   }
 }
 .app-center {

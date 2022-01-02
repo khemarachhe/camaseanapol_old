@@ -184,7 +184,8 @@
                 </div>
 
                 <div class="subfield-container subfield-container-0">
-                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
+                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at
+                    least six months before this event starts.</label>
                 </div>
               </div>
             </div>
@@ -562,8 +563,7 @@
 
     <div class="form-action-submit">
       <div class="page-action-container">
-        <button mat-button *ngIf="ITEM" (click)="_addSpouse()"
-          class="smbtn btn-l">Add Spouse</button>
+        <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
           class="smbtn">Submit</button>
       </div>
