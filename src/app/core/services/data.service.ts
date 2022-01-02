@@ -28,6 +28,7 @@ export class DataService {
     .where('create_by','==', userKey)
     );
   }
+  
   autoColelctionDaikaRef(provinceKey: string) {
     return this.db.collection('judgments', ref => ref
       .where('status.key', '==', 1)
@@ -207,6 +208,10 @@ export class DataService {
 
   memberCountriesInstitutionsRef(ref?: QueryFn) {
     return this.db.collection('member_countries_institutions', ref)
+  }
+
+  audiencesDBRef(ref?: QueryFn) {
+    return this.db.collection('audiences', ref)
   }
 
   dbRef() {

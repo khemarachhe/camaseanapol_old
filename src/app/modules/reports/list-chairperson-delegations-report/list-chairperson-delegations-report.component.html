@@ -1,6 +1,6 @@
 
 <div class="app-container-nav has-border-bottom" style="min-width: unset;">
-    <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+    <!-- <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
         aria-label="Example icon-button with a menu">
         <span>ជ្រើសរើសប្រទេស</span>
         <i class="material-icons">arrow_drop_down</i>
@@ -9,9 +9,7 @@
         <div class="options-lags" (click)="$event.stopPropagation();">
      
         </div>
-    </mat-menu>
-
-
+    </mat-menu> -->
 
     <div class="flex1"></div>
     <button mat-button class="options-dashboard primary" (click)="print()">
@@ -73,46 +71,45 @@
 
                                 </thead>
                                 <tbody class="table-body">
-                                    <tr *ngFor="let item of [1,1,1];let i=index">
+                                    <tr *ngFor="let item of ITEM?.memberStatistic;let i=index">
                                         <td class="table-col center">{{i+1}}</td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col">
+                                            {{item?.name}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col">
+                                            {{item?.hodName}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col">
+                                            {{item?.hodRank}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.total ? item?.total : ''}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.totalH ? item?.totalH : ''}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.totalS ? item?.totalS : ''}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.totalD ? item?.totalD : ''}}
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.totalG ? item?.totalG : ''}}
                                         </td>
                                       
                                     </tr>
 
-                                    <tr>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   > សរុប </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-                                        <td class="table-col center"   >  </td>
-
+                                    <tr class="table-row">
+                                        <td class="table-col center"></td>
+                                        <td class="table-col center"><strong>សរុប</strong></td>
+                                        <td class="table-col center"></td>
+                                        <td class="table-col center"></td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "total"}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalH"}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalS"}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalD"}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalG"}}</td>
                                     </tr>
                                 </tbody>
                             </table>

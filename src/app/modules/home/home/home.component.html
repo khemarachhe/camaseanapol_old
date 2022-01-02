@@ -105,11 +105,13 @@
                         {{item?.arrival_date?.toDate() | date}}
                         <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
                             {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+                            <span>, {{item?.arrival_date_flight_no}}</span>
                     </td>
                     <td>
                         {{item?.departure_date?.toDate() | date}}
                         <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
                             {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+                            <span>, {{item?.departure_date_flight_no}}</span>
                     </td>
                     <!-- <td style="width: 64px;">
                         <div class="card-list-action">

@@ -262,6 +262,23 @@ export function toDateFromTimePickerData(date: Date, timePicker: any) {
   return time.toDate()
 }
 
+export function toKhmerNumber(number: any) {
+  const khNumber = [`០`, `១`, `២`, `៣`, `៤`, `៥`, `៦`, `៧`, `៨`, `៩`];
+  const array = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const chars = Array.from(`${number}`);
+  const items = chars.map(m => {
+    for (let index = 0; index < array.length; index++) {
+      const element = array[index];
+      if (`${element}` === `${m}`) return khNumber[index]
+    }
+    return m;
+  })
+  let result = '';
+  items.map(m => {
+    result = result + `${m}`
+  })
+  return result;
+}
 
 export function toWorkplaceKeys(workplace: any[]): string[] {
   let keys: string[] = [];
