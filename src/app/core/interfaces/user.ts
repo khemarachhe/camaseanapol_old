@@ -22,6 +22,8 @@ export interface IHeadOfDelegationForm {
     title: string;
     full_name: string;
     designation?: any;
+    designationData?: any;
+    designationKey?: any;
     person_type?: any;
     rank: string;
     gender: any;
@@ -76,16 +78,39 @@ export interface IHeadOfDelegationForm {
     golf_play?: any;
     golf_shirt_size?: any;
     golf_handicap?: any;
+
+    hotel_address?: any;
+    hotel_borne?: any;
+    photo_booking?: any;
+
+    hotel_checkIn_date?: any;
+    hotel_checkIn_date_key?: any;
+    hotel_checkOut_date?: any;
+    hotel_checkOut_date_key?: any;
+    hotel_room_type?: any;
+    hotel_room_price_usd?: any;
+    hotel_room_price_riel?: any;
+
+    hotel_room_note?: any;
+    hotel_room_rate_included?: any;
+    hotel_room_checkIn?: any;
+    hotel_room_checkOut?: any;
+    hotel_remark_payment?: any;
+    hotel_contact?: any;
+
 }
 export interface IUserGate {
-    key: string;
+   key: string;
     created_at: any;
     created_by: string;
     updated_at: any;
     updated_by: string;
 
-    role?: any;
-    displayName?: string;
-    gateName: string;
-    gateNameKey: string;
+    member?: any;
+    role?:any;
+    displayName?:string;
+    gateName?:string;
+    gateNameKey?:string;
+    deviceName?:string;
+    deviceNameKey?:string;
 }

@@ -51,7 +51,7 @@ app-login {
   width: 100%;
   overflow-y: auto;
 }
-.registration-form {
+.registration-form,.check-in-gate {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -90,7 +90,15 @@ app-login {
     }
   }
 }
-
+.check-in-gate{
+  height: calc(100vh - 350px);
+  box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
+  transition: all .3s cubic-bezier(0,0,.5,1);
+  padding: 30px;
+  backdrop-filter: saturate(180%) blur(20px);
+  background-color: rgba(0,0,0,0.62);
+  border-radius: 18px;
+}
 .app-container {
   width: 100%;
   text-align: center;
@@ -230,6 +238,14 @@ app-login {
   flex-direction: row;
   align-items: center;
   margin-bottom: 16px;
+
+  &.nom{
+    margin: 0px;
+  }
+  .member{
+    width: 100%;
+
+  }
   .country-code {
     width: 95px;
   }
@@ -244,6 +260,7 @@ app-login {
     align-items: center;
     .i-title {
       flex: 1;
+      text-align: left;
     }
     .i-text {
       font-family: $font;

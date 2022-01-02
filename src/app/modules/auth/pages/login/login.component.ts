@@ -8,6 +8,8 @@ import { WindowService } from 'src/app/services/window.service';
 import firebase from 'firebase/compat/app';
 import { DataService } from 'src/app/core/services/data.service';
 import { Observable } from 'rxjs';
+import { BaseStore } from 'src/app/core/stores/base.store';
+import { sortBy } from 'src/app/core/services/mapping.service';
 
 @Component({
   selector: 'app-login',
@@ -29,6 +31,7 @@ export class LoginComponent implements OnInit {
 
   form: FormGroup;
   countryCode: AbstractControl;
+  member: AbstractControl;
 
   formCode: FormGroup;
   hide: boolean = true;
@@ -39,6 +42,7 @@ export class LoginComponent implements OnInit {
   isSendCode: boolean;
 
   filteredOptionsCountry: Observable<any[]>;
+  filteredOptionsMember: Observable<any[]>;
   loading: boolean = true;
   constructor(
     private fb: FormBuilder,
@@ -47,14 +51,19 @@ export class LoginComponent implements OnInit {
     private win: WindowService,
     private changeRef: ChangeDetectorRef,
     public ds: DataService,
+    private baseStore: BaseStore,
+
   ) { }
 
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({
       countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+      member: [null, [Validators.required, MappingService.validSelected.bind(this)]],
       phone: [null, [Validators.required]]
     })
     this.countryCode = this.form.controls['countryCode'];
+    this.member = this.form.controls['member'];
+
     this.form.disable();
     this.formCode = this.fb.group({
       code1: [null, [Validators.required], this.onCode1.bind(this)],
@@ -64,8 +73,16 @@ export class LoginComponent implements OnInit {
       code5: [null, [Validators.required], this.onCode5.bind(this)],
       code6: [null, [Validators.required], this.onCode6.bind(this)],
     })
+
+    let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
+    memberItems = sortBy(memberItems, ["type.key", "name"])
+
+    console.log('memberItems', memberItems);
+
+    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
+
     const countryItems = await this.auth.fetchCountryCode();
-    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name','dial_code')
+    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
     this.form.patchValue({
       countryCode: countryItems?.find((m, index) => index === 0) || null,
     })
@@ -120,6 +137,10 @@ export class LoginComponent implements OnInit {
     return item?.dial_code || '';
   }
 
+  displayFnName(item: any): string {
+    return item?.name || '';
+  }
+
   onKeydownCode(event, index) {
     let value = this.formCode?.value;
     value[index] = event?.key;
@@ -129,7 +150,7 @@ export class LoginComponent implements OnInit {
       const code = `${code1}${code2}${code3}${code4}${code5}${code6}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, res => { })
+        this.auth.loginWithUser(user, this.form.value, res => { })
       }).catch(err => {
         this.errorMessage = err;
       });
@@ -166,7 +187,7 @@ export class LoginComponent implements OnInit {
       const code = `${code1}${code2}${code3}${code4}${code5}${code6}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, res => { })
+        this.auth.loginWithUser(user, this.form.value, res => { })
       }).catch(err => {
         this.errorMessage = err;
       });

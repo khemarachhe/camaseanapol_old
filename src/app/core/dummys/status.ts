@@ -1,4 +1,10 @@
 
+export const MEMBER_TYPE = [
+  { key: 1, text: 'Member Type' },
+  { key: 2, text: 'Dialogue Partners' },
+  { key: 3, text: 'Observer' },
+]
+
 export const YesNo = [
   { key: 1, text: 'Yes' },
   { key: 2, text: 'No' },

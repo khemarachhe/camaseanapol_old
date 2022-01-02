@@ -31,7 +31,7 @@
                 <p class="location">Phnom Penh, Cambodia</p>
             </div>
         </div>
-        <div class="registration-form">
+        <div class="registration-form" *ngIf="!auth?.profile?.gateName else checkInGate;">
             <div class="app-header">
                 <h4>Registration Form</h4>
                 <p>
@@ -47,27 +47,20 @@
                         <span class="material-icons">{{item?.icon}}</span>
                     </div>
                 </a>
-                <!-- <a [routerLink]="['/deputy-head-of-delegation']" class="form-card">
-                    <h4>Deputy Head of Delegation (DHOD)</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
-                    </div>
-                </a>
-                <a [routerLink]="['/delegates']" class="form-card">
-                    <h4>DELEGATES</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
-                    </div>
-                </a>
-                <a [routerLink]="['/golfer']" class="form-card">
-                    <h4>GOLFER</h4>
-                    <div class="rows">
-                        <span class="material-icons">add_circle</span>
-                    </div>
-                </a> -->
             </div>
         </div>
-
+        <ng-template #checkInGate>
+            <div class="check-in-gate">
+                <div class="app-header">
+                    <h4>Gate #{{auth?.profile?.gateName}}</h4>
+                    <p>
+                        This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+                        email to
+                        <a>aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
+                    </p>
+                </div>
+            </div>
+        </ng-template>
     </div>
 
     <div class="app-home-listing-container">
@@ -101,6 +94,6 @@
     <div class="copy-right">
         <h4>Copyright © 2022 General Commissariat of National Police, Cambodia.</h4>
         <p>All rights reserved.</p>
-        <a (click)="_onSignOut()">Sign out</a>
+        <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign out</a>
     </div>
 </div>

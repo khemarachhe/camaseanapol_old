@@ -405,7 +405,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
 
         title,
         full_name,
-        designation,
+        designation: null,
         rank,
         gender,
         name_on_identification_pass,

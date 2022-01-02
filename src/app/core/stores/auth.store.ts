@@ -9,6 +9,7 @@ import { pushToArray, pushToObject } from 'src/app/services/mapping.service';
 import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
+import { IUserGate } from '../interfaces/user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
@@ -85,13 +86,38 @@ export class AuthStore {
   }
 
   @action
-  async loginWithUser(user: any, callback: (status: boolean, error: string) => void) {
+  async loginWithUser(user: any, form: any, callback: (status: boolean, error: string) => void) {
     this.user = user || null;
     this.uid = user?.uid || null;
     if (user) {
-      // await this.fetchUserEnv()
-      this.router.navigate(['/'])
-      callback && callback(true, null);
+
+      const userDoc: any = await this.ds.usersRef().doc(this.uid).get().toPromise()
+      const userData = pushToObject(userDoc)
+
+      const { member } = form;
+      const item: IUserGate = {
+        key: this.uid,
+        created_at: userData ? userData.created_at : new Date,
+        created_by: userData ? userData.created_by : this.uid,
+        updated_at: new Date,
+        updated_by: this.uid,
+
+        role: { key: 0, text: "Guest" },
+        displayName: null,
+        gateName: null,
+        gateNameKey: null,
+
+        member
+      }
+
+      this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
+        this.router.navigate(['/'])
+        callback && callback(true, null);
+
+      }).catch((error) => {
+        return callback(false, error);
+      })
+
     } else {
       return callback(false, null);
     }
