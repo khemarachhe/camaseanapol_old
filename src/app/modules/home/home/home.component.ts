@@ -78,8 +78,14 @@ export class HomeComponent implements OnInit {
       case 3:
         this.router.navigate([`/delegates/${item?.key}`]);
         break;
+      case 3.5:
+        this.router.navigate([`delegates/${item?.ref}/spouse/${item?.key}/home`]);
+        break;
       case 4:
         this.router.navigate([`/golfer/${item?.key}`]);
+        break;
+      case 4.5:
+        this.router.navigate([`golfer/${item?.ref}/spouse/${item?.key}/home`]);
         break;
       default:
         break;

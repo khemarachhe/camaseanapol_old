@@ -34,8 +34,12 @@
       <div class="form-desription-container">
         <p>
           This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via email to
-          <a href="mailto:aseanapol40cam@gmail.com">aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February
+          <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than 31<sup>th</sup> January
           2022.
+        </p>
+        <p *ngIf="auth?.contact">
+          Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
+          (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
         </p>
       </div>
     </div>
@@ -184,9 +188,10 @@
                 </div>
 
                 <div class="subfield-container subfield-container-0">
-                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
+                  <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at
+                    least six months before this event starts.</label>
                 </div>
-                
+
               </div>
             </div>
           </div>
@@ -396,13 +401,178 @@
           </div>
         </div>
 
+        <div class="blocks-container">
+          <div class="leftside-container" style="border-right: 0px;">
+            <div class="field-container" style="border-bottom: 0px;">
+              <label class="label subfield-title">Souvenir Shirt MEASUREMENTS (for HODS)</label>
+
+              <div class="clothes-info-container-0">
+                <div class="clothes-container">
+                  <img src="./assets/images/shirt-size-1.jpg">
+                </div>
+
+                <div class="info-container">
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(a) Collar Size:</h4>
+                      <input class="input-dotted" formControlName="size_a">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one side of the button hole to the other size of button</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(b) Cuff Size:</h4>
+                      <input class="input-dotted" formControlName="size_b">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one side to the other side of cuff base</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(c) Sleeve Length:</h4>
+                      <input class="input-dotted" formControlName="size_c">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from shirt shoulder seam to the end of the shirt cuff</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(d) Front Accross:</h4>
+                      <input class="input-dotted" formControlName="size_d">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one side seam to another side seam and bottom of shirt sleeve armpit</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(e) Across Chest:</h4>
+                      <input class="input-dotted" formControlName="size_e">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one side of the button hole to the other size under the armpit of shirt widest part
+                    </p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(f) Stomach:</h4>
+                      <input class="input-dotted" formControlName="size_f">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from the end of waistline from one side to the other side</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(g) Hip:</h4>
+                      <input class="input-dotted" formControlName="size_g">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure at the biggest part of your shirt</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(h) Shirt Length:</h4>
+                      <input class="input-dotted" formControlName="size_h">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from the top to the bottom of shirt</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(i) Shoulder:</h4>
+                      <input class="input-dotted" formControlName="size_i">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one seam to other seam of the shoulder of your shirt</p>
+                  </div>
+
+                  <div class="detail-container">
+                    <div class="label-value-container">
+                      <h4>(j) Back Across:</h4>
+                      <input class="input-dotted" formControlName="size_j">
+                      <h4>cm</h4>
+                    </div>
+                    <p>Measure from one side seam to another side seam between the middle of vertical line connecting
+                      top and bottom of sleeve armpit</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blocks-container">
+          <div class="leftside-container" style="border-right: 0px;">
+            <div class="field-container">
+              <label class="label subfield-title">Golf Participation</label>
+              <label class="subfield-subtitle">(Please indicate if ou would be playing golf)</label>
+
+              <div class="input-checkboxes-container">
+
+                <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #playGolf
+                  formControlName="golf_play">
+                  <mat-list-option class="no-padding" [selected]="item|checkedItem:yesNoSelected?.key" [value]="item"
+                    checkboxPosition="before" *ngFor="let item of yesNoList;let i=index">
+                    {{item?.text}}
+                  </mat-list-option>
+                </mat-selection-list>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blocks-container">
+          <div class="leftside-container" style="border-right: 0px;">
+            <div class="field-container">
+              <label class="label subfield-title">Golf Shirt Size</label>
+
+              <div class="clothes-info-container-1">
+                <img src="./assets/images/shirt-size-0.jpg">
+              </div>
+
+              <div class="input-checkboxes-container">
+
+                <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #shirtSize
+                  formControlName="golf_shirt_size">
+                  <mat-list-option class="no-padding" [selected]="item|checkedItem:shirtSizeSelected?.key"
+                    [value]="item" checkboxPosition="before" *ngFor="let item of shirtSizeList;let i=index">
+                    {{item?.text}}
+                  </mat-list-option>
+                </mat-selection-list>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blocks-container">
+          <div class="leftside-container" style="border-right: 0px;">
+            <div class="field-container">
+              <label class="label subfield-title">Golf Handicap</label>
+
+              <div class="label-input-container label-input-container-top">
+                <input class="input-dotted" placeholder="Enter description" style="margin-left: 0px;"
+                  formControlName="golf_handicap">
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
     <div class="form-action-submit">
       <div class="page-action-container">
-        <button mat-button *ngIf="ITEM" (click)="_addSpouse()"
-          class="smbtn btn-l">Add Spouse</button>
+        <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
           class="smbtn">Submit</button>
       </div>

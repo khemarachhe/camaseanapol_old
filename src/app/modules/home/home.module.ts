@@ -12,6 +12,8 @@ import { AudienceCardComponent } from './audience-card/audience-card.component';
 import { SetupGateComponent } from './setup-gate/setup-gate.component';
 import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
 import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component';
+import { SpouseOfDComponent } from './spouse-of-d/spouse-of-d.component';
+import { SpouseOfGComponent } from './spouse-of-g/spouse-of-g.component';
 
 @NgModule({
   declarations: [
@@ -25,6 +27,8 @@ import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component
     SetupGateComponent,
     SpouseOfHodComponent,
     SpouseOfDhodComponent,
+    SpouseOfDComponent,
+    SpouseOfGComponent,
   ],
   imports: [
     CommonModule,

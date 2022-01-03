@@ -60,7 +60,9 @@ export const formType = {
   form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
   form25: { key: 2.5, text: 'Spouse of (DHOD)' },
   form3: { key: 3, text: 'Delegates' },
+  form35: { key: 3.5, text: 'Spouse of Delegates' },
   form4: { key: 4, text: 'GOLFER' },
+  form45: { key: 4.5, text: 'Spouse of GOLFER' },
 }
 
 export const formTypeArray = [

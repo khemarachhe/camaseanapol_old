@@ -814,4 +814,9 @@ export class DelegatesFormComponent implements OnInit {
     }
   }
 
+  _addSpouse() {
+    const { key, ref } = this.ITEM
+    this.router.navigate([`/delegates/${key}/spouse/${ref || 'draft'}/add`]);
+  }
+
 }
