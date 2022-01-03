@@ -119,10 +119,10 @@ export interface IHeadOfDelegationForm {
 }
 export interface IUserGate {
     key: string;
-    created_at: any;
-    created_by: string;
-    updated_at: any;
-    updated_by: string;
+    created_at?: any;
+    created_by?: string;
+    updated_at?: any;
+    updated_by?: string;
 
     member?: any;
     role?: any;
@@ -131,6 +131,7 @@ export interface IUserGate {
     gateNameKey?: string;
     deviceName?: string;
     deviceNameKey?: string;
+    emailVerified?:boolean;
 }
 
 
