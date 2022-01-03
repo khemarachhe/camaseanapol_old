@@ -44,6 +44,7 @@ export class LoginComponent implements OnInit {
   filteredOptionsCountry: Observable<any[]>;
   filteredOptionsMember: Observable<any[]>;
   loading: boolean = true;
+  
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -75,7 +76,7 @@ export class LoginComponent implements OnInit {
     })
 
     let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
-    memberItems = sortBy(memberItems, ["type.key", "name"])
+    memberItems = sortBy(memberItems, ["order", "name"])
 
     this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
 
@@ -86,6 +87,19 @@ export class LoginComponent implements OnInit {
     })
     this.loading = false;
     this.form.enable()
+  }
+
+  async selectedMember(event) {
+    const { value } = event.option
+    if (value) {
+      this.form.patchValue({
+        countryCode: value?.country || null,
+      })
+    }else{
+      this.form.patchValue({
+        countryCode: null,
+      })
+    }
   }
 
   ngAfterViewInit() {

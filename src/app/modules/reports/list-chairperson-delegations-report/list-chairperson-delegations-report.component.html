@@ -1,4 +1,3 @@
-
 <div class="app-container-nav has-border-bottom" style="min-width: unset;">
     <!-- <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
         aria-label="Example icon-button with a menu">
@@ -55,24 +54,24 @@
                             </div>
                             <table class="tb-master-print">
                                 <thead class="table-header">
-                                
-                                    <tr class="table-row" >
-                                        <th class="table-col center"  style="width: 26px;">ល.រ</th>
-                                        <th class="table-col center"   > ប្រទេស</th>
-                                        <th class="table-col center"   > ប្រធានប្រតិភូ</th>
-                                        <th class="table-col center"   > ឋានៈ</th>
-                                        <th class="table-col center"   > សរុប</th>
-                                        <th class="table-col center"   > ប្រតិភូពេញសិទ្ធិ</th>
-                                        <th class="table-col center"   > ភរិយា</th>
-                                        <th class="table-col center"   >មន្ត្រីអមដំណើរ </th>
-                                        <th class="table-col center"   > កីឡាករហ្គោល </th>
+
+                                    <tr class="table-row">
+                                        <th class="table-col center" style="width: 26px;">ល.រ</th>
+                                        <th class="table-col center"> ប្រទេស</th>
+                                        <th class="table-col center"> ប្រធានប្រតិភូ</th>
+                                        <th class="table-col center"> ឋានៈ</th>
+                                        <th class="table-col center"> សរុប</th>
+                                        <th class="table-col center"> ប្រតិភូពេញសិទ្ធិ</th>
+                                        <th class="table-col center"> ភរិយា</th>
+                                        <th class="table-col center">មន្ត្រីអមដំណើរ </th>
+                                        <th class="table-col center"> កីឡាករហ្គោល </th>
                                     </tr>
-                                 
+
 
                                 </thead>
                                 <tbody class="table-body">
                                     <tr *ngFor="let item of ITEM?.memberStatistic;let i=index">
-                                        <td class="table-col center">{{i+1}}</td>
+                                        <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
                                         <td class="table-col">
                                             {{item?.name}}
                                         </td>
@@ -83,21 +82,20 @@
                                             {{item?.hodRank}}
                                         </td>
                                         <td class="table-col center">
-                                            {{item?.total ? item?.total : ''}}
+                                            {{item?.total | filterValue | PToKhmerNumber}}
                                         </td>
                                         <td class="table-col center">
-                                            {{item?.totalH ? item?.totalH : ''}}
+                                            {{item?.totalH | filterValue | PToKhmerNumber}}
                                         </td>
                                         <td class="table-col center">
-                                            {{item?.totalS ? item?.totalS : ''}}
+                                            {{item?.totalS | filterValue | PToKhmerNumber}}
                                         </td>
                                         <td class="table-col center">
-                                            {{item?.totalD ? item?.totalD : ''}}
+                                            {{item?.totalD | filterValue | PToKhmerNumber}}
                                         </td>
                                         <td class="table-col center">
-                                            {{item?.totalG ? item?.totalG : ''}}
+                                            {{item?.totalG | filterValue | PToKhmerNumber}}
                                         </td>
-                                      
                                     </tr>
 
                                     <tr class="table-row">
@@ -105,11 +103,16 @@
                                         <td class="table-col center"><strong>សរុប</strong></td>
                                         <td class="table-col center"></td>
                                         <td class="table-col center"></td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "total"}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalH"}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalS"}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalD"}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalG"}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "total"
+                                            | PToKhmerNumber}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalH"
+                                            | PToKhmerNumber}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalS"
+                                            | PToKhmerNumber}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalD"
+                                            | PToKhmerNumber}}</td>
+                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalG"
+                                            | PToKhmerNumber}}</td>
                                     </tr>
                                 </tbody>
                             </table>

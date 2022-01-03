@@ -19,7 +19,7 @@
                             <input type="text" placeholder="Select a member countries and institutions" matInput
                                 formControlName="member" [matAutocomplete]="autoMember">
                             <mat-autocomplete [displayWith]="displayFnName" autoActiveFirstOption
-                                #autoMember="matAutocomplete" class="country-code-item">
+                                #autoMember="matAutocomplete" class="country-code-item" (optionSelected)="selectedMember($event)">
                                 <mat-option *ngFor="let item of filteredOptionsMember | async" [value]="item">
                                     <div class="rows">
                                         <span class="i-title">{{item?.name}}</span>

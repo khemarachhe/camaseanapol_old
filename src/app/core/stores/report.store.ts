@@ -12,6 +12,19 @@ export class ReportStore {
 
     constructor(private ds: DataService) { }
 
+
+    async fetchMembers() {
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        let memberData = memberDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            name: m.data().name,
+            type: m.data().type,
+        }));
+        memberData = sortBy(memberData, ["order", "name"])
+
+        return memberData
+    }
+
     @action
     async fetchReport1() {
         this.loading = true;
@@ -22,7 +35,7 @@ export class ReportStore {
             name: m.data().name,
             type: m.data().type,
         }));
-        memberData = sortBy(memberData, ["type.key", "name"])
+        memberData = sortBy(memberData, ["order", "name"])
 
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
@@ -70,24 +83,13 @@ export class ReportStore {
     @action
     async fetchReport2(queryParams) {
         this.loading = true;
-        // const { key } = queryParams;
-        const key = "kRYy9gQy7clNaC7Z1tt0"
+        const { memberKey } = queryParams;
+        if(!memberKey) return;
 
-        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).doc(key).get().toPromise();
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).doc(memberKey).get().toPromise();
         const memberData = pushToObject(memberDocs)
 
-        const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", key)).get().toPromise();
-        // let audiencesData = audiencesDocs.docs.map((m: any) => ({
-        //     member: m.data().member,
-        //     form_type: m.data().form_type,
-        //     full_name: m.data().full_name,
-        //     rank: m.data().rank,
-        // }));
-
-        // const audiencesDocs: any = await this.ds.audiencesDBRef(ref => ref
-        //     .where("status.key", "==", 1)
-        //     .where("member.key", "==", key)
-        // ).doc(key).get().toPromise();
+        const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", memberKey)).get().toPromise();
 
         let audiencesData = audiencesDocs.docs.map((m: any) => ({
             form_type: m.data().form_type,
@@ -119,22 +121,80 @@ export class ReportStore {
         const totalD = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key).length
         const totalG = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
 
-        // const arrivalData = MappingService.groupBy(audiencesData,"arrival_date_key","arrival_date_key")
-        // const departureData = MappingService.groupBy(audiencesData,"departure_date_key","departure_date_key")
+        const arrivalDoc = MappingService.groupBy(audiencesData,"arrival_date_key","arrival_date_key")
+        const departureDoc = MappingService.groupBy(audiencesData,"departure_date_key","departure_date_key")
+
+        const arrivalData = arrivalDoc.map(m=>{
+            const total = audiencesData.filter(a=> a.arrival_date_key === m.arrival_date_key).length;
+            return{
+                ...m,
+                total
+            }
+        })
+        const departureData = departureDoc.map(m=>{
+            const total = audiencesData.filter(a=> a.arrival_date_key === m.arrival_date_key).length;
+            return{
+                ...m,
+                total
+            }
+        })
+
+        this.loading = false;
+        return {
+            memberData: memberData,
+            audiencesData: audiencesData,
+            arrivalData: arrivalData,
+            departureData: departureData,
+            statistic: {
+                total,
+                totalH,
+                totalS,
+
+                totalD,
+                totalG,
+            }
+        };
+    }
+
+    @action
+    async fetchReport3() {
+        this.loading = true;
+
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        let memberData = pushToArray(memberDocs)
+        memberData = MappingService.orderBy(memberData, "order")
+
+        const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+
+        let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            member: m.data().member,
+            form_type: m.data().form_type,
+            full_name: m.data().full_name,
+            designationData: m.data().designationData || [],
+            rank: m.data().rank,
+
+            arrival_date: m.data().arrival_date,
+            arrival_date_key: m.data().arrival_date_key,
+            arrival_date_hh: m.data().arrival_date_hh,
+            arrival_date_mm: m.data().arrival_date_mm,
+            arrival_date_flight_no: m.data().arrival_date_flight_no,
+            arrival_date_airline: m.data().arrival_date_airline,
+
+            departure_date: m.data().departure_date,
+            departure_date_key: m.data().departure_date_key,
+            departure_date_hh: m.data().departure_date_hh,
+            departure_date_mm: m.data().departure_date_mm,
+            departure_date_flight_no: m.data().departure_date_flight_no,
+            departure_date_airline: m.data().departure_date_airline,
+
+        }));
+        audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
 
         this.loading = false;
 
         return {
             memberData: memberData,
             audiencesData: audiencesData,
-            statistic: {
-                total: toKhmerNumber(total),
-                totalH: toKhmerNumber(totalH),
-
-                totalS: toKhmerNumber(totalS),
-                totalD: toKhmerNumber(totalD),
-                totalG: toKhmerNumber(totalG),
-            }
         };
     }
 }
