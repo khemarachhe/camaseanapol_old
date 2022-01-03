@@ -23,6 +23,8 @@ import { PrintService } from 'src/app/services/print.service';
   styleUrls: ['./deputy-head-of-delegation-form.component.scss']
 })
 export class DeputyHeadOfDelegationFormComponent implements OnInit {
+  @ViewChild('playGolf', { static: true }) playGolf: MatSelectionList;
+  @ViewChild('shirtSize', { static: true }) shirtSize: MatSelectionList;
 
   form: FormGroup;
   title: AbstractControl;
@@ -114,13 +116,13 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
               arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
               meal_vegetarian, meal_other, meal_other_description,
 
-              // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-              // golf_play, golf_shirt_size, golf_handicap,
+              size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+              golf_play, golf_shirt_size, golf_handicap,
               photo, photo_cp,
             } = this.ITEM
 
-            // this.yesNoSelected = golf_play;
-            // this.shirtSizeSelected = golf_shirt_size;
+            this.yesNoSelected = golf_play;
+            this.shirtSizeSelected = golf_shirt_size;
 
             this.form.patchValue({
               title, full_name, designation, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -135,8 +137,8 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
               departure_date_flight_no, departure_date_airline, flight_other,
               meal_vegetarian, meal_other, meal_other_description,
 
-              // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-              // golf_handicap,
+              size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+              golf_handicap,
             })
 
             if (photo) {
@@ -328,6 +330,9 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
     this.golf_shirt_size = this.form.controls["golf_shirt_size"];
     this.golf_handicap = this.form.controls["golf_handicap"];
 
+    this.playGolf.selectedOptions = new SelectionModel<MatListOption>(false);
+    this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
+    
   }
 
   clickToPrint(item: any) {
@@ -384,8 +389,8 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
         meal_vegetarian, meal_other, meal_other_description,
 
-        // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-        // golf_play, golf_shirt_size, golf_handicap,
+        size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+        golf_play, golf_shirt_size, golf_handicap,
       } = f
 
       const { uid, profile } = this.auth
@@ -448,10 +453,10 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         photo: this.ITEM ? this.ITEM.photo : null,
         photo_cp: this.ITEM ? this.ITEM.photo_cp : null,
 
-        // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-        // golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
-        // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
-        // golf_handicap,
+        size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+        golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
+        golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
+        golf_handicap,
 
       };
 

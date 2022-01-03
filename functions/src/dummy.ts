@@ -8,9 +8,11 @@ export const formType = {
     form2: { key: 2, text: 'Deputy Head of Delegation (DHOD)' },
     form25: { key: 2.5, text: 'Spouse of (DHOD)' },
     form3: { key: 3, text: 'Delegates' },
+    form35: { key: 3.5, text: 'Spouse of Delegates' },
     form4: { key: 4, text: 'GOLFER' },
-  }
-  
+    form45: { key: 4.5, text: 'Spouse of GOLFER' },
+}
+
 export const SCAN_CARD_TYPE = {
     students: { key: 1, name: 'Students', kh_name: 'សិស្ស' },
     lectures: { key: 2, name: 'Lectures', kh_name: 'សាស្ត្រាចារ្យ' },
@@ -108,4 +110,4 @@ export const enrollStatusObj = {
     change: { key: 3, text: "Changed" },
     drop: { key: 4, text: "Drop" },
     quit: { key: 5, text: "Quit" },
-  };
+};

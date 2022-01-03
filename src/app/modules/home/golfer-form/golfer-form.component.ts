@@ -23,6 +23,7 @@ import { PrintService } from 'src/app/services/print.service';
   styleUrls: ['./golfer-form.component.scss']
 })
 export class GolferFormComponent implements OnInit {
+  @ViewChild('shirtSize', { static: true }) shirtSize: MatSelectionList;
 
   form: FormGroup;
   title: AbstractControl;
@@ -148,7 +149,8 @@ export class GolferFormComponent implements OnInit {
               meal_vegetarian, meal_other, meal_other_description,
 
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-              // golf_play, golf_shirt_size, golf_handicap,
+              // golf_play, 
+              golf_shirt_size, golf_handicap,
               photo, photo_cp,
 
               hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
@@ -161,7 +163,7 @@ export class GolferFormComponent implements OnInit {
             } = this.ITEM
 
             // this.yesNoSelected = golf_play;
-            // this.shirtSizeSelected = golf_shirt_size;
+            this.shirtSizeSelected = golf_shirt_size;
 
             this.form.patchValue({
               title, full_name, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -177,7 +179,7 @@ export class GolferFormComponent implements OnInit {
               meal_vegetarian, meal_other, meal_other_description,
 
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-              // golf_handicap,
+              golf_handicap,
 
               hotel_address,
               hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date.toDate() : null,
@@ -573,6 +575,8 @@ export class GolferFormComponent implements OnInit {
     this.hotel_room_price_usd3 = this.form.controls["hotel_room_price_usd3"];
     this.hotel_room_price_riel3 = this.form.controls["hotel_room_price_riel3"];
 
+    this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
+
   }
 
   onSelectionChange(event) {
@@ -666,7 +670,8 @@ export class GolferFormComponent implements OnInit {
         meal_vegetarian, meal_other, meal_other_description,
 
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
-        // golf_play, golf_shirt_size, golf_handicap,
+        // golf_play, 
+        golf_shirt_size, golf_handicap,
 
         hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
         hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
@@ -747,8 +752,8 @@ export class GolferFormComponent implements OnInit {
 
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
         // golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
-        // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
-        // golf_handicap,
+        golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
+        golf_handicap,
 
         hotel_address,
 
@@ -812,6 +817,11 @@ export class GolferFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  _addSpouse() {
+    const { key, ref } = this.ITEM
+    this.router.navigate([`/golfer/${key}/spouse/${ref || 'draft'}/add`]);
   }
 
 }
