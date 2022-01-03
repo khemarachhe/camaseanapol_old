@@ -363,3 +363,26 @@ app-login {
     text-align: center;
   }
 }
+.member-prof{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  .prof-txt{
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    .txt-title{
+      font-size: 19px;
+      font-weight: 600;
+      font-family: $appFontTitle;
+      margin-bottom: 3px;
+    }
+  }
+  img{
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    vertical-align: middle;
+    border-radius: 50%;
+  }
+}

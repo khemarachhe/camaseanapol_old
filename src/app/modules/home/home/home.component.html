@@ -39,7 +39,7 @@
         <ng-container *ngIf="auth?.emailVerified else verifyYourEmail">
             <div class="registration-form" *ngIf="!auth?.profile?.gateName else checkInGate;">
                 <div class="app-header">
-                    <h4>Registration Form</h4>
+                    <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
                     <p>
                         This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
                         email to
@@ -94,26 +94,24 @@
                     <th>
                         Name
                     </th>
-                    <th>
-                        Designation
-                    </th>
-                    <th>
-                        Rank/Position
-                    </th>
                 </tr>
                 <tr *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
-                    <td>{{i+1}}</td>
-                    <td>{{item?.full_name}}</td>
+                    <td style="width: 90px;">{{i+1}}</td>
                     <td>
-                        <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
-                        <span *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
-                            <ng-container *ngFor="let d of item?.designationData; let last = last">
-                                <span *ngIf="!last">{{d?.name}} / </span>
-                                <span *ngIf="last">{{d?.name}}</span>
-                            </ng-container>
-                        </span>
+                        <div class="member-prof">
+                            <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
+                            <div class="prof-txt">
+                                <span class="txt-title">{{item?.full_name}}</span>
+                                <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+                                <span *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+                                    <ng-container *ngFor="let d of item?.designationData; let last = last">
+                                        <span *ngIf="!last">{{d?.name}} / </span>
+                                        <span *ngIf="last">{{d?.name}}</span>
+                                    </ng-container>
+                                </span>
+                            </div>
+                        </div>
                     </td>
-                    <td>{{item?.rank}}</td>
                 </tr>
             </table>
         </div>
