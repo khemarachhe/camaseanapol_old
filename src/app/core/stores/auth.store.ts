@@ -18,6 +18,7 @@ export class AuthStore {
   @observable user: User = null;
   @observable uid: string = null;
   @observable profile: any = null;
+  @observable contact: any = null;
 
   deviceInfo: DeviceInfo = null;
   serverDateTime: Date = null;
@@ -69,8 +70,14 @@ export class AuthStore {
   @action
   fetchUserEnv = () => {
     this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
-    this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(doc => {
+    this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(async doc => {
       this.profile = doc;
+      if (this.profile && this.profile.role && this.profile.role.key === 0 && this.profile.member) {
+        const { member } = this.profile;
+        const contactDoc = await this.ds.contactsRef(ref => ref.where("country_members", "array-contains", member.key)).get().toPromise()
+        const contactData = pushToArray(contactDoc)
+        this.contact = contactData && contactData.length > 0 ? contactData[0] : null
+      }
     })
   }
 

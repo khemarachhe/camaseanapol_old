@@ -13,3 +13,14 @@ export class FilterSumArrayPipe implements PipeTransform {
   }
 
 }
+
+@Pipe({
+  name: 'filterValue'
+})
+export class FilterValuePipe implements PipeTransform {
+
+  transform(value: any): any {
+    return toNumber(value) !== 0 ? toNumber(value) : '';
+  }
+
+}

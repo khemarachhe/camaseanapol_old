@@ -6,7 +6,7 @@ import { ListChairpersonDelegationsReportComponent } from './list-chairperson-de
 import { ListOfDelegationsReportComponent } from './list-of-delegations-report/list-of-delegations-report.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'all-list-of-delegations', pathMatch: 'full' },
+  { path: '', redirectTo: 'list-of-chairperson-delegations', pathMatch: 'full' },
   { path: 'all-list-of-delegations', component: AllListOfDelegationsReportComponent },
   { path: 'list-of-delegations', component: ListOfDelegationsReportComponent },
   { path: 'all-join-of-delegations', component: AllJoinOfDelegationsReportComponent },

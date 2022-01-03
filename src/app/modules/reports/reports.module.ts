@@ -6,6 +6,7 @@ import { AppSharedModule } from 'src/app/shared';
 import { ListChairpersonDelegationsReportComponent } from './list-chairperson-delegations-report/list-chairperson-delegations-report.component';
 import { AllListOfDelegationsReportComponent } from './all-list-of-delegations-report/all-list-of-delegations-report.component';
 import { AllJoinOfDelegationsReportComponent } from './all-join-of-delegations-report/all-join-of-delegations-report.component';
+import { ReportFilterMemberComponent } from './report-filter-member/report-filter-member.component';
 
 
 
@@ -14,7 +15,8 @@ import { AllJoinOfDelegationsReportComponent } from './all-join-of-delegations-r
     ListOfDelegationsReportComponent,
     ListChairpersonDelegationsReportComponent,
     AllListOfDelegationsReportComponent,
-    AllJoinOfDelegationsReportComponent
+    AllJoinOfDelegationsReportComponent,
+    ReportFilterMemberComponent
   ],
   imports: [
     CommonModule,

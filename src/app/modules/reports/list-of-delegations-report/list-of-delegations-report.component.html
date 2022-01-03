@@ -1,12 +1,13 @@
 <div class="app-container-nav has-border-bottom" style="min-width: unset;">
     <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
         aria-label="Example icon-button with a menu">
-        <span>ជ្រើសរើសប្រទេស</span>
+        <span>ជ្រើសរើសប្រទេស ឬស្ថាប័នផ្សេងៗ</span>
         <i class="material-icons">arrow_drop_down</i>
     </button>
     <mat-menu #menuInspection="matMenu">
         <div class="options-lags" (click)="$event.stopPropagation();">
-
+            <app-report-filter-member reportType="list-of-delegations">
+            </app-report-filter-member>
         </div>
     </mat-menu>
 
@@ -83,7 +84,7 @@
                                 </thead>
                                 <tbody class="table-body">
                                     <tr *ngFor="let item of ITEM?.audiencesData;let i=index">
-                                        <td class="table-col center">{{i+1}}</td>
+                                        <td class="table-col center">{{i+1| PToKhmerNumber}}</td>
                                         <td class="table-col">{{item?.full_name}}</td>
                                         <td class="table-col ">
                                             <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
@@ -113,25 +114,37 @@
                             </table>
                             <div class="rpnote">
                                 <strong class="title">សំគាល់:</strong>
-                                <ol>
+                                <ol *ngIf="ITEM?.statistic">
                                     <li>
-                                        <p>គណៈប្រតិភូមានចំនួនសរុប <strong>{{ITEM?.statistic?.total}}រូប</strong> ក្នុងនោះ:</p>
-                                        <p>- គណៈប្រតិភូពេញសិទ្ធិ មានចំនួន <strong>{{ITEM?.statistic?.totalH}}រូប</strong></p>
-                                        <p>- ភរិយាមានចំនួន <strong>{{ITEM?.statistic?.totalS}}រូប</strong></p>
-                                        <p>- គណៈប្រតិភូអមដំណើរ មានចំនួន <strong>{{ITEM?.statistic?.totalD}}រូប</strong></p>
-                                        <p>- កីឡាករហ្គោល មានចំនួន <strong>{{ITEM?.statistic?.totalG}}រូប</strong></p>
-                                    </li>
-
-                                    <li>
-                                        <p>ការមកដល់ចែកជា 2ក្រុម:</p>
-                                        <p>- មកដល់ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក តាមជើងហោះហើរ MI602
-                                        </p>
-                                        <p>- មកដល់ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក តាមជើងហោះហើរ MI602
-                                        </p>
+                                        <p>គណៈប្រតិភូមានចំនួនសរុប <strong>{{ITEM?.statistic?.total |
+                                                PToKhmerNumber}}រូប</strong> ក្នុងនោះ:</p>
+                                        <p>- គណៈប្រតិភូពេញសិទ្ធិ មានចំនួន <strong>{{ITEM?.statistic?.totalH |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- ភរិយាមានចំនួន <strong>{{ITEM?.statistic?.totalS |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- គណៈប្រតិភូអមដំណើរ មានចំនួន <strong>{{ITEM?.statistic?.totalD |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- កីឡាករហ្គោល មានចំនួន <strong>{{ITEM?.statistic?.totalG |
+                                                PToKhmerNumber}}រូប</strong></p>
                                     </li>
                                     <li>
-                                        <p>ធ្វើមាតុភូមិនិវត្តន៍ ថ្ងៃទី 25-05-2010 ចំនួន 14 រូប វេលាម៉ោង 9:15 ព្រឹក
-                                            តាមជើងហោះហើរ MI602</p>
+                                        <p>ការមកដល់ចែកជា <strong>{{ITEM?.arrivalData?.length |
+                                                PToKhmerNumber}}ក្រុម</strong>:</p>
+                                        <p *ngFor="let item of ITEM?.arrivalData">
+                                            - មកដល់ថ្ងៃទី {{item?.arrival_date?.toDate() | dateOnly}} ចំនួន
+                                            <strong>{{item?.total | PToKhmerNumber}}រូប</strong> វេលាម៉ោង
+                                            {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}} តាមជើងហោះហើរ
+                                            {{item?.arrival_date_flight_no}}
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>ធ្វើមាតុភូមិនិវត្តន៍</p>
+                                        <p *ngFor="let item of ITEM?.departureData">
+                                            - នៅថ្ងៃទី {{item?.departure_date?.toDate() | dateOnly}}
+                                            ចំនួន <strong>{{item?.total | PToKhmerNumber}}រូប</strong> វេលាម៉ោង
+                                            {{item?.departure_date_hh}}:{{item?.departure_date_mm}} តាមជើងហោះហើរ
+                                            {{item?.departure_date_flight_no}}
+                                        </p>
                                     </li>
                                 </ol>
                             </div>

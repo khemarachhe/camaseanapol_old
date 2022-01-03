@@ -173,6 +173,11 @@ export class DataService {
   usersRef(ref?: QueryFn) {
     return this.db.collection('users', ref)
   }
+
+  contactRef(ref?: QueryFn) {
+    return this.db.collection('contacts', ref)
+  }
+
   countriesRef(ref?: QueryFn) {
     return this.db.collection('countries', ref)
   }

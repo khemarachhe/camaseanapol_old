@@ -529,63 +529,96 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* khmer */
-@font-face {
-  font-family: "Battambang";
-  font-style: normal;
-  font-weight: 400;
-  src: local("Battambang Regular"), local("Battambang-Regular"),
-    url(https://fonts.gstatic.com/s/battambang/v13/uk-mEGe7raEw-HjkzZabPnmp4g5y_o5z7Q.woff2)
-      format("woff2");
-  unicode-range: U+1780-17FF, U+200C, U+25CC;
-}
+// /* khmer */
+// @font-face {
+//   font-family: "Battambang";
+//   font-style: normal;
+//   font-weight: 400;
+//   src: local("Battambang Regular"), local("Battambang-Regular"),
+//     url(https://fonts.gstatic.com/s/battambang/v13/uk-mEGe7raEw-HjkzZabPnmp4g5y_o5z7Q.woff2)
+//       format("woff2");
+//   unicode-range: U+1780-17FF, U+200C, U+25CC;
+// }
 
-@font-face {
-  font-family: "Siemreap";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Siemreap"),
-    url(https://fonts.gstatic.com/s/siemreap/v12/Gg82N5oFbgLvHAfNl1YXlg4hLmpfxFg.woff2)
-      format("woff2");
-  unicode-range: U+1780-17FF, U+200C, U+25CC;
-}
+// @font-face {
+//   font-family: "Siemreap";
+//   font-style: normal;
+//   font-weight: 400;
+//   font-display: swap;
+//   src: local("Siemreap"),
+//     url(https://fonts.gstatic.com/s/siemreap/v12/Gg82N5oFbgLvHAfNl1YXlg4hLmpfxFg.woff2)
+//       format("woff2");
+//   unicode-range: U+1780-17FF, U+200C, U+25CC;
+// }
 
-@font-face {
-  font-family: "Kh Siemreap";
-  src: local("Kh Siemreap"),
-    url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKh-Siemreap.ttf?alt=media&token=659c4db4-4e65-4f34-a554-88e5424259b8)
-      format("ttf");
-  // unicode-range: U+1780-17FF, U+200C, U+25CC;
-}
+// @font-face {
+//   font-family: "Kh Siemreap";
+//   src: local("Kh Siemreap"),
+//     url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKh-Siemreap.ttf?alt=media&token=659c4db4-4e65-4f34-a554-88e5424259b8)
+//       format("ttf");
+//   // unicode-range: U+1780-17FF, U+200C, U+25CC;
+// }
 
-@font-face {
-  font-family: "Khmer OS Battambang";
-  src: local("Khmer OS Battambang"),
-    url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKhmerOS_battambang.ttf?alt=media&token=70f01715-5c2b-49ad-ae1b-20cd4ff3896d)
-      format("ttf");
-  // unicode-range: U+1780-17FF, U+200C, U+25CC;
-}
-@font-face {
-  font-family: "Khmer OS Siemreap";
-  src: local("Khmer OS Siemreap"),
-    url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKhmerOS_siemreap.ttf?alt=media&token=220bd914-935c-48a5-9bcf-bc1aa24f1b2d)
-      format("ttf");
-  // unicode-range: U+1780-17FF, U+200C, U+25CC;
-}
+// @font-face {
+//   font-family: "Khmer OS Battambang";
+//   src: local("Khmer OS Battambang"),
+//     url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKhmerOS_battambang.ttf?alt=media&token=70f01715-5c2b-49ad-ae1b-20cd4ff3896d)
+//       format("ttf");
+//   // unicode-range: U+1780-17FF, U+200C, U+25CC;
+// }
+// @font-face {
+//   font-family: "Khmer OS Siemreap";
+//   src: local("Khmer OS Siemreap"),
+//     url(https://firebasestorage.googleapis.com/v0/b/cocamwinco.appspot.com/o/fonts%2FKhmerOS_siemreap.ttf?alt=media&token=220bd914-935c-48a5-9bcf-bc1aa24f1b2d)
+//       format("ttf");
+//   // unicode-range: U+1780-17FF, U+200C, U+25CC;
+// }
+
 
 @font-face {
   font-family: 'khmer_os_muol_light';
-  src: url('../styles/fonts/khmeros_muollight.woff2') format('woff2'),
-       url('../styles/fonts/khmeros_muollight.woff') format('woff');
+  src: url('../assets/fonts/khmeros_muollight.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_muollight.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'khmeros_muol';
-  src: url('../styles/fonts/khmeros_muol.woff2') format('woff2'),
-       url('../styles/fonts/khmeros_muol.woff') format('woff');
+  src: url('../assets/fonts/khmeros_muol.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_muol.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmer_os';
+  src: url('../assets/fonts/khmeros_.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_battambang';
+  src: url('../assets/fonts/khmeros_battambang.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_battambang.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_bokor';
+  src: url('../assets/fonts/khmeros_bokor.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_bokor.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'khmeros_siemreap';
+  src: url('../assets/fonts/khmeros_siemreap.woff2') format('woff2'),
+       url('../assets/fonts/khmeros_siemreap.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }

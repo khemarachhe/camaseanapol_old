@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ReportStore } from 'src/app/core/stores/report.store';
 import { PrintService } from 'src/app/services/print.service';
 
 @Component({
@@ -8,11 +9,14 @@ import { PrintService } from 'src/app/services/print.service';
 })
 export class AllListOfDelegationsReportComponent implements OnInit {
 
+  ITEM;
   constructor(
-    private ps:PrintService
+    private ps:PrintService,
+    private store: ReportStore,
   ) { }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+      this.ITEM = await this.store.fetchReport3()
   }
 
   print() {
