@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AnimationOptions } from 'ngx-lottie';
 import { AuthStore } from 'src/app/core';
 import { formTypeArray } from 'src/app/core/dummys/status';
-import { FormStore } from 'src/app/core/stores/form.store';
 import { MatDialog } from '@angular/material/dialog';
 import { SetupGateComponent } from '../setup-gate/setup-gate.component';
 import { AudiencesStore } from 'src/app/core/stores/audiences.store';
@@ -13,7 +12,7 @@ import { AudiencesStore } from 'src/app/core/stores/audiences.store';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit,OnDestroy {
 
   options: AnimationOptions = {
     path: '../../../../assets/bgsty.json',
@@ -23,7 +22,6 @@ export class HomeComponent implements OnInit {
   constructor(
     public auth: AuthStore,
     private router: Router,
-    private store: FormStore,
     public adStore: AudiencesStore,
     private dialog: MatDialog,
 
@@ -35,7 +33,13 @@ export class HomeComponent implements OnInit {
     this.adStore.fetchData(uid)
   }
 
+  ngOnDestroy(): void {
+      this.adStore.unsubscribe()
+  }
+
   _onSignOut = () => {
+    const {fetchUserEnvRef}=this.auth;
+    fetchUserEnvRef && fetchUserEnvRef.unsubscribe()
     this.auth.signOut().then(() => {
       this.router.navigate([`/login`])
     })

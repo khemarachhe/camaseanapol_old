@@ -23,6 +23,7 @@ export class AuthStore {
   deviceInfo: DeviceInfo = null;
   serverDateTime: Date = null;
 
+  emailVerified: boolean = false;
   constructor(
     private router: Router,
     private auth: AuthService,
@@ -52,6 +53,9 @@ export class AuthStore {
       this.user = user || null;
       this.uid = user?.uid || null;
       if (user) {
+        const { emailVerified, providerData } = user;
+        const isOTP = providerData?.find(m => m?.providerId === 'phone') ? true : false;
+        this.emailVerified = isOTP || emailVerified || false;
         this.presence.getPresence(this.uid).subscribe((doc: any) => {
           this.serverDateTime = new Date(doc.timestamp)
         })
@@ -70,15 +74,17 @@ export class AuthStore {
   @action
   fetchUserEnv = () => {
     this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
-    this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(async doc => {
-      this.profile = doc;
-      if (this.profile && this.profile.role && this.profile.role.key === 0 && this.profile.member) {
-        const { member } = this.profile;
-        const contactDoc = await this.ds.contactsRef(ref => ref.where("country_members", "array-contains", member.key)).get().toPromise()
-        const contactData = pushToArray(contactDoc)
-        this.contact = contactData && contactData.length > 0 ? contactData[0] : null
-      }
-    })
+    if(this.uid){
+      this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(async doc => {
+        this.profile = doc;
+        if (this.profile && this.profile.role && this.profile.role.key === 0 && this.profile.member) {
+          const { member } = this.profile;
+          const contactDoc = await this.ds.contactsRef(ref => ref.where("country_members", "array-contains", member.key)).get().toPromise()
+          const contactData = pushToArray(contactDoc)
+          this.contact = contactData && contactData.length > 0 ? contactData[0] : null
+        }
+      }) 
+    }
   }
 
   @action
@@ -93,38 +99,33 @@ export class AuthStore {
   }
 
   @action
+  createAccountProfile(item: IUserGate) {
+    return this.ds.usersRef().doc(item.key).set(item, { merge: true })
+  }
+
+  @action
   async loginWithUser(user: any, form: any, callback: (status: boolean, error: string) => void) {
     this.user = user || null;
     this.uid = user?.uid || null;
     if (user) {
-
-      const userDoc: any = await this.ds.usersRef().doc(this.uid).get().toPromise()
-      const userData = pushToObject(userDoc)
-
       const { member } = form;
       const item: IUserGate = {
         key: this.uid,
-        created_at: userData ? userData.created_at : new Date,
-        created_by: userData ? userData.created_by : this.uid,
-        updated_at: new Date,
+        created_at: this.ds.serverTimestamp(),
+        created_by: this.uid,
+        updated_at: this.ds.serverTimestamp(),
         updated_by: this.uid,
-
         role: { key: 0, text: "Guest" },
         displayName: null,
         gateName: null,
         gateNameKey: null,
-
         member
       }
-
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
-        this.router.navigate(['/'])
-        callback && callback(true, null);
-
+        callback(true, null);
       }).catch((error) => {
         return callback(false, error);
       })
-
     } else {
       return callback(false, null);
     }
@@ -160,6 +161,21 @@ export class AuthStore {
   signOut = () => {
     this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
     return this.auth.signOut()
+  }
+
+  @action
+  createWithEmailAndPassword = (email: string, password: string) => {
+    return this.auth.authRef().createUserWithEmailAndPassword(email, password)
+  }
+
+  @action
+  forgotPassword = (email: string) => {
+    return this.auth.authRef().sendPasswordResetEmail(email)
+  }
+
+  @action
+  signInWithEmailAndPassword = (email: string, password: string) => {
+    return this.auth.authRef().signInWithEmailAndPassword(email, password)
   }
 
 }

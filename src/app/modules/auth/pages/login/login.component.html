@@ -78,9 +78,13 @@
                                 strokeWidth="4" animationDuration=".5s"></p-progressSpinner>
                         </div>
                     </button>
-                    <button class="social-btn" type="button" (click)="_onGoogleLogin()">
-                        <span>Continue with Email</span>
+                    <button class="social-btn" type="button" (click)="_onSignInWithEmail(true)">
+                        <span>Sign in with Email</span>
                     </button>
+                    <button class="social-btn" type="button" (click)="_onSignInWithEmail(false)">
+                        <span>Create account</span>
+                    </button>
+                    <a class="link" (click)="_onForgotPassword()">Forgot password?</a>
                 </div>
             </form>
             <ng-template #formOTP>
