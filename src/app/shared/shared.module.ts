@@ -24,6 +24,7 @@ import { FilterSumArrayPipe, FilterValuePipe } from './pipes/filter-sum-array.pi
 import { PToKhmerNumberPipe } from './pipes/toKhmerNumber.pipe';
 import { FilterArrayByMemberPipe } from './pipes/filter-by-member.pipe';
 import { DateOnlyPipe } from './pipes/date-only.pipe';
+import { SwotImageComponent } from './components/swot-image/swot-image.component';
 
 const modules = [
   CommonModule,
@@ -55,6 +56,7 @@ const components = [
   FilterValuePipe,
   FilterArrayByMemberPipe,
   DateOnlyPipe,
+  SwotImageComponent,
 ];
 @NgModule({
   declarations: [
