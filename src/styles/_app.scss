@@ -633,7 +633,7 @@ mat-select {
 .report-container {
   background-color: #fff;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
-  margin: 30px auto;
+  // margin: 30px auto;
   .report-action-bar {
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     margin-bottom: 24px;
@@ -1066,5 +1066,117 @@ mat-select {
   }
   .mat-standard-chip {
     font-family: $appFont;
+  }
+}
+
+.filter-penal {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  .price-tag {
+    padding: 12px 0;
+    label {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 12px;
+      margin: 0;
+    }
+    .rows {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-bottom: 12px;
+      mat-slider {
+        flex: 1;
+      }
+    }
+  }
+  h4 {
+    font-family: $googleFont;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $headerText;
+    margin-bottom: 20px;
+  }
+  .filter-box {
+    margin: 12px 0 30px;
+  }
+  .filter-panel-item {
+    &.mat-button {
+      border: solid 1px #ebebeb;
+      border-radius: 100px;
+      margin-right: 12px;
+      color: $primaryColor;
+      font-family: $googleFont;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 36px;
+      min-width: 64px;
+      transition: background-color 300ms cubic-bezier(0.25, 0.8, 0.5, 1);
+      vertical-align: middle;
+      white-space: nowrap;
+      align-items: center;
+      &.active {
+        color: $active;
+        border-color: $active;
+      }
+    }
+  }
+
+  .example-radio-group {
+    display: inline-flex;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+  .from-date-to-date {
+    display: flex;
+    flex-direction: row;
+    &.w-full {
+      .date-bl {
+        width: 100%;
+      }
+    }
+    .date-bl {
+      width: calc(100% / 5);
+      margin-right: 12px;
+    }
+  }
+
+  .field,
+  .from-date-to-date {
+    .mat-select {
+      background-color: #fff;
+      border: 1px solid #dedede;
+      font-size: 15px;
+      outline: none;
+      box-sizing: border-box;
+      color: rgba(0, 0, 0, 0.9);
+      width: 100%;
+      border-radius: 4px;
+      .mat-select-trigger {
+        padding: 8px 10px;
+      }
+    }
+  }
+  .price-footer {
+    justify-content: flex-end;
+    display: flex;
+    flex-direction: row;
+    margin-top: 12px;
+    .btn-apply {
+      &.mat-button {
+        border: solid 1px $active;
+        border-radius: 100px;
+        color: $active;
+        font-family: $googleFont;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+  .label-date {
+    margin-top: 12px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
   }
 }

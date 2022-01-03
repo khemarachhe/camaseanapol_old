@@ -20,7 +20,10 @@ import { CheckedItemPipe } from './pipes/checked-item.pipe';
 import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
 import { DashboardNavComponent } from './components/dashboard-nav/dashboard-nav.component';
 import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component';
-import { FilterSumArrayPipe } from './pipes/filter-sum-array.pipe';
+import { FilterSumArrayPipe, FilterValuePipe } from './pipes/filter-sum-array.pipe';
+import { PToKhmerNumberPipe } from './pipes/toKhmerNumber.pipe';
+import { FilterArrayByMemberPipe } from './pipes/filter-by-member.pipe';
+import { DateOnlyPipe } from './pipes/date-only.pipe';
 
 const modules = [
   CommonModule,
@@ -48,6 +51,10 @@ const components = [
   ReportLayoutComponent,
   DashboardNavComponent,
   FilterSumArrayPipe,
+  PToKhmerNumberPipe,
+  FilterValuePipe,
+  FilterArrayByMemberPipe,
+  DateOnlyPipe,
 ];
 @NgModule({
   declarations: [

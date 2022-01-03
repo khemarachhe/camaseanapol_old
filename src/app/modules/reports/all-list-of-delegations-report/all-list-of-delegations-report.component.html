@@ -1,18 +1,4 @@
-
 <div class="app-container-nav has-border-bottom" style="min-width: unset;">
-    <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
-        aria-label="Example icon-button with a menu">
-        <span>ជ្រើសរើសប្រទេស</span>
-        <i class="material-icons">arrow_drop_down</i>
-    </button>
-    <mat-menu #menuInspection="matMenu">
-        <div class="options-lags" (click)="$event.stopPropagation();">
-     
-        </div>
-    </mat-menu>
-
-
-
     <div class="flex1"></div>
     <button mat-button class="options-dashboard primary" (click)="print()">
         <i class="material-icons">print</i>
@@ -55,24 +41,23 @@
                                 </div>
                             </div>
                             <table class="tb-master-print">
-                       
-                                <tbody class="table-body">
 
-                                    <tr class="table-row" >
+                                <tbody class="table-body" *ngFor="let group of ITEM?.memberData">
+
+                                    <tr class="table-row">
                                         <th class="table-col center" colspan="6">
-                                            <strong>ប្រ៊ុយណេ</strong>
+                                            <strong>{{group?.name}}</strong>
                                         </th>
                                     </tr>
-                                    <tr class="table-row" >
+                                    <tr class="table-row">
                                         <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
-                                        <th class="table-col center" rowspan="2"  style="width: 100px;"> Name</th>
-                                        <th class="table-col center" rowspan="2"  > Designation</th>
-                                        <th class="table-col center" rowspan="2" > Rank/Position </th>
+                                        <th class="table-col center" rowspan="2" style="width: 100px;"> Name</th>
+                                        <th class="table-col center" rowspan="2"> Designation</th>
+                                        <th class="table-col center" rowspan="2"> Rank/Position </th>
 
                                         <th class="table-col center " colspan="2" style="width: 100px;">
                                             Flight Schedule
                                         </th>
-                                   
                                     </tr>
                                     <tr>
                                         <th>
@@ -82,28 +67,36 @@
                                             Departure
                                         </th>
                                     </tr>
-
-                                    <tr *ngFor="let item of [1,1,1];let i=index">
-                                        <td class="table-col center">{{i+1}}</td>
+                                    <tr
+                                        *ngFor="let item of ITEM?.audiencesData | filterArrayByMember : group?.key;let i=index">
+                                        <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
+                                        <td class="table-col">{{item?.full_name}}</td>
                                         <td class="table-col ">
-
+                                            <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+                                            <span
+                                                *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+                                                <ng-container *ngFor="let d of item?.designationData; let last = last">
+                                                    <span *ngIf="!last">{{d?.name}} / </span>
+                                                    <span *ngIf="last">{{d?.name}}</span>
+                                                </ng-container>
+                                            </span>
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col">{{item?.rank}}</td>
+                                        <td class="table-col center">
+                                            {{item?.arrival_date?.toDate() | date}}
+                                            <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
+                                                {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+                                            <span>, {{item?.arrival_date_flight_no}}</span>
                                         </td>
-                                        <td class="table-col ">
-
+                                        <td class="table-col center">
+                                            {{item?.departure_date?.toDate() | date}}
+                                            <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
+                                                {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+                                            <span>, {{item?.departure_date_flight_no}}</span>
                                         </td>
-                                        <td class="table-col ">
-
-                                        </td>
-                                        <td class="table-col ">
-
-                                        </td>
-                                      
                                     </tr>
 
-                                    <tr class="table-row" >
+                                    <!-- <tr class="table-row" >
                                         <th class="table-col center" colspan="6">
                                             <strong>សិង្ហបុរី</strong>
                                         </th>
@@ -146,11 +139,11 @@
 
                                         </td>
                                       
-                                    </tr>
+                                    </tr> -->
 
                                 </tbody>
                             </table>
-                           
+
                         </div>
                     </td>
                 </tr>

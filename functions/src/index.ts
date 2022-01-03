@@ -367,7 +367,7 @@ export const fetchReport1 = functions.https.onRequest(async (req, res) => {
                     name: m.data().name,
                     type: m.data().type,
                 }));
-                memberData = sortBy(memberData, ["type.key", "name"])
+                memberData = sortBy(memberData, ["order", "name"])
 
                 // GET DATA
                 let condition = null;
