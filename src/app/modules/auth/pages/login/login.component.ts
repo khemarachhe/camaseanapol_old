@@ -19,11 +19,7 @@ import { sortBy } from 'src/app/core/services/mapping.service';
 export class LoginComponent implements OnInit {
   @ViewChild('phone') phone: ElementRef;
   @ViewChild('code1') code1: ElementRef;
-  @ViewChild('code2') code2: ElementRef;
-  @ViewChild('code3') code3: ElementRef;
-  @ViewChild('code4') code4: ElementRef;
-  @ViewChild('code5') code5: ElementRef;
-  @ViewChild('code6') code6: ElementRef;
+
 
   options: AnimationOptions = {
     path: '../../../../../assets/bgsty.json',
@@ -66,12 +62,7 @@ export class LoginComponent implements OnInit {
 
     this.form.disable();
     this.formCode = this.fb.group({
-      code1: [null, [Validators.required], this.onCode1.bind(this)],
-      code2: [null, [Validators.required], this.onCode2.bind(this)],
-      code3: [null, [Validators.required], this.onCode3.bind(this)],
-      code4: [null, [Validators.required], this.onCode4.bind(this)],
-      code5: [null, [Validators.required], this.onCode5.bind(this)],
-      code6: [null, [Validators.required], this.onCode6.bind(this)],
+      code1: [null, [Validators.required]],
     })
 
     let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
@@ -103,34 +94,7 @@ export class LoginComponent implements OnInit {
     this.changeRef.detectChanges();
   }
 
-  onKeydown(event, code) {
-    switch (code) {
-      case 1:
-        break;
-      case 2:
-        this.code1.nativeElement.focus()
-        this.code1.nativeElement.select()
-        break;
-      case 3:
-        this.code2.nativeElement.focus()
-        this.code2.nativeElement.select()
-        break;
-      case 4:
-        this.code3.nativeElement.focus()
-        this.code3.nativeElement.select()
-        break;
-      case 5:
-        this.code4.nativeElement.focus()
-        this.code4.nativeElement.select()
-        break;
-      case 6:
-        this.code5.nativeElement.focus()
-        this.code5.nativeElement.select()
-        break;
-      default:
-        break;
-    }
-  }
+
   displayFn(item: any): string {
     return item?.dial_code || '';
   }
@@ -181,8 +145,8 @@ export class LoginComponent implements OnInit {
       this.errorMessage = null;
       this.form.disable();
       this.process = true;
-      const { code1, code2, code3, code4, code5, code6 } = f;
-      const code = `${code1}${code2}${code3}${code4}${code5}${code6}`;
+      const { code1 } = f;
+      const code = `${code1}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
         this.auth.loginWithUser(user, this.form.value, res => { })
@@ -192,81 +156,7 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  async onCode1(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-        this.code2?.nativeElement?.focus()
-        this.code2?.nativeElement?.select()
-      } else {
-
-      }
-      return null;
-    }
-  }
-  async onCode2(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-        this.code3.nativeElement.focus()
-        this.code3.nativeElement.select()
-      } else {
-        this.code1.nativeElement.focus()
-        this.code1.nativeElement.select()
-      }
-      return null;
-    }
-  }
-  async onCode3(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-        this.code4.nativeElement.focus()
-        this.code4.nativeElement.select()
-      } else {
-        this.code2.nativeElement.focus()
-        this.code2.nativeElement.select()
-      }
-      return null;
-    }
-  }
-  async onCode4(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-        this.code5.nativeElement.focus()
-        this.code5.nativeElement.select()
-      } else {
-        this.code3.nativeElement.focus()
-        this.code3.nativeElement.select()
-      }
-      return null;
-    }
-  }
-  async onCode5(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-        this.code6.nativeElement.focus()
-        this.code6.nativeElement.select()
-      } else {
-        this.code4.nativeElement.focus()
-        this.code4.nativeElement.select()
-      }
-      return null;
-    }
-  }
-  async onCode6(control: AbstractControl) {
-    if (control) {
-      const { value } = control;
-      if (value) {
-      } else {
-        this.code5.nativeElement.focus()
-        this.code5.nativeElement.select()
-      }
-      return null;
-    }
-  }
+ 
 
   _onGoogleLogin() {
     this.auth.googleAuth((success, user) => {

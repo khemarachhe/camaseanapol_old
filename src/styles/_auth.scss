@@ -110,31 +110,45 @@ app-login {
   font-family: $font;
 
   .header-box-container {
-    color: #fff;
+    color:   $white;
     border: none;
+    &.form{
+      padding: 0 0 20px;
+      color:   $color;
+      .date {
+        color:   $color;
+      }
+      .location {
+        color:   $color;
+        font-size: 19px;
+      }
+    }
     .title {
       margin: 0;
-      font-size: 36px;
+      font-size: 24px;
       font-weight: 600;
-      line-height: 48px;
-      background: linear-gradient(
-        45deg,
-        rgb(135, 39, 255) 0%,
-        rgb(157, 68, 253) 50%,
-        rgb(255, 159, 225) 100%,
-        rgb(157, 68, 253) 150%,
-        rgb(135, 39, 255) 200%
-      );
+      line-height: normal;
+      background:linear-gradient(45deg, #0d3ecc, #25a5e6);
       -webkit-text-fill-color: transparent;
       -webkit-background-clip: text;
+      &.gcnp{
+        background:  linear-gradient(90deg, rgb(135, 39, 255) -100%, rgb(157, 68, 253) -50%, rgb(255, 159, 225) 0%, rgb(157, 68, 253) 50%, rgb(135, 39, 255) 100%);
+        font-family: $appFontTitle;
+        line-break: normal;
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+        margin-bottom: 3px;
+        font-weight: 400;
+        font-size: 27px;
+      }
     }
     .date {
-      margin: 6px 0;
-      font-size: 21px;
+      margin: 0;
+      font-size: 15px;
       font-weight: 600;
     }
     .location {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 600;
     }
   }
@@ -154,17 +168,17 @@ app-login {
   text-align: center;
   border-radius: 4px;
   box-shadow: rgb(0 0 0 / 15%) 0px 2px 4px 0px;
-  padding: 28px;
+  padding: 0 28px 28px;
   z-index: 2;
   backdrop-filter: saturate(180%) blur(20px);
   background-color: rgba(255, 255, 255, 0.72);
   border-radius: 10px;
   .details {
     img {
-      width: 200px;
+      width: 164px;
     }
     h4 {
-      font-family: $khmuol;
+      font-family: $googleFontTitle;
       font-size: 20px;
       font-weight: 500;
       line-height: normal;
@@ -277,7 +291,7 @@ app-login {
 
 .txt-code {
   .mat-form-field {
-    width: 50px !important;
+    width: 100% !important;
     margin: 0 3px !important;
     text-align: center;
     .mat-input-element {
@@ -289,4 +303,17 @@ app-login {
 .info-p {
   color: $desc;
   font-size: 14px;
+}
+.gcnp-logo{
+  margin-bottom: 20px;
+  margin-top: 20px;
+  .header-box-container{
+    padding: 0;
+  }
+  img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    vertical-align: middle;
+  }
 }
