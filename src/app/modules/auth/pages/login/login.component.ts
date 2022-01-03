@@ -10,6 +10,9 @@ import { DataService } from 'src/app/core/services/data.service';
 import { Observable } from 'rxjs';
 import { BaseStore } from 'src/app/core/stores/base.store';
 import { sortBy } from 'src/app/core/services/mapping.service';
+import { MatDialog } from '@angular/material/dialog';
+import { LoginWithEmailComponent } from '../login-with-email/login-with-email.component';
+import { ForgotPasswordFormComponent } from '../forgot-password-form/forgot-password-form.component';
 
 @Component({
   selector: 'app-login',
@@ -43,13 +46,13 @@ export class LoginComponent implements OnInit {
   
   constructor(
     private fb: FormBuilder,
-    private router: Router,
+    private dialog: MatDialog,
     public auth: AuthStore,
     private win: WindowService,
     private changeRef: ChangeDetectorRef,
     public ds: DataService,
     private baseStore: BaseStore,
-
+    private router:Router,
   ) { }
 
   async ngOnInit(): Promise<void> {
@@ -163,14 +166,16 @@ export class LoginComponent implements OnInit {
       const code = `${code1}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, this.form.value, res => { })
+        this.auth.loginWithUser(user, this.form.value, (res,error) => { 
+          if(res){
+            this.router.navigate(['/'])
+          }
+        })
       }).catch(err => {
         this.errorMessage = err;
       });
     }
   }
-
- 
 
   _onGoogleLogin() {
     this.auth.googleAuth((success, user) => {
@@ -180,5 +185,29 @@ export class LoginComponent implements OnInit {
         this.process = false;
       }
     })
+  }
+
+  _onSignInWithEmail=(isLogin:boolean)=>{
+    const dialogRef = this.dialog.open(LoginWithEmailComponent, {
+      data:{isLogin},
+      panelClass: 'cs-dialog-wrapper',
+      width: '480px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+  }
+
+  _onForgotPassword=()=>{
+    const dialogRef = this.dialog.open(ForgotPasswordFormComponent, {
+      data:null,
+      panelClass: 'cs-dialog-wrapper',
+      width: '480px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
   }
 }

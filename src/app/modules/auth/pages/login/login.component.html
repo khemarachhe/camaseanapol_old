@@ -9,7 +9,7 @@
     </div>
     <div class="login-inner-form">
         <div class="details">
-            <img src="../../../../../assets/images/logo.png">
+            <img src="../../../../../assets/images/logo-all.png">
             <div class="header-box-container form">
                 <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
                 <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
@@ -78,9 +78,13 @@
                                 strokeWidth="4" animationDuration=".5s"></p-progressSpinner>
                         </div>
                     </button>
-                    <button class="social-btn" type="button" (click)="_onGoogleLogin()">
-                        <span>Continue with Email</span>
+                    <button class="social-btn" type="button" (click)="_onSignInWithEmail(true)">
+                        <span>Sign in with Email</span>
                     </button>
+                    <button class="social-btn" type="button" (click)="_onSignInWithEmail(false)">
+                        <span>Create account</span>
+                    </button>
+                    <a class="link" (click)="_onForgotPassword()">Forgot password?</a>
                 </div>
             </form>
             <ng-template #formOTP>

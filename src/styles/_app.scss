@@ -77,7 +77,7 @@
     box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
     transition: all 0.3s cubic-bezier(0, 0, 0.5, 1);
     padding: 30px;
-    height: 350px;
+    height: 250px;
     backdrop-filter: saturate(180%) blur(20px);
     background-color: rgba(0, 0, 0, 0.62);
     width: 310px;
@@ -90,8 +90,8 @@
     }
     h4 {
       font-family: $font;
-      font-size: 28px;
-      line-height: 36px;
+      font-size: 24px;
+      line-height: 32px;
       font-weight: 500;
       flex: 1;
     }
@@ -971,6 +971,19 @@ mat-select {
     margin-top: 24px;
     box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
     transition: all 0.3s cubic-bezier(0, 0, 0.5, 1);
+    &.home-gcnp{
+      backdrop-filter: saturate(180%) blur(20px);
+      background-color: rgba(255, 255, 255, 0.72);
+      tr {
+        &:hover {
+          td {
+            cursor: pointer;
+            color: $active;
+            opacity: 1;
+          }
+        }
+      }
+    }
   }
 
   .home-listing-table {
@@ -987,7 +1000,6 @@ mat-select {
       }
       &:hover {
         td {
-          background-color: #e8f0fe;
           cursor: pointer;
         }
       }
