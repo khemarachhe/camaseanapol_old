@@ -1,0 +1,71 @@
+<form [formGroup]="form" class="dialog-content-wrapper">
+    <div class="dialog-header">
+        <h2 mat-dialog-title>{{title}}</h2>
+        <div class="space1"></div>
+        <div mat-button mat-icon-button (click)="dialogRef.close()">
+            <mat-icon class="mat-18">clear</mat-icon>
+        </div>
+    </div>
+    <mat-dialog-content class="form-wrapper">
+        <ng-container *ngIf="!success else verifyEmail;">
+            <div class="form-group">
+                <mat-form-field class="member" appearance="outline">
+                    <mat-label>Countries / Institutions</mat-label>
+                    <input #inputRef  cdkFocusInitial matInputAutofocus type="text" placeholder="Select a countries or institutions" matInput
+                        formControlName="member" [matAutocomplete]="autoMember">
+                    <mat-autocomplete [displayWith]="displayFnName" #autoMember="matAutocomplete"
+                        class="country-code-item">
+                        <mat-option *ngFor="let item of filteredOptionsMember | async" [value]="item">
+                            <div class="rows">
+                                <span class="i-title">{{item?.name}}</span>
+                            </div>
+                        </mat-option>
+                    </mat-autocomplete>
+                    <mat-error class="error-message" *ngIf="form.controls['member'].hasError('validKey')">
+                        <div>Please item from list.</div>
+                    </mat-error>
+                    <mat-error *ngIf="form.controls['member'].hasError('required')">
+                        This field is required.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="form-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input  type="number" type="email"
+                        formControlName="email" required matInput placeholder="Email">
+                    <mat-error *ngIf="form.controls['email'].hasError('email')">
+                        Email have to invalid format
+                    </mat-error>
+                    <mat-error *ngIf="form.controls['email'].hasError('required')">
+                        This field is required.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="form-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>Password</mat-label>
+                    <input formControlName="password" type="password" required matInput placeholder="Password">
+                    <mat-error *ngIf="form.controls['password'].hasError('required')">
+                        This field is required.
+                    </mat-error>
+                    <mat-error *ngIf="form.controls['password'].hasError('min')">
+                        Password have to at least 6 characters.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </ng-container>
+
+        <ng-template #verifyEmail>
+            <h4>{{data?.isLogin?'Verify your email':'Create account successful'}}</h4>
+            <p>Please check your email and verify.</p>
+        </ng-template>
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <div class="flex1"></div>
+        <a mat-button mat-dialog-close class="cancel-btn">Cancel</a>
+        <button class="submit-btn" mat-button type="submit" *ngIf="!success"
+            (click)="_onSave(form.value)">{{data?.isLogin?'Log in':'Create'}}</button>
+    </mat-dialog-actions>
+</form>

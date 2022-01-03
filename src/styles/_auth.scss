@@ -79,6 +79,7 @@ app-login {
       font-size: 1;
       color: rgb(255 255 255 / 75%);
       text-align: center;
+      margin: 0;
       a {
         color: $primary;
         text-decoration: underline;
@@ -123,9 +124,25 @@ app-login {
         font-size: 19px;
       }
     }
+    &.home{
+      .title{
+        background:  linear-gradient(90deg, rgb(135, 39, 255) -100%, rgb(157, 68, 253) -50%, rgb(255, 159, 225) 0%, rgb(157, 68, 253) 50%, rgb(135, 39, 255) 100%);
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+        font-weight: 600;
+        font-size: 36px;
+      }
+      .date {
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+      .location {
+        font-size: 28px;
+      }
+    }
     .title {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       line-height: normal;
       background:linear-gradient(45deg, #0d3ecc, #25a5e6);
@@ -315,5 +332,33 @@ app-login {
     height: 100px;
     object-fit: cover;
     vertical-align: middle;
+  }
+}
+
+.verify-email{
+  box-shadow: 2px 4px 12px rgb(0 0 0 / 8%);
+  transition: all .3s cubic-bezier(0,0,.5,1);
+  padding: 30px;
+  backdrop-filter: saturate(180%) blur(20px);
+  background-color: rgba(0,0,0,0.62);
+  border-radius: 18px;
+  width: 800px;
+  margin: 0 auto;
+  color: $white;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  h4{
+    font-family: $googleFontTitle !important;
+    font-size: 32px !important;
+    font-weight: 600;
+    margin: 0 0 3px;
+    text-align: center;
+  }
+  p{
+    font-size: 16px;
+    text-align: center;
   }
 }
