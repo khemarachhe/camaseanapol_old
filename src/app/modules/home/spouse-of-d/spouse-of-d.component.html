@@ -31,15 +31,17 @@
             <h1 class="form-name">Registration Form</h1>
             <div class="form-desription-container">
                 <p>
-                  This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via email to
-                  <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than 31<sup>th</sup> January
-                  2022.
+                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+                    email to
+                    <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
+                    31<sup>th</sup> January
+                    2022.
                 </p>
                 <p *ngIf="auth?.contact">
-                  Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-                  (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+                    Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
+                    (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
                 </p>
-              </div>
+            </div>
         </div>
 
         <div class="section-container">
@@ -688,6 +690,9 @@
         </div>
         <div class="form-action-submit">
             <div class="page-action-container">
+                <div class="note-submit" *ngIf="!ITEM">
+                    <p>All red star (<span class="fr">*</span>) field are required.</p>
+                </div>
                 <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
                     class="smbtn">Submit</button>
             </div>
