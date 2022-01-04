@@ -190,7 +190,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Place of Issue: <span class="fr">*</span></label>
-                  <input class="autocomplete" type="text" [matAutocomplete]="autoCountry"
+                  <input class="autocomplete subfield-value-input" type="text" [matAutocomplete]="autoCountry"
                     formControlName="passport_place_of_issue">
                   <mat-autocomplete #autoCountry="matAutocomplete" [displayWith]="displayItemCountry">
                     <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
@@ -201,7 +201,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Issue: <span class="fr">*</span></label>
-                  <input class="input-date" type="text" (click)="adpicker1.open()"
+                  <input class="input-date subfield-value-input" type="text" (click)="adpicker1.open()"
                     formControlName="passport_date_of_issue" [matDatepicker]="adpicker1" placeholder="Choose a date" />
                   <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker1></mat-datepicker>
@@ -209,7 +209,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Expiry: <span class="fr">*</span></label>
-                  <input class="input-date" type="text" (click)="adpicker2.open()"
+                  <input class="input-date subfield-value-input" type="text" (click)="adpicker2.open()"
                     formControlName="passport_date_of_expiry" [matDatepicker]="adpicker2" placeholder="Choose a date" />
                   <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker2></mat-datepicker>
@@ -218,7 +218,7 @@
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
                 </div>
-                
+
               </div>
             </div>
           </div>
@@ -253,9 +253,7 @@
                     photo_camera
                   </mat-icon>
                 </div>
-
               </div>
-
             </div>
           </div>
         </div>
@@ -326,6 +324,8 @@
                 <table class="table-0">
                   <tr>
                     <td>Date Time of Arrival</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <div class="input-flight">
                         <div class="input-r">
@@ -344,12 +344,16 @@
                   </tr>
                   <tr>
                     <td>Flight No.</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter flight no." formControlName="arrival_date_flight_no">
                     </td>
                   </tr>
                   <tr>
                     <td>Airline</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter airline's name" formControlName="arrival_date_airline">
                     </td>
@@ -359,6 +363,8 @@
                 <table class="table-0">
                   <tr>
                     <td>Date Time of Departure</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <div class="input-flight">
                         <div class="input-r">
@@ -377,12 +383,16 @@
                   </tr>
                   <tr>
                     <td>Flight No.</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter flight no." formControlName="departure_date_flight_no">
                     </td>
                   </tr>
                   <tr>
                     <td>Airline</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter airline's name" formControlName="departure_date_airline">
                     </td>
