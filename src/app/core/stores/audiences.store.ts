@@ -1,9 +1,10 @@
-import { action, observable} from 'mobx';
+import { action, observable } from 'mobx';
 import { Injectable, NgZone } from '@angular/core';
 import { DataService } from '../services/data.service';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Observable, Subscription } from 'rxjs';
 import { orderBy, sortBy } from '../services/mapping.service';
+import { pushToArray } from 'src/app/services/mapping.service';
 
 @Injectable({ providedIn: 'root' })
 export class AudiencesStore {
@@ -12,7 +13,7 @@ export class AudiencesStore {
   @observable public subjectScore = [];
   @observable public selectedGrade = null;
   @observable public selectedProgram = null;
-  
+
   @observable public sessionShift = [];
   @observable public campusGroup = [];
   @observable public loading = false;
@@ -51,6 +52,7 @@ export class AudiencesStore {
   constructor(private ds: DataService,
     private db: AngularFirestore,
   ) { }
+
   @action
   unsubscribe() {
     this.subscribeBaseData && this.subscribeBaseData.unsubscribe();
@@ -58,6 +60,7 @@ export class AudiencesStore {
     this.data = [];
     this.WORD_BANK = [];
   }
+
   @action
   fetchData(uid, callback?: (items: any[]) => void) {
     this.loading = true;
@@ -65,10 +68,21 @@ export class AudiencesStore {
     const ref = this.ds.audiencesRef(uid)
     this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
       this.data = sortBy(docs, ['form_type.key']);
-      
+
       this.empty = docs.length === 0;
       this.loading = false;
       callback && callback(this.data)
     })
   }
+
+  @action
+  async checkExistForm(member, formType) {
+    const doc = await this.ds.audiencesDBRef(ref => ref
+      .where('member.key', '==', member.key)
+      .where('form_type.key', '==', formType.key)
+      .where('status.key', '==', 1)
+    ).get().toPromise()
+    return pushToArray(doc)
+  }
+  
 }
