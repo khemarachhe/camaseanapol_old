@@ -19,6 +19,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   };
 
   formTypeArray = formTypeArray
+  mailText;
   constructor(
     public auth: AuthStore,
     private router: Router,
@@ -30,6 +31,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const { uid } = this.auth;
+    this.mailText = `mailto:${this.auth?.contact?.email}`
     this.adStore.fetchData(uid)
   }
 

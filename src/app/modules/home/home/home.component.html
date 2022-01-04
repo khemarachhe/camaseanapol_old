@@ -55,7 +55,7 @@
         <div class="app-header">
           <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
           <p>
-            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+            This form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
             email to
             <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
             31<sup>th</sup> January
@@ -64,7 +64,7 @@
 
           <p *ngIf="auth?.contact">
             Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-            (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+            (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
           </p>
         </div>
         <div class="app-form">
