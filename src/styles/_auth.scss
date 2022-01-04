@@ -387,3 +387,19 @@ app-login {
     border-radius: 50%;
   }
 }
+
+@media screen and (max-width: 600px) {
+  .app-container .header-box-container.home {
+    .title {
+      font-size: 26px;
+    }
+
+    .date, .location {
+      font-size: 18px;
+    }
+  }
+
+  .registration-form .app-header h4, .check-in-gate .app-header h4 {
+    font-size: 26px;
+  }
+}

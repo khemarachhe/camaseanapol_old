@@ -167,14 +167,15 @@
               <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
             </p>
         </div>
-        <div class="copy-right">
-          <h4>Copyright © 2022 Cambodian National Police.</h4>
-          <p>All rights reserved.</p>
-          <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
-            out</a>
-        </div>
       </div>
     </div>
+  </div>
+
+  <div class="copy-right">
+    <h4>Copyright © 2022 Cambodian National Police.</h4>
+    <p>All rights reserved.</p>
+    <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+      out</a>
   </div>
 </div>
 
