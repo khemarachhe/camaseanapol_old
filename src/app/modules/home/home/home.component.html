@@ -1,126 +1,180 @@
-<div class="linear-gradient-container" *mobxAutorun>
-    <ng-container *ngIf="auth?.profile?.role?.key===1">
-        <a mat-button mat-icon-button [matMenuTriggerFor]="menu" class="app-center">
-            <mat-icon>menu</mat-icon>
-        </a>
-        <mat-menu #menu="matMenu">
-            <button mat-menu-item>
-                <mat-icon>credit_card</mat-icon>
-                <span>NFC Card</span>
-            </button>
-            <button mat-menu-item>
-                <mat-icon>sensors</mat-icon>
-                <span>Connect NFC Card</span>
-            </button>
-            <button mat-menu-item (click)="_onSetupGate()">
-                <mat-icon>cable</mat-icon>
-                <span>Setup Gates</span>
-            </button>
-            <button mat-menu-item>
-                <mat-icon>how_to_reg</mat-icon>
-                <span>Check-in</span>
-            </button>
-            <mat-divider></mat-divider>
-            <button mat-menu-item [routerLink]="['/apps']">
-                <mat-icon>apps</mat-icon>
-                <span>Control Panel</span>
-            </button>
-        </mat-menu>
-    </ng-container>
-    <ng-lottie class="app-lottie" [options]="options"></ng-lottie>
-    <div class="apps-container">
-        <div class="app-container">
-            <div class="header-box-container home">
-                <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
-                <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
-                <p class="location">Phnom Penh, Cambodia</p>
-            </div>
-        </div>
-        <ng-container *ngIf="auth?.emailVerified else verifyYourEmail">
-            <div class="registration-form" *ngIf="!auth?.profile?.gateName else checkInGate;">
-                <div class="app-header">
-                    <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
-                    <p>
-                        This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
-                        email to
-                        <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
-                        31<sup>th</sup> January
-                        2022.
-                    </p>
-
-                    <p *ngIf="auth?.contact">
-                        Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-                        (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
-                    </p>
-                </div>
-                <div class="app-form">
-                    <a *ngFor="let item of formTypeArray" (click)="onLink(item)" class="form-card">
-                        <h4>{{item?.text}}</h4>
-                        <div class="rows">
-                            <span class="material-icons">{{item?.icon}}</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <ng-template #checkInGate>
-                <div class="check-in-gate">
-                    <div class="app-header">
-                        <h4>Gate #{{auth?.profile?.gateName}}</h4>
-                        <p>
-                            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee
-                            via
-                            email to
-                            <a>aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
-                        </p>
-                    </div>
-                </div>
-            </ng-template>
-        </ng-container>
-        <ng-template #verifyYourEmail>
-            <div class="verify-email">
-                <h4>Please verify your email</h4>
-                <p>Check your email: {{auth?.user?.email}} and click on link to enable Registration Form.</p>
-            </div>
-        </ng-template>
-    </div>
-
-    <div class="app-home-listing-container" *ngIf="auth?.emailVerified  && adStore?.data?.length>0">
-        <div class="app-home-listing home-gcnp">
-            <table class="home-listing-table">
-                <tr>
-                    <th>
-                        No
-                    </th>
-                    <th>
-                        Name
-                    </th>
-                </tr>
-                <tr *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
-                    <td style="width: 90px;">{{i+1}}</td>
-                    <td>
-                        <div class="member-prof">
-                            <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
-                            <div class="prof-txt">
-                                <span class="txt-title">{{item?.full_name}}</span>
-                                <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
-                                <span *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
-                                    <ng-container *ngFor="let d of item?.designationData; let last = last">
-                                        <span *ngIf="!last">{{d?.name}} / </span>
-                                        <span *ngIf="last">{{d?.name}}</span>
-                                    </ng-container>
-                                </span>
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </div>
-
-    <div class="copy-right">
-        <h4>Copyright © 2022 Cambodian National Police.</h4>
-        <p>All rights reserved.</p>
-        <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
-            out</a>
-    </div>
+<div class="fixed-header-container">
+  <div class="image-container">
+    <img src="/assets/images/cnp-logo.png">
+  </div>
+  <div class="names-container">
+    <h4 class="title">អគ្គស្នងការនគរបាលជាតិ</h4>
+    <h4 class="kh-title">General Commissioner of National Police</h4>
+  </div>
 </div>
+
+<!-- <div class="invisible-fixed-header-container"></div> -->
+
+<div class="linear-gradient-container" style="padding-top: 100px;" *mobxAutorun>
+  <ng-container *ngIf="auth?.profile?.role?.key===1">
+    <a mat-button mat-icon-button [matMenuTriggerFor]="menu" class="app-center">
+      <mat-icon>menu</mat-icon>
+    </a>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>credit_card</mat-icon>
+        <span>NFC Card</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>sensors</mat-icon>
+        <span>Connect NFC Card</span>
+      </button>
+      <button mat-menu-item (click)="_onSetupGate()">
+        <mat-icon>cable</mat-icon>
+        <span>Setup Gates</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>how_to_reg</mat-icon>
+        <span>Check-in</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item [routerLink]="['/apps']">
+        <mat-icon>apps</mat-icon>
+        <span>Control Panel</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+
+  <ng-lottie class="app-lottie" [options]="options"></ng-lottie>
+
+  <div class="apps-container">
+    <div class="app-container">
+      <div class="header-box-container home">
+        <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
+        <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
+        <p class="location">Phnom Penh, Cambodia</p>
+      </div>
+    </div>
+    <ng-container *ngIf="auth?.emailVerified else verifyYourEmail">
+      <div class="registration-form" *ngIf="!auth?.profile?.gateName else checkInGate;">
+        <div class="app-header">
+          <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
+          <p>
+            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+            email to
+            <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
+            31<sup>th</sup> January
+            2022.
+          </p>
+
+          <p *ngIf="auth?.contact">
+            Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
+            (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+          </p>
+        </div>
+        <div class="app-form">
+          <a *ngFor="let item of formTypeArray" (click)="onLink(item)" class="form-card">
+            <h4>{{item?.text}}</h4>
+            <div class="rows">
+              <span class="material-icons">{{item?.icon}}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <ng-template #checkInGate>
+        <div class="check-in-gate">
+          <div class="app-header">
+            <h4>Gate #{{auth?.profile?.gateName}}</h4>
+            <p>
+              This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee
+              via
+              email to
+              <a>aseanapol40cam@gmail.com</a> not later than 05<sup>th</sup> February 2022.
+            </p>
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+    <ng-template #verifyYourEmail>
+      <div class="verify-email">
+        <h4>Please verify your email</h4>
+        <p>Check your email: {{auth?.user?.email}} and click on link to enable Registration Form.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="app-home-listing-container" *ngIf="auth?.emailVerified  && adStore?.data?.length>0">
+    <div class="app-home-listing home-gcnp">
+      <table class="home-listing-table">
+        <tr>
+          <th>
+            No
+          </th>
+          <th>
+            Name
+          </th>
+        </tr>
+        <tr *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
+          <td style="width: 90px;">{{i+1}}</td>
+          <td>
+            <div class="member-prof">
+              <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
+              <div class="prof-txt">
+                <span class="txt-title">{{item?.full_name}}</span>
+                <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+                <span *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+                  <ng-container *ngFor="let d of item?.designationData; let last = last">
+                    <span *ngIf="!last">{{d?.name}} / </span>
+                    <span *ngIf="last">{{d?.name}}</span>
+                  </ng-container>
+                </span>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="cards-container">
+        <div class="card-container" *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
+          <div class="title-container">
+            <h4>No.: {{i + 1}}</h4>
+          </div>
+          <p>
+            <span class="label">FullName:</span>
+            <span class="value">{{item?.full_name}}</span>
+          </p>
+          <p>
+            <span class="label">Designation</span>
+            <span class="value" *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+            <span class="value" *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+              <ng-container *ngFor="let d of item?.designationData; let last = last">
+                <span *ngIf="!last">{{d?.name}} / </span>
+                <span *ngIf="last">{{d?.name}}</span>
+              </ng-container>
+            </span>
+          </p>
+          <p>
+            <span class="label">Rank/Position:</span>
+            <span class="value">{{item?.rank}}</span>
+            <p>
+              <span class="label">Arrival:</span>
+              <span class="value">{{item?.arrival_date?.toDate() | date}}</span>
+
+              <span class="value" style="margin-left: 0px;" *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">
+                Time: {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+              <span class="value" style="margin-left: 0px;">, {{item?.arrival_date_flight_no}}</span>
+            </p>
+            <p>
+              <span class="label">Departure:</span>
+              <span class="value">{{item?.departure_date?.toDate() | date}}</span>
+
+              <span class="value" style="margin-left: 0px;" *ngIf="item?.departure_date_hh && item?.departure_date_mm">
+                Time: {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+              <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
+            </p>
+        </div>
+        <div class="copy-right">
+          <h4>Copyright © 2022 Cambodian National Police.</h4>
+          <p>All rights reserved.</p>
+          <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+            out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

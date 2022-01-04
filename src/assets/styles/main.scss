@@ -7,7 +7,7 @@
 
   text-align: center;
   line-height: 30px;
- 
+
   .title {
     font-size: 24px;
     font-family: $title-font;
@@ -454,7 +454,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-  
+
             text-align: center;
             line-height: 30px;
             font-weight: bold;
@@ -499,7 +499,7 @@
                 font-size: 24px;
               }
             }
-  
+
             .sub-main {
               font-size: 14px;
               .fr{
@@ -507,7 +507,7 @@
               }
             }
           }
-          
+
           p {
             font-size: 14px;
             font-weight: bold;
@@ -825,6 +825,10 @@
 }
 
 @media screen and (max-width: 850px) {
+  .page-wrapper {
+    padding: 5px !important
+  }
+
   .page-container {
     padding: 20px;
   }
@@ -835,9 +839,31 @@
     }
   }
 
+  .td-input .input-flight {
+    display: block !important;
+  }
+
+  .table-0 tr td input,
+  .td-input .input-flight .input-r,
+  .td-input .input-flight .input-l {
+    width: 100% !important;
+    margin-left: 0px !important;
+  }
+
+  .td-input .input-flight .input-l h4 {
+    margin-left: 0px !important;
+  }
+
+  .td-input .input-flight .input-l .hm {
+    width: unset;
+    flex: 1 !important;
+  }
+
   .section-container {
+    padding: 0px 0px 20px 0px;
 
     .section-content {
+      margin: 0px;
 
       .blocks-container {
         display: flex;

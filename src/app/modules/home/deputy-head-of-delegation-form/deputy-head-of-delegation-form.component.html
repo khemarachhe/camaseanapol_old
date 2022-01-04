@@ -299,6 +299,8 @@
                 <table class="table-0">
                   <tr>
                     <td>Date Time of Arrival</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <div class="input-flight">
                         <div class="input-r">
@@ -317,12 +319,16 @@
                   </tr>
                   <tr>
                     <td>Flight No.</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter flight no." formControlName="arrival_date_flight_no">
                     </td>
                   </tr>
                   <tr>
                     <td>Airline</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter airline's name" formControlName="arrival_date_airline">
                     </td>
@@ -332,6 +338,8 @@
                 <table class="table-0">
                   <tr>
                     <td>Date Time of Departure</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <div class="input-flight">
                         <div class="input-r">
@@ -350,12 +358,16 @@
                   </tr>
                   <tr>
                     <td>Flight No.</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter flight no." formControlName="departure_date_flight_no">
                     </td>
                   </tr>
                   <tr>
                     <td>Airline</td>
+                  </tr>
+                  <tr>
                     <td class="td-input">
                       <input type="text" placeholder="Enter airline's name" formControlName="departure_date_airline">
                     </td>
@@ -572,6 +584,9 @@
 
     <div class="form-action-submit">
       <div class="page-action-container">
+        <div class="note-submit" *ngIf="!ITEM">
+          <p>All red star (<span class="fr">*</span>) field are required.</p>
+        </div>
         <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
           class="smbtn">Submit</button>

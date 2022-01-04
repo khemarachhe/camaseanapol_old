@@ -134,7 +134,7 @@ export class DelegatesFormComponent implements OnInit {
       this.id = params["id"];
 
       const designationItems = await this.baseStore.fetchList(this.ds.designationRef(ref => ref.where("status.key", "==", 1)))
-      this.filteredStatesDesignation = MappingService.autoComplete(this.designation, MappingService.orderBy(designationItems, "name"), "name");
+      this.filteredStatesDesignation = MappingService.autoComplete(this.designation, MappingService.orderBy(designationItems, "order"), "name");
 
       if (this.id !== 'draft') {
 
