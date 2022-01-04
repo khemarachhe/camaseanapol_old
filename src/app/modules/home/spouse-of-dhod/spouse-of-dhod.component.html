@@ -688,6 +688,9 @@
         </div>
         <div class="form-action-submit">
             <div class="page-action-container">
+                <div class="note-submit" *ngIf="!ITEM">
+                    <p>All red star (<span class="fr">*</span>) field are required.</p>
+                  </div>
                 <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
                     class="smbtn">Submit</button>
             </div>

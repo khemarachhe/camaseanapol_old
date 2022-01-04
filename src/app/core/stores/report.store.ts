@@ -72,7 +72,6 @@ export class ReportStore {
             })
         })
 
-
         this.loading = false;
 
         return {
