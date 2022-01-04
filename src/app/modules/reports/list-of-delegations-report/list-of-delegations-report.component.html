@@ -60,12 +60,12 @@
                                 <thead class="table-header">
                                     <tr class="table-row">
                                         <th class="table-col center" colspan="6">
-                                            <strong>បញ្ជីឈ្មោះគណៈប្រតិភូ{{ITEM?.memberData?.name}}</strong>
+                                            <strong>បញ្ជីឈ្មោះគណៈប្រតិភូ {{ITEM?.memberData?.name}}</strong>
                                         </th>
                                     </tr>
                                     <tr class="table-row">
                                         <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
-                                        <th class="table-col center" rowspan="2" style="width: 100px;"> Name</th>
+                                        <th class="table-col center" rowspan="2"> Name</th>
                                         <th class="table-col center" rowspan="2"> Designation</th>
                                         <th class="table-col center" rowspan="2"> Rank/Position </th>
                                         <th class="table-col center" colspan="2" style="width: 100px;">
@@ -101,13 +101,13 @@
                                             {{item?.arrival_date?.toDate() | date}}
                                             <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
                                                 {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
-                                            <span>, {{item?.arrival_date_flight_no}}</span>
+                                            <span *ngIf="item?.arrival_date_flight_no">, {{item?.arrival_date_flight_no}}</span>
                                         </td>
                                         <td class="table-col center">
                                             {{item?.departure_date?.toDate() | date}}
                                             <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
                                                 {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
-                                            <span>, {{item?.departure_date_flight_no}}</span>
+                                            <span *ngIf="item?.departure_date_flight_no">, {{item?.departure_date_flight_no}}</span>
                                         </td>
                                     </tr>
                                 </tbody>

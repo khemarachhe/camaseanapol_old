@@ -30,9 +30,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    const { uid } = this.auth;
+    const { profile } = this.auth;
     this.mailText = `mailto:${this.auth?.contact?.email}`
-    this.adStore.fetchData(uid)
+    this.adStore.fetchData(profile)
   }
 
   ngOnDestroy(): void {
@@ -106,6 +106,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       default:
         break;
     }
+  }
+
+  delete(item: any) {
+    // this.adStore.delete(item)
   }
 
 }

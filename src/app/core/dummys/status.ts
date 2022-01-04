@@ -21,6 +21,11 @@ export const personType = [
   { key: 2, text: 'Accompany' },
 ]
 
+export const personTypeObj = {
+  delegate: { key: 1, text: 'Delegate' },
+  accompany: { key: 2, text: 'Accompany' },
+}
+
 export const SHIRT_SIZE = [
   { key: 1, text: 'Extra Small' },
   { key: 2, text: 'Small' },

@@ -114,6 +114,7 @@ export class SpouseOfDhodComponent implements OnInit {
   yesNoSelected;
   shirtSizeSelected;
   isBorne1 = false
+  mailText;
 
   constructor(
     private printService: PrintService,
@@ -132,6 +133,8 @@ export class SpouseOfDhodComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
+
+    this.mailText = `mailto:${this.auth?.contact?.email}`
     this.route.params.forEach(async params => {
       this.id = params["sid"];
       this.hId = params["id"];
@@ -168,8 +171,8 @@ export class SpouseOfDhodComponent implements OnInit {
             // this.shirtSizeSelected = golf_shirt_size;
 
             this.form.patchValue({
-              title, full_name, person_type, rank, 
-              gender: gender, 
+              title, full_name, person_type, rank,
+              gender: gender,
               name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue,
               passport_date_of_issue: passport_date_of_issue ? passport_date_of_issue.toDate() : null,
@@ -294,13 +297,13 @@ export class SpouseOfDhodComponent implements OnInit {
   }
 
   onBack() {
-    if(this.bId === 'add'){
+    if (this.bId === 'add') {
       this.router.navigate([`/head-of-delegation/${this.hId}`]);
-    }else{
+    } else {
       this.router.navigate([`/`]);
     }
   }
-  
+
   onChangeMeaVegetarian(event) {
     if (event.checked === true) {
       this.meal_other.patchValue(false);
@@ -604,11 +607,13 @@ export class SpouseOfDhodComponent implements OnInit {
   }
 
   async onRemovePhoto() {
-    const { photo } = this.ITEM
-    await this.storage.deleteFile(photo);
     this.URL = null;
     this.SELECTED_PHOTO = null;
     this.photoFile.nativeElement.value = "";
+
+    if (!this.ITEM) return
+    const { photo } = this.ITEM
+    await this.storage.deleteFile(photo);
 
     this.store.removePhoto(this.ITEM, (success, error) => {
       if (success) {
@@ -623,11 +628,13 @@ export class SpouseOfDhodComponent implements OnInit {
   }
 
   async onRemovePhotoCP() {
-    const { photo_cp } = this.ITEM
-    await this.storage.deleteFile(photo_cp);
     this.CP_URL = null;
     this.SELECTED_PHOTO_CP = null;
     this.photoFileCP.nativeElement.value = "";
+
+    if (!this.ITEM) return
+    const { photo_cp } = this.ITEM
+    await this.storage.deleteFile(photo_cp);
 
     this.store.removePhotoCP(this.ITEM, (success, error) => {
       if (success) {
@@ -642,11 +649,13 @@ export class SpouseOfDhodComponent implements OnInit {
   }
 
   async onRemovePhotoH() {
-    const { photo_booking } = this.ITEM
-    await this.storage.deleteFile(photo_booking);
     this.H_URL = null;
     this.SELECTED_PHOTO_H = null;
     this.photoFileH.nativeElement.value = "";
+
+    if (!this.ITEM) return
+    const { photo_booking } = this.ITEM
+    await this.storage.deleteFile(photo_booking);
 
     this.store.removePhotoH(this.ITEM, (success, error) => {
       if (success) {
@@ -819,7 +828,7 @@ export class SpouseOfDhodComponent implements OnInit {
 
       this.store.addSpouse(item, (success, error) => {
         if (success) {
-          const {key, ref} = item
+          const { key, ref } = item
           this.form.enable();
           this.router.navigate([`deputy-head-of-delegation/${ref}/spouse/${key}/${this.bId}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {

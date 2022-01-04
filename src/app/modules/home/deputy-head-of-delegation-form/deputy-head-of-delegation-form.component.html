@@ -39,7 +39,7 @@
         </p>
         <p *ngIf="auth?.contact">
           Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-          (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+          (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
         </p>
       </div>
     </div>
@@ -585,7 +585,7 @@
     <div class="form-action-submit">
       <div class="page-action-container">
         <div class="note-submit" *ngIf="!ITEM">
-          <p>All red star (<span class="fr">*</span>) field are required.</p>
+          <p>All red star (<span class="fr">*</span>) fields are required.</p>
         </div>
         <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"

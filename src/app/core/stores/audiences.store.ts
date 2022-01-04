@@ -62,12 +62,29 @@ export class AudiencesStore {
   }
 
   @action
-  fetchData(uid, callback?: (items: any[]) => void) {
+  fetchData(profile, callback?: (items: any[]) => void) {
     this.loading = true;
+    const { role, key } = profile;
+    
     this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
-    const ref = this.ds.audiencesRef(uid)
+    let ref = null
+
+    if (role.key === 0) {
+      ref = this.ds.audiencesDBRef(ref => ref
+        .where("status.key", "==", 1)
+        .where('create_by', '==', key)
+      )
+    }
+
+    if (role.key === -2 || role.key > 0) {
+      ref = this.ds.audiencesDBRef(ref => ref
+        .where("status.key", "==", 1)
+        // .where('create_by', '==', key)
+      )
+    }
+
     this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
-      this.data = sortBy(docs, ['form_type.key']);
+      this.data = sortBy(docs, ['form_type.key', "create_at"]);
 
       this.empty = docs.length === 0;
       this.loading = false;
@@ -84,5 +101,11 @@ export class AudiencesStore {
     ).get().toPromise()
     return pushToArray(doc)
   }
-  
+
+  @action
+  async delete(item) {
+    // this.ds.audiencesDBRef().doc(item.key).delete().then(() => {
+    // })
+  }
+
 }

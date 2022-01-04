@@ -20,9 +20,9 @@ import { CheckedItemPipe } from './pipes/checked-item.pipe';
 import { ReportLayoutComponent } from './layouts/report-layout/report-layout.component';
 import { DashboardNavComponent } from './components/dashboard-nav/dashboard-nav.component';
 import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component';
-import { FilterSumArrayPipe, FilterValuePipe } from './pipes/filter-sum-array.pipe';
+import { FilterAndSumArrayPipe, FilterSumArrayPipe, FilterValuePipe } from './pipes/filter-sum-array.pipe';
 import { PToKhmerNumberPipe } from './pipes/toKhmerNumber.pipe';
-import { FilterArrayByMemberPipe } from './pipes/filter-by-member.pipe';
+import { FilterArrayByMemberPipe, FilterArrayByMemberTypePipe } from './pipes/filter-by-member.pipe';
 import { DateOnlyPipe } from './pipes/date-only.pipe';
 import { SwotImageComponent } from './components/swot-image/swot-image.component';
 
@@ -57,6 +57,8 @@ const components = [
   FilterArrayByMemberPipe,
   DateOnlyPipe,
   SwotImageComponent,
+  FilterArrayByMemberTypePipe,
+  FilterAndSumArrayPipe,
 ];
 @NgModule({
   declarations: [

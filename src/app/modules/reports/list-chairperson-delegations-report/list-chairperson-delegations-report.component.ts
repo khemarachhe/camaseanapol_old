@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { log } from 'console';
+import { MEMBER_TYPE } from 'src/app/core/dummys/status';
 import { ReportStore } from 'src/app/core/stores/report.store';
 import { PrintService } from 'src/app/services/print.service';
 
@@ -11,6 +12,7 @@ import { PrintService } from 'src/app/services/print.service';
 export class ListChairpersonDelegationsReportComponent implements OnInit {
 
   ITEM;
+  MEMBER_TYPE_LIST = MEMBER_TYPE
   constructor(
     private ps:PrintService,
     private store: ReportStore

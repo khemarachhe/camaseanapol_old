@@ -8,7 +8,20 @@ import { toNumber } from 'src/app/services/mapping.service';
 export class FilterArrayByMemberPipe implements PipeTransform {
 
   transform(data: Array<any>, memberKey: string): any {
-    return data.filter(m=> m.member && m.member.key === memberKey)
+    if (data && data.length > 0)
+      return data.filter(m => m.member && m.member.key === memberKey)
+  }
+
+}
+
+@Pipe({
+  name: 'filterArrayByMemberType'
+})
+export class FilterArrayByMemberTypePipe implements PipeTransform {
+
+  transform(data: Array<any>, typeKey: any): any {
+    if (data && data.length > 0)
+      return data.filter(m => m.type && m.type.key === typeKey)
   }
 
 }

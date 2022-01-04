@@ -15,6 +15,20 @@ export class FilterSumArrayPipe implements PipeTransform {
 }
 
 @Pipe({
+  name: 'filterAndSumArray'
+})
+export class FilterAndSumArrayPipe implements PipeTransform {
+
+  transform(data: Array<any>, typeKey: any, field: string): any {
+    if (data && data.length > 0) {
+      const member = data.filter(m => m.type && m.type.key === typeKey);
+      const result = sumArray(member, field);
+      return toNumber(result) !== 0 ? toNumber(result) : '';
+    }
+  }
+}
+
+@Pipe({
   name: 'filterValue'
 })
 export class FilterValuePipe implements PipeTransform {
