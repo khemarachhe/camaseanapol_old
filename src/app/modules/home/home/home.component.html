@@ -133,6 +133,9 @@
           <div class="title-container">
             <h4>No.: {{i + 1}}</h4>
           </div>
+          <div class="img-container">
+            <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
+          </div>
           <p>
             <span class="label">FullName:</span>
             <span class="value">{{item?.full_name}}</span>
@@ -150,22 +153,23 @@
           <p>
             <span class="label">Rank/Position:</span>
             <span class="value">{{item?.rank}}</span>
-            <p>
-              <span class="label">Arrival:</span>
-              <span class="value">{{item?.arrival_date?.toDate() | date}}</span>
+          </p>
+          <!-- <p>
+            <span class="label">Arrival:</span>
+            <span class="value">{{item?.arrival_date?.toDate() | date}}</span>
 
-              <span class="value" style="margin-left: 0px;" *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">
-                Time: {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
-              <span class="value" style="margin-left: 0px;">, {{item?.arrival_date_flight_no}}</span>
-            </p>
-            <p>
-              <span class="label">Departure:</span>
-              <span class="value">{{item?.departure_date?.toDate() | date}}</span>
+            <span class="value" style="margin-left: 0px;" *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">
+              Time: {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+            <span class="value" style="margin-left: 0px;">, {{item?.arrival_date_flight_no}}</span>
+          </p>
+          <p>
+            <span class="label">Departure:</span>
+            <span class="value">{{item?.departure_date?.toDate() | date}}</span>
 
-              <span class="value" style="margin-left: 0px;" *ngIf="item?.departure_date_hh && item?.departure_date_mm">
-                Time: {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
-              <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
-            </p>
+            <span class="value" style="margin-left: 0px;" *ngIf="item?.departure_date_hh && item?.departure_date_mm">
+              Time: {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+            <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
+          </p> -->
         </div>
       </div>
     </div>
@@ -178,4 +182,3 @@
       out</a>
   </div>
 </div>
-
