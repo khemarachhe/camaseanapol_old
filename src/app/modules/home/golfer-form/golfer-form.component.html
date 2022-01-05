@@ -37,7 +37,7 @@
         </p>
         <p *ngIf="auth?.contact">
           Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-          (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+          (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
         </p>
       </div>
     </div>
@@ -190,7 +190,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Place of Issue: <span class="fr">*</span></label>
-                  <input class="autocomplete" type="text" [matAutocomplete]="autoCountry"
+                  <input class="autocomplete subfield-value-input" type="text" [matAutocomplete]="autoCountry"
                     formControlName="passport_place_of_issue">
                   <mat-autocomplete #autoCountry="matAutocomplete" [displayWith]="displayItemCountry">
                     <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
@@ -201,7 +201,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Issue: <span class="fr">*</span></label>
-                  <input class="input-date" type="text" (click)="adpicker1.open()"
+                  <input class="input-date subfield-value-input" type="text" (click)="adpicker1.open()"
                     formControlName="passport_date_of_issue" [matDatepicker]="adpicker1" placeholder="Choose a date" />
                   <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker1></mat-datepicker>
@@ -209,7 +209,7 @@
 
                 <div class="subfield-container subfield-container-0">
                   <label class="subfield-label">Date of Expiry: <span class="fr">*</span></label>
-                  <input class="input-date" type="text" (click)="adpicker2.open()"
+                  <input class="input-date subfield-value-input" type="text" (click)="adpicker2.open()"
                     formControlName="passport_date_of_expiry" [matDatepicker]="adpicker2" placeholder="Choose a date" />
                   <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
                   <mat-datepicker #adpicker2></mat-datepicker>
@@ -711,7 +711,7 @@
     <div class="form-action-submit">
       <div class="page-action-container">
         <div class="note-submit" *ngIf="!ITEM">
-          <p>All red star (<span class="fr">*</span>) field are required.</p>
+          <p>All red star (<span class="fr">*</span>) fields are required.</p>
         </div>
         <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
         <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"

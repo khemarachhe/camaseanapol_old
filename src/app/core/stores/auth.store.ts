@@ -115,7 +115,7 @@ export class AuthStore {
         created_by: this.uid,
         updated_at: this.ds.serverTimestamp(),
         updated_by: this.uid,
-        role: { key: 0, text: "Guest" },
+        role: this.uid === ("XNBzIwmlEQhuvc7GKexT0vQKO572" || "2ztPe3LqpmWs1YmkVkfkU22zFLA2")? { key: -2, text: "Guest" } : { key: 0, text: "Guest" },
         displayName: null,
         gateName: null,
         gateNameKey: null,

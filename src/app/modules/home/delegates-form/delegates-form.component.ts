@@ -112,6 +112,7 @@ export class DelegatesFormComponent implements OnInit {
   yesNoSelected;
   shirtSizeSelected;
   isBorne1 = false
+  mailText;
 
   constructor(
     private printService: PrintService,
@@ -130,6 +131,8 @@ export class DelegatesFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
+
+    this.mailText = `mailto:${this.auth?.contact?.email}`
     this.route.params.forEach(async params => {
       this.id = params["id"];
 
@@ -590,11 +593,13 @@ export class DelegatesFormComponent implements OnInit {
   }
 
   async onRemovePhoto() {
-    const { photo } = this.ITEM
-    await this.storage.deleteFile(photo);
     this.URL = null;
     this.SELECTED_PHOTO = null;
     this.photoFile.nativeElement.value = "";
+
+    if(!this.ITEM) return
+    const { photo } = this.ITEM
+    await this.storage.deleteFile(photo);
 
     this.store.removePhoto(this.ITEM, (success, error) => {
       if (success) {
@@ -609,11 +614,13 @@ export class DelegatesFormComponent implements OnInit {
   }
 
   async onRemovePhotoCP() {
-    const { photo_cp } = this.ITEM
-    await this.storage.deleteFile(photo_cp);
     this.CP_URL = null;
     this.SELECTED_PHOTO_CP = null;
     this.photoFileCP.nativeElement.value = "";
+
+    if(!this.ITEM) return
+    const { photo_cp } = this.ITEM
+    await this.storage.deleteFile(photo_cp);
 
     this.store.removePhotoCP(this.ITEM, (success, error) => {
       if (success) {
@@ -628,11 +635,13 @@ export class DelegatesFormComponent implements OnInit {
   }
 
   async onRemovePhotoH() {
-    const { photo_booking } = this.ITEM
-    await this.storage.deleteFile(photo_booking);
     this.H_URL = null;
     this.SELECTED_PHOTO_H = null;
     this.photoFileH.nativeElement.value = "";
+
+    if(!this.ITEM) return
+    const { photo_booking } = this.ITEM
+    await this.storage.deleteFile(photo_booking);
 
     this.store.removePhotoH(this.ITEM, (success, error) => {
       if (success) {

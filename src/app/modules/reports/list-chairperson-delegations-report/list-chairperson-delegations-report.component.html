@@ -47,14 +47,13 @@
                                 <div class="d-flex" style="align-items: center; justify-content: center;">
                                     <div style="text-align: center;">
                                         <p class="center-title">
-                                            បញ្ជីឈ្មោះប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ
+                                            ស្ថិតិគណៈប្រតិភូសរុប
                                         </p>
                                     </div>
                                 </div>
                             </div>
                             <table class="tb-master-print">
                                 <thead class="table-header">
-
                                     <tr class="table-row">
                                         <th class="table-col center" style="width: 26px;">ល.រ</th>
                                         <th class="table-col center"> ប្រទេស</th>
@@ -66,53 +65,93 @@
                                         <th class="table-col center">មន្ត្រីអមដំណើរ </th>
                                         <th class="table-col center"> កីឡាករហ្គោល </th>
                                     </tr>
-
-
                                 </thead>
                                 <tbody class="table-body">
-                                    <tr *ngFor="let item of ITEM?.memberStatistic;let i=index">
-                                        <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
-                                        <td class="table-col">
-                                            {{item?.name}}
-                                        </td>
-                                        <td class="table-col">
-                                            {{item?.hodName}}
-                                        </td>
-                                        <td class="table-col">
-                                            {{item?.hodRank}}
-                                        </td>
-                                        <td class="table-col center">
-                                            {{item?.total | filterValue | PToKhmerNumber}}
-                                        </td>
-                                        <td class="table-col center">
-                                            {{item?.totalH | filterValue | PToKhmerNumber}}
-                                        </td>
-                                        <td class="table-col center">
-                                            {{item?.totalS | filterValue | PToKhmerNumber}}
-                                        </td>
-                                        <td class="table-col center">
-                                            {{item?.totalD | filterValue | PToKhmerNumber}}
-                                        </td>
-                                        <td class="table-col center">
-                                            {{item?.totalG | filterValue | PToKhmerNumber}}
-                                        </td>
-                                    </tr>
+
+                                    <ng-container *ngFor="let group of MEMBER_TYPE_LIST">
+
+                                        <tr class="table-row">
+                                            <td></td>
+                                            <td class="table-col center" colspan="3">
+                                                <strong>{{group?.text}}</strong>
+                                            </td>
+                                            <td class="table-col center">
+                                                <strong>{{ITEM?.memberStatistic | filterAndSumArray : group?.key :
+                                                    "total" | PToKhmerNumber}}</strong>
+                                            </td>
+                                            <td class="table-col center">
+                                                <strong> {{ITEM?.memberStatistic | filterAndSumArray :
+                                                    group?.key : "totalH" | PToKhmerNumber}}</strong>
+                                            </td>
+                                            <td class="table-col center">
+                                                <strong>{{ITEM?.memberStatistic | filterAndSumArray :
+                                                    group?.key : "totalS" | PToKhmerNumber}}</strong>
+                                            </td>
+                                            <td class="table-col center">
+                                                <strong>{{ITEM?.memberStatistic | filterAndSumArray :
+                                                    group?.key : "totalD" | PToKhmerNumber}}</strong>
+                                            </td>
+                                            <td class="table-col center">
+                                                <strong>{{ITEM?.memberStatistic | filterAndSumArray :
+                                                    group?.key : "totalG" | PToKhmerNumber}}</strong>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            *ngFor="let item of ITEM?.memberStatistic | filterArrayByMemberType : group?.key ;let i=index">
+                                            <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
+                                            <td class="table-col">
+                                                {{item?.name}}
+                                            </td>
+                                            <td class="table-col">
+                                                {{item?.hodName}}
+                                            </td>
+                                            <td class="table-col">
+                                                {{item?.hodRank}}
+                                            </td>
+                                            <td class="table-col center">
+                                                {{item?.total | filterValue | PToKhmerNumber}}
+                                            </td>
+                                            <td class="table-col center">
+                                                {{item?.totalH | filterValue | PToKhmerNumber}}
+                                            </td>
+                                            <td class="table-col center">
+                                                {{item?.totalS | filterValue | PToKhmerNumber}}
+                                            </td>
+                                            <td class="table-col center">
+                                                {{item?.totalD | filterValue | PToKhmerNumber}}
+                                            </td>
+                                            <td class="table-col center">
+                                                {{item?.totalG | filterValue | PToKhmerNumber}}
+                                            </td>
+                                        </tr>
+                                    </ng-container>
 
                                     <tr class="table-row">
                                         <td class="table-col center"></td>
                                         <td class="table-col center"><strong>សរុប</strong></td>
                                         <td class="table-col center"></td>
                                         <td class="table-col center"></td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "total"
-                                            | PToKhmerNumber}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalH"
-                                            | PToKhmerNumber}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalS"
-                                            | PToKhmerNumber}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalD"
-                                            | PToKhmerNumber}}</td>
-                                        <td class="table-col center">{{ITEM?.memberStatistic | filterSumArray : "totalG"
-                                            | PToKhmerNumber}}</td>
+                                        <td class="table-col center">
+                                            <strong>{{ITEM?.memberStatistic | filterSumArray : "total"
+                                                | PToKhmerNumber}}</strong>
+                                        </td>
+                                        <td class="table-col center">
+                                            <strong>{{ITEM?.memberStatistic | filterSumArray : "totalH"
+                                                | PToKhmerNumber}}</strong>
+                                        </td>
+                                        <td class="table-col center">
+                                            <strong>{{ITEM?.memberStatistic | filterSumArray : "totalS"
+                                                | PToKhmerNumber}}</strong>
+                                        </td>
+                                        <td class="table-col center">
+                                            <strong>{{ITEM?.memberStatistic | filterSumArray : "totalD"
+                                                | PToKhmerNumber}}</strong>
+                                        </td>
+                                        <td class="table-col center">
+                                            <strong>{{ITEM?.memberStatistic | filterSumArray : "totalG"
+                                                | PToKhmerNumber}}</strong>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>

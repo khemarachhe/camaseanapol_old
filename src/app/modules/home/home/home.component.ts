@@ -12,13 +12,14 @@ import { AudiencesStore } from 'src/app/core/stores/audiences.store';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit,OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy {
 
   options: AnimationOptions = {
     path: '../../../../assets/bgsty.json',
   };
 
   formTypeArray = formTypeArray
+  mailText;
   constructor(
     public auth: AuthStore,
     private router: Router,
@@ -29,16 +30,17 @@ export class HomeComponent implements OnInit,OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    const { uid } = this.auth;
-    this.adStore.fetchData(uid)
+    const { profile } = this.auth;
+    this.mailText = `mailto:${this.auth?.contact?.email}`
+    this.adStore.fetchData(profile)
   }
 
   ngOnDestroy(): void {
-      this.adStore.unsubscribe()
+    this.adStore.unsubscribe()
   }
 
   _onSignOut = () => {
-    const {fetchUserEnvRef}=this.auth;
+    const { fetchUserEnvRef } = this.auth;
     fetchUserEnvRef && fetchUserEnvRef.unsubscribe()
     this.auth.signOut().then(() => {
       this.router.navigate([`/login`])
@@ -58,10 +60,20 @@ export class HomeComponent implements OnInit,OnDestroy {
   }
 
   async onLink(item) {
-    // const { uid } = this.auth
+    const { profile } = this.auth
     // const data = await this.store.fetchFormArray(item, uid)
     // this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
-    this.router.navigate([`${item?.link}/draft`])
+
+    let data = []
+    if (item.key === 1 || item.key === 2)
+      data = await this.adStore.checkExistForm(profile?.member, item)
+
+    if (data && data.length > 0) {
+      alert(`You have already register this ${item.key === 1 ? 'Head of Delegation' : 'Deputy Head of Delegation'} form.`)
+    } else {
+      this.router.navigate([`${item?.link}/draft`])
+    }
+
   }
 
   create(item: any) {
@@ -94,6 +106,10 @@ export class HomeComponent implements OnInit,OnDestroy {
       default:
         break;
     }
+  }
+
+  delete(item: any) {
+    // this.adStore.delete(item)
   }
 
 }

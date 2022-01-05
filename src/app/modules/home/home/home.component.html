@@ -3,8 +3,8 @@
     <img src="/assets/images/cnp-logo.png">
   </div>
   <div class="names-container">
-    <h4 class="title">អគ្គស្នងការនគរបាលជាតិ</h4>
-    <h4 class="kh-title">General Commissioner of National Police</h4>
+    <h4 class="title">អគ្គស្នងការដ្ឋាននគរបាលជាតិ</h4>
+    <h4 class="kh-title">Cambodian National Police</h4>
   </div>
 </div>
 
@@ -55,7 +55,7 @@
         <div class="app-header">
           <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
           <p>
-            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+            This form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
             email to
             <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
             31<sup>th</sup> January
@@ -64,7 +64,7 @@
 
           <p *ngIf="auth?.contact">
             Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-            (Mobile): {{auth?.contact?.phone}}, (Email): <a>{{auth?.contact?.email}}</a>
+            (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
           </p>
         </div>
         <div class="app-form">
@@ -133,6 +133,9 @@
           <div class="title-container">
             <h4>No.: {{i + 1}}</h4>
           </div>
+          <div class="img-container">
+            <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
+          </div>
           <p>
             <span class="label">FullName:</span>
             <span class="value">{{item?.full_name}}</span>
@@ -150,31 +153,32 @@
           <p>
             <span class="label">Rank/Position:</span>
             <span class="value">{{item?.rank}}</span>
-            <p>
-              <span class="label">Arrival:</span>
-              <span class="value">{{item?.arrival_date?.toDate() | date}}</span>
+          </p>
+          <!-- <p>
+            <span class="label">Arrival:</span>
+            <span class="value">{{item?.arrival_date?.toDate() | date}}</span>
 
-              <span class="value" style="margin-left: 0px;" *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">
-                Time: {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
-              <span class="value" style="margin-left: 0px;">, {{item?.arrival_date_flight_no}}</span>
-            </p>
-            <p>
-              <span class="label">Departure:</span>
-              <span class="value">{{item?.departure_date?.toDate() | date}}</span>
+            <span class="value" style="margin-left: 0px;" *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">
+              Time: {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+            <span class="value" style="margin-left: 0px;">, {{item?.arrival_date_flight_no}}</span>
+          </p>
+          <p>
+            <span class="label">Departure:</span>
+            <span class="value">{{item?.departure_date?.toDate() | date}}</span>
 
-              <span class="value" style="margin-left: 0px;" *ngIf="item?.departure_date_hh && item?.departure_date_mm">
-                Time: {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
-              <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
-            </p>
-        </div>
-        <div class="copy-right">
-          <h4>Copyright © 2022 Cambodian National Police.</h4>
-          <p>All rights reserved.</p>
-          <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
-            out</a>
+            <span class="value" style="margin-left: 0px;" *ngIf="item?.departure_date_hh && item?.departure_date_mm">
+              Time: {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+            <span class="value" style="margin-left: 0px;">, {{item?.departure_date_flight_no}}</span>
+          </p> -->
         </div>
       </div>
     </div>
   </div>
-</div>
 
+  <div class="copy-right">
+    <h4>Copyright © 2022 Cambodian National Police.</h4>
+    <p>All rights reserved.</p>
+    <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+      out</a>
+  </div>
+</div>
