@@ -25,6 +25,14 @@ import { PToKhmerNumberPipe } from './pipes/toKhmerNumber.pipe';
 import { FilterArrayByMemberPipe, FilterArrayByMemberTypePipe } from './pipes/filter-by-member.pipe';
 import { DateOnlyPipe } from './pipes/date-only.pipe';
 import { SwotImageComponent } from './components/swot-image/swot-image.component';
+import { StatisticLayoutComponent } from './layouts/statistic-layout/statistic-layout.component';
+import { GroupedVerticalBarChartComponent } from './layouts/statistic-layout/components/grouped-vertical-bar-chart/grouped-vertical-bar-chart.component';
+import { PieChartComponent } from './layouts/statistic-layout/components/pie-chart/pie-chart.component';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { SecondPieChartComponent } from './layouts/statistic-layout/components/second-pie-chart/second-pie-chart.component';
+import { StatisticFilterMemberComponent } from '../modules/statistic/statistic-filter-member/statistic-filter-member.component';
+
+
 
 const modules = [
   CommonModule,
@@ -41,7 +49,9 @@ const modules = [
   ProgressSpinnerModule,
   TooltipModule,
   HttpClientModule,
-  LottieModule
+  LottieModule,
+  NgxChartsModule ,
+  MaterialModule
 ];
 const components = [
   HomeLayoutComponent,
@@ -59,10 +69,19 @@ const components = [
   SwotImageComponent,
   FilterArrayByMemberTypePipe,
   FilterAndSumArrayPipe,
+  StatisticLayoutComponent,
+  GroupedVerticalBarChartComponent,
+  PieChartComponent,
+  SecondPieChartComponent,
+  StatisticFilterMemberComponent
+  
 ];
 @NgModule({
   declarations: [
     ...components,
+   
+    
+    
   ],
   imports: [
     ...modules

@@ -5,6 +5,7 @@ import { AngularFireAuthGuard, redirectUnauthorizedTo, redirectLoggedInTo } from
 import { AppLayoutComponent } from './shared/layouts/app-layout/app-layout.component';
 import { ReportLayoutComponent } from './shared/layouts/report-layout/report-layout.component';
 import { HomeLayoutComponent } from './shared/layouts/home-layout/home-layout.component';
+import { StatisticLayoutComponent } from './shared/layouts/statistic-layout/statistic-layout.component';
 
 const routes: Routes = [
   {
@@ -36,6 +37,16 @@ const routes: Routes = [
     component: HomeLayoutComponent,
     loadChildren: () => import('./modules/users/users.module').then(m => m.UsersModule)
   },
+  {
+    path: 'statistic',
+    canActivate: [AngularFireAuthGuard],
+    data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
+    component: StatisticLayoutComponent
+    ,
+    loadChildren: () => import('./modules/statistic/statistic.module').then(m => m.StatisticModule)
+  },
+
+
 
 ];
 
