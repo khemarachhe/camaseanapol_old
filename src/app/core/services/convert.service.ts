@@ -2,6 +2,7 @@ import { AbstractControl } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import * as moment from 'moment'
 import * as firebase from 'firebase/app';
+import { months } from '../dummys/report';
 
 @Injectable({
   providedIn: 'root'
@@ -367,6 +368,9 @@ export class ConvertService {
     }
     return age;
   }
+  static numberToDate(date: number) {
+    return moment(date, 'YYYYMMDD').toDate();
+  }
 }
 
 export function sumArray(data: Array<any>, field: string) {
@@ -397,3 +401,34 @@ export function toNull(value) {
   }
   return value;
 }
+
+export function toKhDay(date: any) {
+  if (!date) return
+  return moment(date).locale('km').format('DD');
+}
+export function toKhMonth(date: any) {
+  if (!date) return
+  return moment(date).locale('km').format('MMMM');
+}
+export function toKhYear(date: any) {
+  if (!date) return
+  return moment(date).locale('km').format('Y');
+}
+export function toMonthKh(date: any) {
+  const index = moment(date).format("MM");
+  return months[index].name
+}
+export function toYearOfPeriod(date: any) {
+  const index = moment(date).format("YYYY");
+  return index;
+}
+export function toDayOfMonth(date: any) {
+  const index = moment(date).format("DD");
+  return index;
+}
+
+export function toMonthOfYear(date: Date) {
+  const index = moment(date).format("MM");
+  return index;
+}
+

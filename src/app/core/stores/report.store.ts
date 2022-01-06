@@ -4,15 +4,29 @@ import { DataService } from '../services/data.service';
 import { MappingService, pushToArray, pushToObject, sortBy } from '../services/mapping.service';
 import { formType } from '../dummys/status';
 import { toKhmerNumber } from 'src/app/services/mapping.service';
+import { ConvertService, toKhDay, toKhMonth, toKhYear } from '../services/convert.service';
 
 @Injectable({ providedIn: 'root' })
 export class ReportStore {
 
     @observable public loading = false;
+    @observable public fromDate: any = null;
+    @observable public toDate: any = null;
+    @observable public periodText: string = null;
+    @observable public periodTextDaily: string = null;
+    @observable public periodMonthDaily: string = null;
 
+    @observable public fromDateNum = null;
+    @observable public toDateNum = null;
     constructor(private ds: DataService) { }
 
-
+    getPeriod(fromDate, toDate) {
+        this.fromDate = ConvertService.numberToDate(fromDate);
+        this.toDate = ConvertService.numberToDate(toDate);
+        this.periodText = `ចាប់ពីថ្ងៃទី${toKhDay(this.fromDate)} ខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)} ដល់ថ្ងៃទី ${toKhDay(this.toDate)} ខែ${toKhMonth(this.toDate)} ឆ្នាំ${toKhYear(this.toDate)}`
+        this.periodTextDaily = `ថ្ងៃទី${toKhDay(this.fromDate)} ខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)}`
+        this.periodMonthDaily = `ចាប់ពីខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)} ដល់ខែ${toKhMonth(this.toDate)} ឆ្នាំ${toKhYear(this.toDate)}`
+    }
     async fetchMembers() {
         const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let memberData = memberDocs.docs.map((m: any) => ({
@@ -28,7 +42,8 @@ export class ReportStore {
     @action
     async fetchReport1() {
         this.loading = true;
-
+        
+        
         const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let memberData = memberDocs.docs.map((m: any) => ({
             key: m.data().key,
@@ -36,7 +51,8 @@ export class ReportStore {
             type: m.data().type,
         }));
         memberData = sortBy(memberData, ["order", "name"])
-
+        
+        
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let audiencesData = audiencesDocs.docs.map((m: any) => ({
@@ -57,7 +73,7 @@ export class ReportStore {
 
             const totalD = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key).length
             const totalG = sByMember.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
-
+            
             return ({
                 key: v.key,
                 name: v.name,

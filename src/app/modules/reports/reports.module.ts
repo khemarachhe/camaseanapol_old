@@ -8,6 +8,9 @@ import { AllListOfDelegationsReportComponent } from './all-list-of-delegations-r
 import { AllJoinOfDelegationsReportComponent } from './all-join-of-delegations-report/all-join-of-delegations-report.component';
 import { ReportFilterMemberComponent } from './report-filter-member/report-filter-member.component';
 
+import { CountryListOfDelegationsReportComponent } from './country-list-of-delegations-report/country-list-of-delegations-report.component';
+import { ReportFilterPeriodComponent } from './report-filter-period/report-filter-period.component';
+
 
 
 @NgModule({
@@ -16,7 +19,10 @@ import { ReportFilterMemberComponent } from './report-filter-member/report-filte
     ListChairpersonDelegationsReportComponent,
     AllListOfDelegationsReportComponent,
     AllJoinOfDelegationsReportComponent,
-    ReportFilterMemberComponent
+    ReportFilterMemberComponent,
+    
+    CountryListOfDelegationsReportComponent,
+          ReportFilterPeriodComponent
   ],
   imports: [
     CommonModule,
