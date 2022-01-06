@@ -306,6 +306,11 @@ export const scanCardCheckIn = functions.https.onRequest(async (req, res) => {
                         audienceKey: audienceItem.key,
                         full_name: audienceItem.full_name,
                         gender: audienceItem.gender,
+                        photo: audienceItem.photo,
+                        title: audienceItem.title,
+                        designationData: audienceItem.designationData || [],
+                        form_type: audienceItem.form_type,
+                        type: audienceItem.member && audienceItem.member.type,
                         message,
                     }
 

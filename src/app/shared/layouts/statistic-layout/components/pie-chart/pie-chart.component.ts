@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { LegendPosition } from '@swimlane/ngx-charts';
 import { toJS } from 'mobx';
 import { single } from 'src/app/core/dummys/statistic';
 import { StatisticStore } from '../../stores/statistic.store';
@@ -20,8 +19,7 @@ export class PieChartComponent implements OnInit {
   showLegend: boolean = true;
   showLabels: boolean = true;
   isDoughnut: boolean = false;
-  legendPosition: LegendPosition =LegendPosition.Below;
-  
+  legendPosition: string = 'below'
 
   colorScheme:any = {
     domain: ['#004e89', '#104210', '#ffca3a', '#1982c4']
@@ -36,12 +34,12 @@ export class PieChartComponent implements OnInit {
   ngOnInit(): void {
     this.statisticStore.fetchReport1(async (res)=>{
       let totalH = 0;
-      let totalF = 0;
+      let totalS = 0;
       let totalD = 0;
       let totalG = 0;
       await this.statisticStore.memberStatistic.map((item)=>{
         totalH += item.totalH;
-        totalF += item.totalF;
+        totalS += item.totalS;
         totalD += item.totalD;
         totalG += item.totalG;
       })
@@ -52,7 +50,7 @@ export class PieChartComponent implements OnInit {
         },
         {
           'name':'ភរិយា',
-          'value':totalF,
+          'value':totalS,
         },
         {
           'name':'មន្ត្រីអមដំណើរ',
@@ -67,16 +65,4 @@ export class PieChartComponent implements OnInit {
       this.statisticPieData = [...temp]
     })
   }
-  onSelect(data): void {
-    console.log('Item clicked', JSON.parse(JSON.stringify(data)));
-  }
-
-  onActivate(data): void {
-    console.log('Activate', JSON.parse(JSON.stringify(data)));
-  }
-
-  onDeactivate(data): void {
-    console.log('Deactivate', JSON.parse(JSON.stringify(data)));
-  }
-
 }

@@ -13,41 +13,89 @@ import { StatisticStore } from '../../stores/statistic.store';
 })
 export class GroupedVerticalBarChartComponent implements OnInit {
 
-  @Input() data : any;
-
-  multi: any[]=[];
-  view: [number,number] = [1200, 530];
-  single: any[] =[];
-
-  statisticData : Array<any> = []
-
+  multis= [
+    {
+      "name": "Germany",
+      "series": [
+        {
+          "name": "2010",
+          "value": 7300000
+        },
+        {
+          "name": "2011",
+          "value": 8940000
+        }
+      ]
+    },
   
+    {
+      "name": "USA",
+      "series": [
+        {
+          "name": "2010",
+          "value": 7870000
+        },
+        {
+          "name": "2011",
+          "value": 8270000
+        }
+      ]
+    },
+  
+    {
+      "name": "France",
+      "series": [
+        {
+          "name": "2010",
+          "value": 5000002
+        },
+        {
+          "name": "2011",
+          "value": 5800000
+        }
+      ]
+    }
+  ];
+
+  @Input() data: any;
+
+  multi: any[] = [];
+  view: [number, number] = [2800, 530];
+  single: any[] = [];
+
+  statisticData: Array<any> = []
+
+
 
   showXAxis: boolean = true;
   showYAxis: boolean = true;
   gradient: boolean = false;
-  showLegend: boolean = true;
+  showLegend: boolean = false;
   showXAxisLabel: boolean = true;
   // xAxisLabel: string = 'Country';
   showYAxisLabel: boolean = true;
   // yAxisLabel: string = 'Population';
   legendTitle: string = 'ប្រទេស';
-
-  colorScheme:any = {
+  groupPadding = 5
+  colorScheme: any = {
     domain: ['#ff002b', '#407ba7', '#AAAAAA']
   };
   constructor(
-    private statisticStore : StatisticStore,
+    private statisticStore: StatisticStore,
   ) {
-    Object.assign(this, { single })
-   }
-   result=[]
+    Object.assign(this, { multi })
+  }
+
+ 
+  
+  result = []
+  barContainerWidth;
   ngOnInit(): void {
-    this.statisticStore.fetchReport1(async (res)=>{
-      await this.statisticStore.memberStatistic.map((item)=>{
+    this.statisticStore.fetchReport1(async (res) => {
+      await this.statisticStore.memberStatistic.map((item) => {
         let temp = {
           'name': item.name,
-          'series':[
+          'series': [
             {
               'name': 'សរុប',
               'value': item.total
@@ -56,28 +104,18 @@ export class GroupedVerticalBarChartComponent implements OnInit {
               'name': 'ប្រតិភូពេញសិទ្ធិ',
               'value': item.totalH
             },
-            
+
           ]
-           
-          
-          
+
         }
         this.statisticData.push(temp);
       })
       this.statisticData = [...this.statisticData]
+      this.barContainerWidth = this.statisticData.length * 100;
+      this.view = [this.barContainerWidth, 530];
     })
-  }
-  onSelect(data): void {
-    console.log('Item clicked', JSON.parse(JSON.stringify(data)));
-  }
 
-  onActivate(data): void {
-    console.log('Activate', JSON.parse(JSON.stringify(data)));
-  }
 
-  onDeactivate(data): void {
-    console.log('Deactivate', JSON.parse(JSON.stringify(data)));
   }
-
 
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LegendPosition } from '@swimlane/ngx-charts';
+
 import { single } from 'src/app/core/dummys/statistic';
 import { StatisticStore } from '../../stores/statistic.store';
 
@@ -19,7 +19,7 @@ export class SecondPieChartComponent implements OnInit {
   showLegend: boolean = true;
   showLabels: boolean = true;
   isDoughnut: boolean = false;
-  legendPosition: LegendPosition= LegendPosition.Below;
+  legendPosition: string = 'below'
 
   colorScheme:any = {
     domain: ['#008000', '#219ebc', '#fb8500', '#1982c4']
@@ -48,20 +48,9 @@ export class SecondPieChartComponent implements OnInit {
         },
       ]
       this.statisticPieData = [...temp];
-      console.log(this.statisticPieData,'data');
+     
       
     })
-  }
-  onSelect(data): void {
-    console.log('Item clicked', JSON.parse(JSON.stringify(data)));
-  }
-
-  onActivate(data): void {
-    console.log('Activate', JSON.parse(JSON.stringify(data)));
-  }
-
-  onDeactivate(data): void {
-    console.log('Deactivate', JSON.parse(JSON.stringify(data)));
   }
 
 }
