@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { LegendPosition } from '@swimlane/ngx-charts';
 import { toJS } from 'mobx';
 import { single } from 'src/app/core/dummys/statistic';
 import { StatisticStore } from '../../stores/statistic.store';
@@ -20,8 +19,7 @@ export class PieChartComponent implements OnInit {
   showLegend: boolean = true;
   showLabels: boolean = true;
   isDoughnut: boolean = false;
-  legendPosition: LegendPosition =LegendPosition.Below;
-  
+  legendPosition: string = 'below'
 
   colorScheme:any = {
     domain: ['#004e89', '#104210', '#ffca3a', '#1982c4']

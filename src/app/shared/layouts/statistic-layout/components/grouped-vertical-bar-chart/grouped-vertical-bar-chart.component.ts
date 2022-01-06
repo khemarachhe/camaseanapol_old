@@ -16,7 +16,7 @@ export class GroupedVerticalBarChartComponent implements OnInit {
   @Input() data : any;
 
   multi: any[]=[];
-  view: [number,number] = [1200, 530];
+  view: [number,number] = [2500, 530];
   single: any[] =[];
 
   statisticData : Array<any> = []
