@@ -1,8 +1,8 @@
 <dashboard-nav></dashboard-nav>
-    <div class="wrapper-statistic-content">
-        <div class="dashboard-body">
-            <div class="app-container-nav has-border-bottom" style="min-width: unset;">
-                <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+<div class="wrapper-statistic-content">
+    <div class="dashboard-body">
+        <div class="app-container-nav has-border-bottom" style="min-width: unset;">
+            <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
                 aria-label="Example icon-button with a menu">
                 <span>ជ្រើសរើសប្រទេស ឬស្ថាប័នផ្សេងៗ</span>
                 <i class="material-icons">arrow_drop_down</i>
@@ -10,58 +10,92 @@
             <mat-menu #menuInspection="matMenu">
                 <div class="options-lags" (click)="$event.stopPropagation();">
                     <app-statistic-filter-member></app-statistic-filter-member>
-                    <!-- <app-report-filter-member reportType="list-of-delegations">
-                    </app-report-filter-member> -->
+
                 </div>
             </mat-menu>
+        </div>
+        <ng-container>
+            <div class="wrapper-chart">
+                <div class="content-chart-two">
+                    <div class="top-chart">
+                        <div class="chart">
+                            <h4>ស្ថិតិប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ</h4>
+                            <div class="chart-divider"></div>
+
+                            <div class="wrapper-content">
+                                <div class="chart-icon">
+                                    <mat-icon>groups</mat-icon>
+                                </div>
+                                <span class="chart-label">ចំនួនសរុប</span>
+                                <div class="chart-text">
+                                    <strong></strong><span>នាក់</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-pie">
+                            <div class="flex">
+                                <div class="left-pie-chart">
+                                    <app-second-pie-chart></app-second-pie-chart>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="top-chart">
+                        <div class="chart">
+                            <h4>ស្ថិតិប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ</h4>
+                            <div class="chart-divider"></div>
+
+                            <div class="wrapper-content">
+                                <div class="chart-icon">
+                                    <mat-icon>groups</mat-icon>
+                                </div>
+                                <span class="chart-label">ចំនួនសរុប</span>
+                                <div class="chart-text">
+                                    <strong></strong><span>នាក់</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-pie">
+                            <div class="flex">
+                               
+                                <div class="right-pie-chart">
+                                    <app-pie-chart></app-pie-chart>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+               
+
             </div>
-            <ng-container>
-                <!-- <div class="chart-divider-title">
-                    <h3> ស្ថិតិចំនួនសរុប សហគ្រាស គ្រឹះស្ថាននានាដែលបានចុះធ្វើអធិការកិច្ចហត្ថពលករបរទេស</h3>
-                </div> -->
-                <div class="wrapper-chart">
-                    <div class="content-chart-one">
-                        <div class="top-chart">
-                            <div class="chart">
-                                <h4>ស្ថិតិប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ</h4>
-                                <div class="chart-divider"></div>
-                            </div>
-                            
-                            <div class="chart-pie" >
-                                <div class="flex">
-                                    <div class="left-pie-chart">
-                                        <app-second-pie-chart ></app-second-pie-chart>
-                                    </div>
-                                    <div class="right-pie-chart">
-                                        <app-pie-chart ></app-pie-chart>
-                                    </div>
-                                    
-                                    
-                                </div>
-                            </div>
+            <div class="wrapper-chart">
+                <div class="content-chart-one">
+
+                    <div class="top-chart">
+                        <div class="chart">
+                            <h4>ប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ </h4>
+                            <div class="chart-divider"></div>
                         </div>
-                        <div class="top-chart">
-                            <div class="chart">
-                                <h4>ប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ </h4>
-                                <div class="chart-divider"></div>
+
+                        <div class="chart-pie">
+                            <div class="flex">
+                                <app-grouped-vertical-bar-chart></app-grouped-vertical-bar-chart>
                             </div>
-                            
-                            <div class="chart-pie">
-                                <div class="flex">
-                                    <app-grouped-vertical-bar-chart ></app-grouped-vertical-bar-chart>
-                                </div>
-                                
-                            </div>
+
                         </div>
-                      
-                      
                     </div>
 
-                </div>
-                  <!-- <app-spinner *ngIf="store?.loading"></app-spinner> -->
-            </ng-container>
 
-           
-        </div>
+                </div>
+            </div>
+            <!-- <app-spinner *ngIf="store?.loading"></app-spinner> -->
+        </ng-container>
+
+
     </div>
-  
+</div>

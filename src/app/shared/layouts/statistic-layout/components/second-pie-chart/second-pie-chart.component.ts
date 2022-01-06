@@ -48,7 +48,7 @@ export class SecondPieChartComponent implements OnInit {
         },
       ]
       this.statisticPieData = [...temp];
-      console.log(this.statisticPieData,'data');
+     
       
     })
   }

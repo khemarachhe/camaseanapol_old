@@ -96,7 +96,7 @@ export class ReportStore {
 
             const totalG = sByMember.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
             // const type = sByMember && sByMember.length > 0 ? sByMember[0].member?.type : null
-
+            
             return ({
                 key: v.key,
                 name: v.name,
@@ -113,10 +113,13 @@ export class ReportStore {
         })
 
         this.loading = false;
-
+        
         return {
             memberStatistic: memberStatistic
+            
+            
         };
+        
     }
 
     @action
