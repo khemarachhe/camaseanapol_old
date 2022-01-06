@@ -48,5 +48,8 @@ export const Tabs = {
     contacts: [
         { path: '/apps/contacts', label: 'បញ្ជី' },
     ],
+    accountPinCodes: [
+        { path: '/apps/account-pin-codes', label: 'បញ្ជី' },
+    ],
 }
 

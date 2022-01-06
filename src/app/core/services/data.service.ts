@@ -241,5 +241,7 @@ export class DataService {
     return user && user.displayName ? user.displayName : '';
   }
 
-
+  pinCodeRef(ref?: QueryFn) {
+    return this.db.collection('account_pin_codes', ref)
+  }
 }
