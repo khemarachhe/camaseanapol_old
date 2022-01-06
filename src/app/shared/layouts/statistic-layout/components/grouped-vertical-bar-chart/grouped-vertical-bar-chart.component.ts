@@ -39,7 +39,7 @@ export class GroupedVerticalBarChartComponent implements OnInit {
   constructor(
     private statisticStore : StatisticStore,
   ) {
-    Object.assign(this, { single })
+    Object.assign(this, { multi })
    }
    result=[]
   ngOnInit(): void {
@@ -58,8 +58,6 @@ export class GroupedVerticalBarChartComponent implements OnInit {
             },
             
           ]
-           
-          
           
         }
         this.statisticData.push(temp);

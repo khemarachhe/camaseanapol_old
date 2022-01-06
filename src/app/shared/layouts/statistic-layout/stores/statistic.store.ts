@@ -14,9 +14,7 @@ export class StatisticStore {
 
     @observable public loading = false;
     @observable public memberStatistic = null;
-    // @observable public memberCountries : number = null;
-    // @observable public dialoguePartners : number = null;
-    // @observable public observer : number = null;
+  
 
     constructor(private ds: DataService) {}
     @action
@@ -27,21 +25,21 @@ export class StatisticStore {
                             
             return condition;
         }).valueChanges().subscribe((docs:any)=>{
-            console.log('docs',docs)
+            
 
             const temp1 = docs.filter((e)=>{
                 return e.member.type.key===1
             })
-            console.log("temp1",temp1);
+            
             const temp2 = docs.filter((e)=>{
                 return e.member.type.key===2
             })
-            console.log("temp2",temp2);
+            
 
             const temp3 = docs.filter((e)=>{
                 return e.member.type.key===3
             })
-            console.log("temp3",temp3);
+            
 
             if(callback){
                 callback(
@@ -129,121 +127,5 @@ export class StatisticStore {
         this.loading = false;
     }
 
-    // @action
-    // async fetchReport2(queryParams) {
-    //     this.loading = true;
-    //     const { memberKey } = queryParams;
-    //     if(!memberKey) return;
-
-    //     const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).doc(memberKey).get().toPromise();
-    //     const memberData = pushToObject(memberDocs)
-
-    //     const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", memberKey)).get().toPromise();
-
-    //     let audiencesData = audiencesDocs.docs.map((m: any) => ({
-    //         form_type: m.data().form_type,
-    //         full_name: m.data().full_name,
-    //         designationData: m.data().designationData || [],
-    //         rank: m.data().rank,
-
-    //         arrival_date: m.data().arrival_date,
-    //         arrival_date_key: m.data().arrival_date_key,
-    //         arrival_date_hh: m.data().arrival_date_hh,
-    //         arrival_date_mm: m.data().arrival_date_mm,
-    //         arrival_date_flight_no: m.data().arrival_date_flight_no,
-    //         arrival_date_airline: m.data().arrival_date_airline,
-
-    //         departure_date: m.data().departure_date,
-    //         departure_date_key: m.data().departure_date_key,
-    //         departure_date_hh: m.data().departure_date_hh,
-    //         departure_date_mm: m.data().departure_date_mm,
-    //         departure_date_flight_no: m.data().departure_date_flight_no,
-    //         departure_date_airline: m.data().departure_date_airline,
-
-    //     }));
-    //     audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
-
-    //     const total = audiencesData.length;
-    //     const totalH = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
-    //     const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || m.form_type.key === formType.form25.key).length;
-
-    //     const totalD = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key).length
-    //     const totalG = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
-
-    //     const arrivalDoc = MappingService.groupBy(audiencesData,"arrival_date_key","arrival_date_key")
-    //     const departureDoc = MappingService.groupBy(audiencesData,"departure_date_key","departure_date_key")
-
-    //     const arrivalData = arrivalDoc.map(m=>{
-    //         const total = audiencesData.filter(a=> a.arrival_date_key === m.arrival_date_key).length;
-    //         return{
-    //             ...m,
-    //             total
-    //         }
-    //     })
-    //     const departureData = departureDoc.map(m=>{
-    //         const total = audiencesData.filter(a=> a.arrival_date_key === m.arrival_date_key).length;
-    //         return{
-    //             ...m,
-    //             total
-    //         }
-    //     })
-
-    //     this.loading = false;
-    //     return {
-    //         memberData: memberData,
-    //         audiencesData: audiencesData,
-    //         arrivalData: arrivalData,
-    //         departureData: departureData,
-    //         statistic: {
-    //             total,
-    //             totalH,
-    //             totalS,
-
-    //             totalD,
-    //             totalG,
-    //         }
-    //     };
-    // }
-
-    // @action
-    // async fetchReport3() {
-    //     this.loading = true;
-
-    //     const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
-    //     let memberData = pushToArray(memberDocs)
-    //     memberData = MappingService.orderBy(memberData, "order")
-
-    //     const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
-
-    //     let audiencesData = audiencesDocs.docs.map((m: any) => ({
-    //         member: m.data().member,
-    //         form_type: m.data().form_type,
-    //         full_name: m.data().full_name,
-    //         designationData: m.data().designationData || [],
-    //         rank: m.data().rank,
-
-    //         arrival_date: m.data().arrival_date,
-    //         arrival_date_key: m.data().arrival_date_key,
-    //         arrival_date_hh: m.data().arrival_date_hh,
-    //         arrival_date_mm: m.data().arrival_date_mm,
-    //         arrival_date_flight_no: m.data().arrival_date_flight_no,
-    //         arrival_date_airline: m.data().arrival_date_airline,
-
-    //         departure_date: m.data().departure_date,
-    //         departure_date_key: m.data().departure_date_key,
-    //         departure_date_hh: m.data().departure_date_hh,
-    //         departure_date_mm: m.data().departure_date_mm,
-    //         departure_date_flight_no: m.data().departure_date_flight_no,
-    //         departure_date_airline: m.data().departure_date_airline,
-
-    //     }));
-    //     audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
-
-    //     this.loading = false;
-
-    //     return {
-    //         memberData: memberData,
-    //         audiencesData: audiencesData,
-    //     };
-    // }
+    
 }

@@ -10,7 +10,7 @@ import { StatisticStore } from './stores/statistic.store';
 export class StatisticLayoutComponent implements OnInit {
   ITEM;
   constructor(
-    private store: StatisticStore
+    private store:StatisticStore
   ) { }
 
   async ngOnInit(): Promise<void> {
