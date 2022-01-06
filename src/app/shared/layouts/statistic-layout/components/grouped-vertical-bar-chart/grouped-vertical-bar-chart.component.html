@@ -14,19 +14,10 @@
   (deactivate)="onDeactivate($event)">
 </ngx-charts-bar-vertical-2d> -->
 
-<ngx-charts-bar-vertical-2d
-  [view]="view"
-  [scheme]="colorScheme"
-  [results]="statisticData"
-  [gradient]="gradient"
-  [xAxis]="showXAxis"
-  [yAxis]="showYAxis"
-  [legend]="showLegend"
-  [showXAxisLabel]="showXAxisLabel"
-  [showYAxisLabel]="showYAxisLabel"
-  
-  [legendTitle]="legendTitle"
-  (select)="onSelect($event)"
-  (activate)="onActivate($event)"
-  (deactivate)="onDeactivate($event)">
-</ngx-charts-bar-vertical-2d>
+<ng-container *ngIf="statisticData">
+  <ngx-charts-bar-vertical-2d [view]="view" [groupPadding]="groupPadding" [scheme]="colorScheme" [results]="statisticData"
+    [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+    [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" [legendTitle]="legendTitle">
+  </ngx-charts-bar-vertical-2d>
+</ng-container>
+

@@ -74,7 +74,7 @@ export class ReportStore {
 
             const total = sByMember.length;
             const totalH = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
-            const totalS = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || m.form_type.key === formType.form25.key).length;
+            const totalS = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
 
             const dataDA = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key && m.person_type && m.person_type.key === personTypeObj.delegate.key)
 
@@ -132,8 +132,18 @@ export class ReportStore {
         const configData = pushToObject(configDocs)
         const { designation_array } = configData
 
-        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).doc(memberKey).get().toPromise();
-        const memberData = pushToObject(memberDocs)
+        // const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).doc(memberKey).get().toPromise();
+        // const memberData = pushToObject(memberDocs)
+
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        let memberData = memberDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            name: m.data().name,
+            type: m.data().type,
+            order: m.data().order,
+        }));
+        memberData = sortBy(memberData, ["order", "name"])
+
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", memberKey)).get().toPromise();
 
@@ -164,7 +174,7 @@ export class ReportStore {
         const total = audiencesData.length;
 
         const totalH = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
-        const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || m.form_type.key === formType.form25.key).length;
+        const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
 
         const dataDA = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key && m.person_type && m.person_type.key === personTypeObj.delegate.key)
 
@@ -225,9 +235,18 @@ export class ReportStore {
     async fetchReport3() {
         this.loading = true;
 
+        // const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        // let memberData = pushToArray(memberDocs)
+        // memberData = MappingService.orderBy(memberData, "order")
+
         const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
-        let memberData = pushToArray(memberDocs)
-        memberData = MappingService.orderBy(memberData, "order")
+        let memberData = memberDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            name: m.data().name,
+            type: m.data().type,
+            order: m.data().order,
+        }));
+        memberData = sortBy(memberData, ["order", "name"])
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
 

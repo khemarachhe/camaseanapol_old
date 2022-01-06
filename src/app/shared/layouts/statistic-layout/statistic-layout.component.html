@@ -28,7 +28,7 @@
                                 </div>
                                 <span class="chart-label">ចំនួនសរុប</span>
                                 <div class="chart-text">
-                                    <strong></strong><span>នាក់</span>
+                                    <strong>{{store?.totalMP > 0 ? store?.totalMP : '' }}</strong><span>នាក់</span>
                                 </div>
                             </div>
                         </div>
@@ -52,7 +52,7 @@
                                 </div>
                                 <span class="chart-label">ចំនួនសរុប</span>
                                 <div class="chart-text">
-                                    <strong></strong><span>នាក់</span>
+                                    <strong>{{store?.totalMP > 0 ? store?.totalM : '' }}</strong><span>នាក់</span>
                                 </div>
                             </div>
                         </div>
@@ -78,12 +78,12 @@
 
                     <div class="top-chart">
                         <div class="chart">
-                            <h4>ប្រធាននិងតួលេខសរុបនៃគណៈប្រតិភូ </h4>
+                            <h4>តួលេខសរុបនិង ប្រតិភូពេញសិទ្ធិ</h4>
                             <div class="chart-divider"></div>
                         </div>
 
                         <div class="chart-pie">
-                            <div class="flex">
+                            <div class="">
                                 <app-grouped-vertical-bar-chart></app-grouped-vertical-bar-chart>
                             </div>
 

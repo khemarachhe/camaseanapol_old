@@ -34,12 +34,12 @@ export class PieChartComponent implements OnInit {
   ngOnInit(): void {
     this.statisticStore.fetchReport1(async (res)=>{
       let totalH = 0;
-      let totalF = 0;
+      let totalS = 0;
       let totalD = 0;
       let totalG = 0;
       await this.statisticStore.memberStatistic.map((item)=>{
         totalH += item.totalH;
-        totalF += item.totalF;
+        totalS += item.totalS;
         totalD += item.totalD;
         totalG += item.totalG;
       })
@@ -50,7 +50,7 @@ export class PieChartComponent implements OnInit {
         },
         {
           'name':'ភរិយា',
-          'value':totalF,
+          'value':totalS,
         },
         {
           'name':'មន្ត្រីអមដំណើរ',
@@ -65,16 +65,4 @@ export class PieChartComponent implements OnInit {
       this.statisticPieData = [...temp]
     })
   }
-  onSelect(data): void {
-    console.log('Item clicked', JSON.parse(JSON.stringify(data)));
-  }
-
-  onActivate(data): void {
-    console.log('Activate', JSON.parse(JSON.stringify(data)));
-  }
-
-  onDeactivate(data): void {
-    console.log('Deactivate', JSON.parse(JSON.stringify(data)));
-  }
-
 }
