@@ -34,6 +34,8 @@ export interface IHeadOfDelegationForm {
     rank: string;
     gender: any;
     name_on_identification_pass: any;
+    covid?: any;
+
     photo: any,
     photo_cp: any,
     photo_booking?: any,

@@ -64,15 +64,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     // const data = await this.store.fetchFormArray(item, uid)
     // this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
 
-    let data = []
-    if (item.key === 1 || item.key === 2)
-      data = await this.adStore.checkExistForm(profile?.member, item)
+    // let data = []
+    // if (item.key === 1 || item.key === 2)
+    //   data = await this.adStore.checkExistForm(profile?.member, item)
 
-    if (data && data.length > 0) {
-      alert(`You have already register this ${item.key === 1 ? 'Head of Delegation' : 'Deputy Head of Delegation'} form.`)
-    } else {
-      this.router.navigate([`${item?.link}/draft`])
-    }
+    // if (data && data.length > 0) {
+    //   alert(`You have already register this ${item.key === 1 ? 'Head of Delegation' : 'Deputy Head of Delegation'} form.`)
+    // } else {
+    //   this.router.navigate([`${item?.link}/draft`])
+    // }
+
+    this.router.navigate([`${item?.link}/draft`])
 
   }
 

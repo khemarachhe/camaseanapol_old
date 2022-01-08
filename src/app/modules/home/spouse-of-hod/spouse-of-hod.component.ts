@@ -6,7 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { debounceTime, tap, switchMap, EMPTY, startWith, Observable } from 'rxjs';
 import { AuthService, AuthStore } from 'src/app/core';
-import { formType, Genders, personType, PHOTO_LIB, recordStatus, SHIRT_SIZE, YesNo } from 'src/app/core/dummys/status';
+import { COVID19, formType, Genders, personType, PHOTO_LIB, recordStatus, SHIRT_SIZE, YesNo } from 'src/app/core/dummys/status';
 import { IHeadOfDelegationForm } from 'src/app/core/interfaces/user';
 import { ConvertService } from 'src/app/core/services/convert.service';
 import { DataService } from 'src/app/core/services/data.service';
@@ -23,6 +23,7 @@ import { PrintService } from 'src/app/services/print.service';
   styleUrls: ['./spouse-of-hod.component.scss']
 })
 export class SpouseOfHodComponent implements OnInit {
+  @ViewChild('covidV', { static: true }) covidV: MatSelectionList;
 
   form: FormGroup;
   title: AbstractControl;
@@ -33,6 +34,7 @@ export class SpouseOfHodComponent implements OnInit {
   rank: AbstractControl;
   gender: AbstractControl;
   name_on_identification_pass: AbstractControl;
+  covid: AbstractControl;
 
   organization: AbstractControl;
   organization_address: AbstractControl;
@@ -104,6 +106,9 @@ export class SpouseOfHodComponent implements OnInit {
   shirtSizeList = SHIRT_SIZE
   SELECTED_DESIGNATION = []
 
+  covidList = COVID19
+  covidSelected;
+
   @ViewChild('photoFile') photoFile: ElementRef;
   @ViewChild('photoFileCP') photoFileCP: ElementRef;
   @ViewChild('photoFileH') photoFileH: ElementRef;
@@ -149,7 +154,7 @@ export class SpouseOfHodComponent implements OnInit {
           this.ITEM = doc
 
           if (this.ITEM) {
-            const { title, full_name, designationData, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
+            const { title, full_name, designationData, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
               passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
               arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
               meal_vegetarian, meal_other, meal_other_description,
@@ -158,17 +163,18 @@ export class SpouseOfHodComponent implements OnInit {
               // golf_play, golf_shirt_size, golf_handicap,
               photo, photo_cp,
 
-              hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+              // hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+              // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
 
-              hotel_borne1, hotel_borne2, hotel_borne3,
-              hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
-              hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
-              hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
+              // hotel_borne1, hotel_borne2, hotel_borne3,
+              // hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
+              // hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
+              // hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
             } = this.ITEM
 
             // this.yesNoSelected = golf_play;
             // this.shirtSizeSelected = golf_shirt_size;
+            this.covidSelected = covid;
 
             this.form.patchValue({
               title, full_name, person_type, rank,
@@ -188,28 +194,28 @@ export class SpouseOfHodComponent implements OnInit {
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               // golf_handicap,
 
-              hotel_address,
-              hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date.toDate() : null,
-              hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date.toDate() : null,
-              hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-              hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+              // hotel_address,
+              // hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date.toDate() : null,
+              // hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date.toDate() : null,
+              // hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+              // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
 
-              hotel_borne1, hotel_borne2, hotel_borne3,
+              // hotel_borne1, hotel_borne2, hotel_borne3,
 
-              hotel_room_type1: hotel_room_type1 || false,
-              hotel_room_price_usd1: hotel_room_price_usd1 || null,
-              hotel_room_price_riel1: hotel_room_price_riel1 || null,
+              // hotel_room_type1: hotel_room_type1 || false,
+              // hotel_room_price_usd1: hotel_room_price_usd1 || null,
+              // hotel_room_price_riel1: hotel_room_price_riel1 || null,
 
-              hotel_room_type2: hotel_room_type2 || false,
-              hotel_room_price_usd2: hotel_room_price_usd2 || null,
-              hotel_room_price_riel2: hotel_room_price_riel2 || null,
+              // hotel_room_type2: hotel_room_type2 || false,
+              // hotel_room_price_usd2: hotel_room_price_usd2 || null,
+              // hotel_room_price_riel2: hotel_room_price_riel2 || null,
 
-              hotel_room_type3: hotel_room_type3 || false,
-              hotel_room_price_usd3: hotel_room_price_usd3 || null,
-              hotel_room_price_riel3: hotel_room_price_riel3 || null,
+              // hotel_room_type3: hotel_room_type3 || false,
+              // hotel_room_price_usd3: hotel_room_price_usd3 || null,
+              // hotel_room_price_riel3: hotel_room_price_riel3 || null,
             })
 
-            this.isBorne1 = !hotel_borne1 && (hotel_borne2 || hotel_borne3) || false
+            // this.isBorne1 = !hotel_borne1 && (hotel_borne2 || hotel_borne3) || false
 
             this.SELECTED_DESIGNATION = designationData || [];
 
@@ -221,9 +227,9 @@ export class SpouseOfHodComponent implements OnInit {
               this.CP_URL = photo_cp?.downloadUrl;
             }
 
-            if (photo_booking) {
-              this.H_URL = photo_booking?.downloadUrl;
-            }
+            // if (photo_booking) {
+            //   this.H_URL = photo_booking?.downloadUrl;
+            // }
 
             if (meal_vegetarian === true) {
               this.meal_other.patchValue(false);
@@ -236,29 +242,29 @@ export class SpouseOfHodComponent implements OnInit {
             }
 
 
-            if (hotel_room_type1 === true) {
-              this.hotel_room_price_usd1.enable();
-              this.hotel_room_price_riel1.enable()
-            } else {
-              this.hotel_room_price_usd1.disable();
-              this.hotel_room_price_riel1.disable()
-            }
+            // if (hotel_room_type1 === true) {
+            //   this.hotel_room_price_usd1.enable();
+            //   this.hotel_room_price_riel1.enable()
+            // } else {
+            //   this.hotel_room_price_usd1.disable();
+            //   this.hotel_room_price_riel1.disable()
+            // }
 
-            if (hotel_room_type2 === true) {
-              this.hotel_room_price_usd2.enable();
-              this.hotel_room_price_riel2.enable()
-            } else {
-              this.hotel_room_price_usd2.disable();
-              this.hotel_room_price_riel2.disable()
-            }
+            // if (hotel_room_type2 === true) {
+            //   this.hotel_room_price_usd2.enable();
+            //   this.hotel_room_price_riel2.enable()
+            // } else {
+            //   this.hotel_room_price_usd2.disable();
+            //   this.hotel_room_price_riel2.disable()
+            // }
 
-            if (hotel_room_type3 === true) {
-              this.hotel_room_price_usd3.enable();
-              this.hotel_room_price_riel3.enable()
-            } else {
-              this.hotel_room_price_usd3.disable();
-              this.hotel_room_price_riel3.disable()
-            }
+            // if (hotel_room_type3 === true) {
+            //   this.hotel_room_price_usd3.enable();
+            //   this.hotel_room_price_riel3.enable()
+            // } else {
+            //   this.hotel_room_price_usd3.disable();
+            //   this.hotel_room_price_riel3.disable()
+            // }
 
           }
         })
@@ -266,14 +272,14 @@ export class SpouseOfHodComponent implements OnInit {
 
         this.meal_other_description.disable()
 
-        this.hotel_room_price_usd1.disable();
-        this.hotel_room_price_riel1.disable()
+        // this.hotel_room_price_usd1.disable();
+        // this.hotel_room_price_riel1.disable()
 
-        this.hotel_room_price_usd2.disable();
-        this.hotel_room_price_riel2.disable()
+        // this.hotel_room_price_usd2.disable();
+        // this.hotel_room_price_riel2.disable()
 
-        this.hotel_room_price_usd3.disable();
-        this.hotel_room_price_riel3.disable()
+        // this.hotel_room_price_usd3.disable();
+        // this.hotel_room_price_riel3.disable()
       }
 
       this.autoStore.fetchAutoCountry(docs => {
@@ -456,14 +462,14 @@ export class SpouseOfHodComponent implements OnInit {
       rank: [null, Validators.required],
       gender: [this.genderList[1], Validators.required],
       name_on_identification_pass: [null],
+      covid: [null],
 
       organization: [null, Validators.required],
       organization_address: [null, Validators.required],
       telephone_no: [null, Validators.required],
       mobile_no: [null, Validators.required],
       fax_no: [null],
-      // email: [null, [Validators.required, Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
-      email: [null, [Validators.required]],
+      email: [null, [Validators.required, Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
 
       passport_no: [null, Validators.required],
       passport_place_of_issue: [null, [Validators.required, MappingService.validSelected.bind(this)]],
@@ -541,6 +547,7 @@ export class SpouseOfHodComponent implements OnInit {
     this.rank = this.form.controls["rank"];
     this.gender = this.form.controls["gender"];
     this.name_on_identification_pass = this.form.controls["name_on_identification_pass"];
+    this.covid = this.form.controls["covid"];
 
     this.organization = this.form.controls["organization"];
     this.organization_address = this.form.controls["organization_address"];
@@ -589,6 +596,8 @@ export class SpouseOfHodComponent implements OnInit {
     this.hotel_room_type3 = this.form.controls["hotel_room_type3"];
     this.hotel_room_price_usd3 = this.form.controls["hotel_room_price_usd3"];
     this.hotel_room_price_riel3 = this.form.controls["hotel_room_price_riel3"];
+
+    this.covidV.selectedOptions = new SelectionModel<MatListOption>(false);
 
   }
 
@@ -683,7 +692,7 @@ export class SpouseOfHodComponent implements OnInit {
 
     if (this.form.valid) {
       this.form.disable();
-      const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, organization, organization_address, telephone_no, mobile_no, fax_no, email,
+      const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
         passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
         arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
         meal_vegetarian, meal_other, meal_other_description,
@@ -691,14 +700,14 @@ export class SpouseOfHodComponent implements OnInit {
         // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
         // golf_play, golf_shirt_size, golf_handicap,
 
-        hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
-        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+        // hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+        // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
 
-        hotel_borne1, hotel_borne2, hotel_borne3,
+        // hotel_borne1, hotel_borne2, hotel_borne3,
 
-        hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
-        hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
-        hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
+        // hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
+        // hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
+        // hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
       } = f
 
       const { uid, profile } = this.auth
@@ -711,12 +720,13 @@ export class SpouseOfHodComponent implements OnInit {
 
         create_date: this.ITEM ? this.ITEM.create_date : new Date(),
         create_date_key: this.ITEM ? this.ITEM.create_date_key : ConvertService.dateKey(),
-        create_by: uid,
+        create_by: this.ITEM ? this.ITEM.create_by : uid,
+        page_key: this.ITEM ? this.ITEM.page_key : ConvertService.pageKey(),
+        status: this.ITEM ? this.ITEM.status : recordStatus.active,
+
         update_date: new Date(),
         update_date_key: ConvertService.dateKey(),
         update_by: uid,
-        page_key: ConvertService.pageKey(),
-        status: recordStatus.active,
         form_type: this.formType,
         member: profile.member || null,
         ref: this.hId,
@@ -730,8 +740,9 @@ export class SpouseOfHodComponent implements OnInit {
         designationKey: null,
         person_type: person_type || null,
         rank,
-        gender,
+        gender: gender ? gender : null,
         name_on_identification_pass,
+        covid: covid && covid.length > 0 ? covid[0] : null,
 
         organization,
         organization_address,
@@ -741,7 +752,7 @@ export class SpouseOfHodComponent implements OnInit {
         email,
 
         passport_no,
-        passport_place_of_issue,
+        passport_place_of_issue: passport_place_of_issue ? passport_place_of_issue : null,
         passport_date_of_issue: passport_date_of_issue ? passport_date_of_issue : null,
         passport_date_of_issue_key: passport_date_of_issue ? ConvertService.toDateKey(passport_date_of_issue) : null,
         passport_date_of_expiry: passport_date_of_expiry ? passport_date_of_expiry : null,
@@ -776,29 +787,29 @@ export class SpouseOfHodComponent implements OnInit {
         // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
         // golf_handicap,
 
-        hotel_address,
+        // hotel_address,
 
-        hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date : null,
-        hotel_checkIn_date_key: hotel_checkIn_date ? ConvertService.toDateKey(hotel_checkIn_date) : null,
+        // hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date : null,
+        // hotel_checkIn_date_key: hotel_checkIn_date ? ConvertService.toDateKey(hotel_checkIn_date) : null,
 
-        hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date : null,
-        hotel_checkOut_date_key: hotel_checkOut_date ? ConvertService.toDateKey(hotel_checkOut_date) : null,
+        // hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date : null,
+        // hotel_checkOut_date_key: hotel_checkOut_date ? ConvertService.toDateKey(hotel_checkOut_date) : null,
 
-        hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+        // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
 
-        hotel_borne1, hotel_borne2, hotel_borne3,
+        // hotel_borne1, hotel_borne2, hotel_borne3,
 
-        hotel_room_type1: hotel_room_type1 || false,
-        hotel_room_price_usd1: hotel_room_price_usd1 || null,
-        hotel_room_price_riel1: hotel_room_price_riel1 || null,
+        // hotel_room_type1: hotel_room_type1 || false,
+        // hotel_room_price_usd1: hotel_room_price_usd1 || null,
+        // hotel_room_price_riel1: hotel_room_price_riel1 || null,
 
-        hotel_room_type2: hotel_room_type2 || false,
-        hotel_room_price_usd2: hotel_room_price_usd2 || null,
-        hotel_room_price_riel2: hotel_room_price_riel2 || null,
+        // hotel_room_type2: hotel_room_type2 || false,
+        // hotel_room_price_usd2: hotel_room_price_usd2 || null,
+        // hotel_room_price_riel2: hotel_room_price_riel2 || null,
 
-        hotel_room_type3: hotel_room_type3 || false,
-        hotel_room_price_usd3: hotel_room_price_usd3 || null,
-        hotel_room_price_riel3: hotel_room_price_riel3 || null,
+        // hotel_room_type3: hotel_room_type3 || false,
+        // hotel_room_price_usd3: hotel_room_price_usd3 || null,
+        // hotel_room_price_riel3: hotel_room_price_riel3 || null,
 
       };
 
@@ -839,6 +850,169 @@ export class SpouseOfHodComponent implements OnInit {
         }
       });
     }
+  }
+
+  async _saveDraft(f: any) {
+
+    this.form.disable();
+    const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
+      passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
+      arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
+      meal_vegetarian, meal_other, meal_other_description,
+
+      // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+      // golf_play, golf_shirt_size, golf_handicap,
+
+      // hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
+      // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+
+      // hotel_borne1, hotel_borne2, hotel_borne3,
+
+      // hotel_room_type1, hotel_room_price_usd1, hotel_room_price_riel1,
+      // hotel_room_type2, hotel_room_price_usd2, hotel_room_price_riel2,
+      // hotel_room_type3, hotel_room_price_usd3, hotel_room_price_riel3,
+    } = f
+
+    const { uid, profile } = this.auth
+
+    // const designationData = this.SELECTED_DESIGNATION.map(m => ({ key: m.key, name: m.name })) || []
+    // const designationKey = this.SELECTED_DESIGNATION.map(m => m.key) || []
+
+    const item: IHeadOfDelegationForm = {
+      key: this.ITEM ? this.ITEM.key : this.ds.createId(),
+
+      create_date: this.ITEM ? this.ITEM.create_date : new Date(),
+      create_date_key: this.ITEM ? this.ITEM.create_date_key : ConvertService.dateKey(),
+      create_by: this.ITEM ? this.ITEM.create_by : uid,
+      page_key: this.ITEM ? this.ITEM.page_key : ConvertService.pageKey(),
+      status: this.ITEM ? this.ITEM.status : recordStatus.active,
+
+      update_date: new Date(),
+      update_date_key: ConvertService.dateKey(),
+      update_by: uid,
+      form_type: this.formType,
+      member: profile.member || null,
+      ref: this.hId,
+      isSpouse: true,
+      isHeader: false,
+
+      title,
+      full_name,
+      designation: null,
+      designationData: null,
+      designationKey: null,
+      person_type: person_type || null,
+      rank,
+      gender: gender ? gender : null,
+      name_on_identification_pass,
+      covid: covid && covid.length > 0 ? covid[0] : null,
+
+      organization,
+      organization_address,
+      telephone_no,
+      mobile_no,
+      fax_no,
+      email,
+
+      passport_no,
+      passport_place_of_issue: passport_place_of_issue ? passport_place_of_issue : null,
+      passport_date_of_issue: passport_date_of_issue ? passport_date_of_issue : null,
+      passport_date_of_issue_key: passport_date_of_issue ? ConvertService.toDateKey(passport_date_of_issue) : null,
+      passport_date_of_expiry: passport_date_of_expiry ? passport_date_of_expiry : null,
+      passport_date_of_expiry_key: passport_date_of_expiry ? ConvertService.toDateKey(passport_date_of_expiry) : null,
+
+      arrival_date: arrival_date ? arrival_date : null,
+      arrival_date_key: arrival_date ? ConvertService.toDateKey(arrival_date) : null,
+      arrival_date_hh,
+      arrival_date_mm,
+      arrival_date_flight_no,
+      arrival_date_airline,
+
+      departure_date: departure_date ? departure_date : null,
+      departure_date_key: departure_date ? ConvertService.toDateKey(departure_date) : null,
+
+      departure_date_hh,
+      departure_date_mm,
+      departure_date_flight_no,
+      departure_date_airline,
+      flight_other,
+
+      meal_vegetarian,
+      meal_other,
+      meal_other_description: meal_other_description ? meal_other_description : null,
+
+      photo: this.ITEM ? this.ITEM.photo : null,
+      photo_cp: this.ITEM ? this.ITEM.photo_cp : null,
+      photo_booking: this.ITEM ? this.ITEM.photo_booking : null,
+
+      // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
+      // golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
+      // golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
+      // golf_handicap,
+
+      // hotel_address,
+
+      // hotel_checkIn_date: hotel_checkIn_date ? hotel_checkIn_date : null,
+      // hotel_checkIn_date_key: hotel_checkIn_date ? ConvertService.toDateKey(hotel_checkIn_date) : null,
+
+      // hotel_checkOut_date: hotel_checkOut_date ? hotel_checkOut_date : null,
+      // hotel_checkOut_date_key: hotel_checkOut_date ? ConvertService.toDateKey(hotel_checkOut_date) : null,
+
+      // hotel_room_note, hotel_room_rate_included, hotel_room_checkIn, hotel_room_checkOut, hotel_remark_payment, hotel_contact,
+
+      // hotel_borne1, hotel_borne2, hotel_borne3,
+
+      // hotel_room_type1: hotel_room_type1 || false,
+      // hotel_room_price_usd1: hotel_room_price_usd1 || null,
+      // hotel_room_price_riel1: hotel_room_price_riel1 || null,
+
+      // hotel_room_type2: hotel_room_type2 || false,
+      // hotel_room_price_usd2: hotel_room_price_usd2 || null,
+      // hotel_room_price_riel2: hotel_room_price_riel2 || null,
+
+      // hotel_room_type3: hotel_room_type3 || false,
+      // hotel_room_price_usd3: hotel_room_price_usd3 || null,
+      // hotel_room_price_riel3: hotel_room_price_riel3 || null,
+
+    };
+
+    if (this.SELECTED_PHOTO) {
+      if (item?.photo) {
+        await this.storage.deleteFile(item?.photo);
+      }
+      const file = await this.storage.upload([this.SELECTED_PHOTO])
+      item.photo = file[0]
+    }
+
+    if (this.SELECTED_PHOTO_CP) {
+      if (item?.photo_cp) {
+        await this.storage.deleteFile(item?.photo_cp);
+      }
+      const file = await this.storage.upload([this.SELECTED_PHOTO_CP])
+      item.photo_cp = file[0]
+    }
+
+    if (this.SELECTED_PHOTO_H) {
+      if (item?.photo_booking) {
+        await this.storage.deleteFile(item?.photo_booking);
+      }
+      const file = await this.storage.upload([this.SELECTED_PHOTO_H])
+      item.photo_booking = file[0]
+    }
+
+    this.store.addSpouse(item, (success, error) => {
+      if (success) {
+        const { key, ref } = item
+        this.form.enable();
+        this.router.navigate([`head-of-delegation/${ref}/spouse/${key}/${this.bId}`]);
+        this.snackBar.open("Register Form have been submitted successful.", "done", {
+          duration: 2000
+        });
+      } else {
+        this.snackBar.open(error, "Error");
+      }
+    });
+
   }
 
 }
