@@ -353,7 +353,7 @@ app-login {
   align-items: center;
   flex-direction: column;
   .mat-form-field-appearance-fill .mat-form-field-flex{
-    background-color: rgb(255 255 255 / 65%);
+    background-color: rgb(255 255 255 / 65%) !important;
   }
   .mat-button{
     background-color: $primary;

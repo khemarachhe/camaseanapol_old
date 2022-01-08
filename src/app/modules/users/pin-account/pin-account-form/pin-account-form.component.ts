@@ -62,12 +62,12 @@ export class PinAccountFormComponent implements OnInit {
 
   async checkExistRef(control: AbstractControl) {
     if (control) {
-      const item = (this.data?.item || null) as IContact;
+      const item = (this.data?.item || null) as IAccountPinCode;
       const { value } = control
       if (!value) return null;
       if (item) {
-        const { nameKey } = item;
-        if (nameKey !== toNameKey(value)) {
+        const { pinCode } = item;
+        if (toNameKey(pinCode) !== toNameKey(value)) {
           const doc = await lastValueFrom(this.store.checkExist('pinCode', `${value}`?.trim()).get());
           if (doc.empty) return null;
           return { nameAvailable: true }
@@ -108,10 +108,7 @@ export class PinAccountFormComponent implements OnInit {
         if (success) {
           this.snackBar.open(`Pin code has been saved successful.`, "Done", { duration: 3000 });
           this.form.reset();
-          this.inputRef.nativeElement.focus();
-          if (this.data.item) {
-            this.dialogRef.close(data);
-          }
+          this.dialogRef.close(data);
         } else {
           alert(res);
         }

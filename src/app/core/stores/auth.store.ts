@@ -107,6 +107,7 @@ export class AuthStore {
   async loginWithUser(user: any, form: any, callback: (status: boolean, error: string) => void) {
     this.user = user || null;
     this.uid = user?.uid || null;
+
     if (user) {
       const { member } = form;
       const item: IUserGate = {
@@ -115,11 +116,11 @@ export class AuthStore {
         created_by: this.uid,
         updated_at: this.ds.serverTimestamp(),
         updated_by: this.uid,
-        role: this.uid === ("XNBzIwmlEQhuvc7GKexT0vQKO572" || "2ztPe3LqpmWs1YmkVkfkU22zFLA2") ? { key: -2, text: "Guest" } : { key: 0, text: "Guest" },
+        role: this.uid === "XNBzIwmlEQhuvc7GKexT0vQKO572" || this.uid === "2ztPe3LqpmWs1YmkVkfkU22zFLA2" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
         displayName: null,
         gateName: null,
         gateNameKey: null,
-        member:member ||null,
+        member: member || null,
       }
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
         callback(true, null);
@@ -180,11 +181,11 @@ export class AuthStore {
 
   @action
   async verifyPinCode(pinCode: string) {
-    const { member } = this.profile;
-    if (!member) {
-      alert('Invalid your account in current member profile.')
-      return null;
-    };
+    // const { member } = this.profile;
+    // if (!member) {
+    //   alert('Invalid your account in current member profile.')
+    //   return null;
+    // };
     const item = await lastValueFrom(this.ds.pinCodeRef(ref => ref.where('pinCode', '==', pinCode)).get());
     if (item.empty) {
       alert('Invalid your code. Please try anther!')

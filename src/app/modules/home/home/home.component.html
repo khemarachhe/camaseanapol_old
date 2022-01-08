@@ -6,19 +6,19 @@
     <h4 class="title">អគ្គស្នងការដ្ឋាននគរបាលជាតិ</h4>
     <h4 class="kh-title">Cambodian National Police</h4>
   </div>
-  <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
-    out</a>
+  <!-- <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+    out</a> -->
 </div>
 
 <!-- <div class="invisible-fixed-header-container"></div> -->
 
 <div class="linear-gradient-container" style="padding-top: 100px;" *mobxAutorun>
-  <ng-container *ngIf="auth?.profile?.role?.key===1">
+  <ng-container>
     <a mat-button mat-icon-button [matMenuTriggerFor]="menu" class="app-center">
       <mat-icon>menu</mat-icon>
     </a>
     <mat-menu #menu="matMenu">
-      <button mat-menu-item>
+      <!-- <button mat-menu-item>
         <mat-icon>credit_card</mat-icon>
         <span>NFC Card</span>
       </button>
@@ -33,11 +33,19 @@
       <button mat-menu-item>
         <mat-icon>how_to_reg</mat-icon>
         <span>Check-in</span>
-      </button>
-      <mat-divider></mat-divider>
-      <button mat-menu-item [routerLink]="['/apps']">
-        <mat-icon>apps</mat-icon>
-        <span>Control Panel</span>
+      </button> -->
+
+      <ng-container *ngIf="auth?.profile?.role?.key===-2">
+        <button mat-menu-item [routerLink]="['/apps']">
+          <mat-icon>apps</mat-icon>
+          <span>Control Panel</span>
+        </button>
+        <mat-divider></mat-divider>
+      </ng-container>
+
+      <button mat-menu-item (click)="_onSignOut()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
       </button>
     </mat-menu>
   </ng-container>

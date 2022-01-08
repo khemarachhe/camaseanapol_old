@@ -25,7 +25,7 @@ export class PinCodeStore {
 
     @action
     fetchMember = async () => {
-        const items = await lastValueFrom(this.ds.memberCountriesInstitutionsRef().get());
+        const items = await lastValueFrom(this.ds.memberCountriesInstitutionsRef(ref => ref.orderBy("order")).get());
         return pushToArray(items)
     }
 
@@ -55,7 +55,7 @@ export class PinCodeStore {
     fetchData() {
         this.loading = true;
         this.fetchDataRef && this.fetchDataRef.unsubscribe()
-        this.fetchDataRef = this.ds.pinCodeRef(ref => ref.orderBy('member.name')).valueChanges().subscribe((docs: IAccountPinCode[]) => {
+        this.fetchDataRef = this.ds.pinCodeRef(ref => ref.orderBy('member.order')).valueChanges().subscribe((docs: IAccountPinCode[]) => {
             this.data = docs;
             this.loading = false;
             this.empty = docs.length === 0;

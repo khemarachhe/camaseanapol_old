@@ -56,7 +56,7 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
             key: uid,
             updated_at: this.ds.serverTimestamp(),
             updated_by: uid,
-            role: { key: 0, text: "Guest" },
+            role: uid === "vKMDSJcOSYdTg7IvCSniCEqc15H3" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
           }
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {

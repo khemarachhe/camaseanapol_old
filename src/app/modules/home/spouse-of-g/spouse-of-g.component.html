@@ -29,7 +29,7 @@
         </div>
 
         <div class="form-name-description-container">
-            <h1 class="form-name">Registration Form - {{auth?.profile?.member?.name}}</h1>
+            <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name : auth?.profile?.member?.name}}</h1>
             <div class="form-desription-container">
                 <p>
                     This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
@@ -778,6 +778,14 @@
                     </div>
                 </div> -->
             </div>
+
+            <p class="note-p">
+                By filling this form, I hereby present my consent to CNP to collect, process, and use my personal data
+                for the
+                purposes of processing my registration, and for the other uses in accordance with the existing Cambodian
+                laws,
+                and regulations.
+            </p>
         </div>
         <div class="form-action-submit">
             <div class="page-action-container">

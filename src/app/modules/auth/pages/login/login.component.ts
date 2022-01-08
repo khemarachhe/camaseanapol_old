@@ -134,7 +134,6 @@ export class LoginComponent implements OnInit {
       this.form.disable();
       this.process = true;
       const { phone, countryCode } = f;
-      console.log('form',f);
       var appVerifier = this.windowRef.recaptchaVerifier;
       this.phoneNumber = `${countryCode?.dial_code}${toNumber(phone)}`
       this.auth.loginWithPhoneNumber(this.phoneNumber, appVerifier).then(res => {
