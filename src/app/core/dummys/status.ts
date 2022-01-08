@@ -1,4 +1,10 @@
 
+export const COVID19 = [
+  { key: 1, text: '1st Dose' },
+  { key: 2, text: 'Full Vaccination' },
+  { key: 3, text: 'Booster' },
+]
+
 export const BORNE_ARRAY = [
   { key: 1, text: 'Borne by Organizing Committee' },
   { key: 2, text: 'Borne by Delegate' },

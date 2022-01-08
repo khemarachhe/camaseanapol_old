@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { APP_ID, Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { AuthStore } from './core';
+import { AutoLogoutService } from './services/autoLogout.service';
 
 @Component({
   selector: 'app-root',
@@ -10,13 +11,16 @@ import { AuthStore } from './core';
 export class AppComponent implements OnInit {
   loading: boolean = true;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object,
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
     @Inject(APP_ID) private appId: string,
-    public auth: AuthStore) { }
+    public auth: AuthStore,
+    private autoLogout: AutoLogoutService
+  ) { }
 
   ngOnInit(): void {
     this.auth.fetchCanActive(profile => {
-      if(profile){
+      if (profile) {
         this.auth.fetchUserEnv()
       }
       this.loading = false;

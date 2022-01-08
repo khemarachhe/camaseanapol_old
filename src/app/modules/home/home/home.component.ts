@@ -6,6 +6,8 @@ import { formTypeArray } from 'src/app/core/dummys/status';
 import { MatDialog } from '@angular/material/dialog';
 import { SetupGateComponent } from '../setup-gate/setup-gate.component';
 import { AudiencesStore } from 'src/app/core/stores/audiences.store';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-home',
@@ -20,16 +22,21 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   formTypeArray = formTypeArray
   mailText;
+
+  form: FormGroup;
   constructor(
     public auth: AuthStore,
     private router: Router,
     public adStore: AudiencesStore,
     private dialog: MatDialog,
-
-
+    private fb: FormBuilder,
+    private snackBar: MatSnackBar,
   ) { }
 
   ngOnInit(): void {
+    this.form = this.fb.group({
+      pinCode: [null, [Validators.required]]
+    })
     const { profile } = this.auth;
     this.mailText = `mailto:${this.auth?.contact?.email}`
     this.adStore.fetchData(profile)
@@ -39,6 +46,19 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.adStore.unsubscribe()
   }
 
+  async _onConfirm(f: any) {
+    if (this.form.valid) {
+      const { pinCode } = f;
+      this.form.disable()
+      await this.auth.verifyPinCode(pinCode).then(() => {
+        
+      }).catch((error) => {
+        alert(error)
+      }).finally(()=>{
+        this.form.enable();
+      })
+    }
+  }
   _onSignOut = () => {
     const { fetchUserEnvRef } = this.auth;
     fetchUserEnvRef && fetchUserEnvRef.unsubscribe()
@@ -64,15 +84,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     // const data = await this.store.fetchFormArray(item, uid)
     // this.router.navigate([`${item?.link}/${data && data.length > 0 ? data[0]?.key : 'draft'}`])
 
-    let data = []
-    if (item.key === 1 || item.key === 2)
-      data = await this.adStore.checkExistForm(profile?.member, item)
+    // let data = []
+    // if (item.key === 1 || item.key === 2)
+    //   data = await this.adStore.checkExistForm(profile?.member, item)
 
-    if (data && data.length > 0) {
-      alert(`You have already register this ${item.key === 1 ? 'Head of Delegation' : 'Deputy Head of Delegation'} form.`)
-    } else {
-      this.router.navigate([`${item?.link}/draft`])
-    }
+    // if (data && data.length > 0) {
+    //   alert(`You have already register this ${item.key === 1 ? 'Head of Delegation' : 'Deputy Head of Delegation'} form.`)
+    // } else {
+    //   this.router.navigate([`${item?.link}/draft`])
+    // }
+
+    this.router.navigate([`${item?.link}/draft`])
 
   }
 

@@ -74,7 +74,7 @@ export class AuthStore {
   @action
   fetchUserEnv = () => {
     this.fetchUserEnvRef && this.fetchUserEnvRef.unsubscribe()
-    if(this.uid){
+    if (this.uid) {
       this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(async doc => {
         this.profile = doc;
         if (this.profile && this.profile.role && this.profile.role.key === 0 && this.profile.member) {
@@ -83,7 +83,7 @@ export class AuthStore {
           const contactData = pushToArray(contactDoc)
           this.contact = contactData && contactData.length > 0 ? contactData[0] : null
         }
-      }) 
+      })
     }
   }
 
@@ -107,6 +107,7 @@ export class AuthStore {
   async loginWithUser(user: any, form: any, callback: (status: boolean, error: string) => void) {
     this.user = user || null;
     this.uid = user?.uid || null;
+
     if (user) {
       const { member } = form;
       const item: IUserGate = {
@@ -115,11 +116,11 @@ export class AuthStore {
         created_by: this.uid,
         updated_at: this.ds.serverTimestamp(),
         updated_by: this.uid,
-        role: this.uid === ("XNBzIwmlEQhuvc7GKexT0vQKO572" || "2ztPe3LqpmWs1YmkVkfkU22zFLA2")? { key: -2, text: "Guest" } : { key: 0, text: "Guest" },
+        role: this.uid === "XNBzIwmlEQhuvc7GKexT0vQKO572" || this.uid === "2ztPe3LqpmWs1YmkVkfkU22zFLA2" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
         displayName: null,
         gateName: null,
         gateNameKey: null,
-        member
+        member: member || null,
       }
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
         callback(true, null);
@@ -176,6 +177,27 @@ export class AuthStore {
   @action
   signInWithEmailAndPassword = (email: string, password: string) => {
     return this.auth.authRef().signInWithEmailAndPassword(email, password)
+  }
+
+  @action
+  async verifyPinCode(pinCode: string) {
+    // const { member } = this.profile;
+    // if (!member) {
+    //   alert('Invalid your account in current member profile.')
+    //   return null;
+    // };
+    const item = await lastValueFrom(this.ds.pinCodeRef(ref => ref.where('pinCode', '==', pinCode)).get());
+    if (item.empty) {
+      alert('Invalid your code. Please try anther!')
+      return null;
+    }
+    const pinDoc = pushToArray(item)[0];
+    return this.ds.usersRef().doc(this.uid).set({
+      pinCode: pinCode,
+      member: pinDoc?.member,
+      updated_at: this.ds.serverTimestamp(),
+      updated_by: this.uid,
+    }, { merge: true })
   }
 
 }

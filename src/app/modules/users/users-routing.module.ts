@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ContactComponent } from './contact/contact.component';
 import { MemberComponent } from './member/member.component';
+import { PinAccountComponent } from './pin-account/pin-account.component';
 import { UsersComponent } from './users.component';
 
 const routes: Routes = [
@@ -9,6 +10,7 @@ const routes: Routes = [
   { path: 'users', component: UsersComponent },
   { path: 'members', component: MemberComponent },
   { path: 'contacts', component: ContactComponent },
+  { path: 'account-pin-codes', component: PinAccountComponent },
 ];
 
 @NgModule({

@@ -7,6 +7,8 @@ import { ContactComponent } from './contact/contact.component';
 import { ContactFormComponent } from './contact/contact-form/contact-form.component';
 import { MemberComponent } from './member/member.component';
 import { MemberFormComponent } from './member/member-form/member-form.component';
+import { PinAccountComponent } from './pin-account/pin-account.component';
+import { PinAccountFormComponent } from './pin-account/pin-account-form/pin-account-form.component';
 
 
 
@@ -16,7 +18,9 @@ import { MemberFormComponent } from './member/member-form/member-form.component'
     ContactComponent,
     ContactFormComponent,
     MemberComponent,
-    MemberFormComponent
+    MemberFormComponent,
+    PinAccountComponent,
+    PinAccountFormComponent
   ],
   imports: [
     CommonModule,

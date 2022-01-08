@@ -41,7 +41,6 @@ export class LoginComponent implements OnInit {
   isSendCode: boolean;
 
   filteredOptionsCountry: Observable<any[]>;
-  filteredOptionsMember: Observable<any[]>;
   loading: boolean = true;
   
   constructor(
@@ -58,7 +57,6 @@ export class LoginComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({
       countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
-      member: [null, [Validators.required, MappingService.validSelected.bind(this)]],
       phone: [null, [Validators.required]]
     })
     this.countryCode = this.form.controls['countryCode'];
@@ -69,13 +67,7 @@ export class LoginComponent implements OnInit {
       code1: [null, [Validators.required]],
     })
 
-    let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
-    memberItems = sortBy(memberItems, ["order", "name"])
-
-    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
-
     const countryItems = await this.auth.fetchCountryCode();
-    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
     this.form.patchValue({
       countryCode: countryItems?.find((m, index) => index === 0) || null,
     })

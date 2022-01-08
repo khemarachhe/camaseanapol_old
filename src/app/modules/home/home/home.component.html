@@ -6,17 +6,19 @@
     <h4 class="title">អគ្គស្នងការដ្ឋាននគរបាលជាតិ</h4>
     <h4 class="kh-title">Cambodian National Police</h4>
   </div>
+  <!-- <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
+    out</a> -->
 </div>
 
 <!-- <div class="invisible-fixed-header-container"></div> -->
 
 <div class="linear-gradient-container" style="padding-top: 100px;" *mobxAutorun>
-  <ng-container *ngIf="auth?.profile?.role?.key===1">
+  <ng-container>
     <a mat-button mat-icon-button [matMenuTriggerFor]="menu" class="app-center">
       <mat-icon>menu</mat-icon>
     </a>
     <mat-menu #menu="matMenu">
-      <button mat-menu-item>
+      <!-- <button mat-menu-item>
         <mat-icon>credit_card</mat-icon>
         <span>NFC Card</span>
       </button>
@@ -31,11 +33,19 @@
       <button mat-menu-item>
         <mat-icon>how_to_reg</mat-icon>
         <span>Check-in</span>
-      </button>
-      <mat-divider></mat-divider>
-      <button mat-menu-item [routerLink]="['/apps']">
-        <mat-icon>apps</mat-icon>
-        <span>Control Panel</span>
+      </button> -->
+
+      <ng-container *ngIf="auth?.profile?.role?.key===-2">
+        <button mat-menu-item [routerLink]="['/apps']">
+          <mat-icon>apps</mat-icon>
+          <span>Control Panel</span>
+        </button>
+        <mat-divider></mat-divider>
+      </ng-container>
+
+      <button mat-menu-item (click)="_onSignOut()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
       </button>
     </mat-menu>
   </ng-container>
@@ -51,14 +61,15 @@
       </div>
     </div>
     <ng-container *ngIf="auth?.emailVerified else verifyYourEmail">
-      <div class="registration-form" *ngIf="!auth?.profile?.gateName else checkInGate;">
+
+      <div class="registration-form" *ngIf="auth?.profile?.pinCode else verifyPinCode;">
         <div class="app-header">
           <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
           <p>
             This form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
             email to
             <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
-            31<sup>th</sup> January
+            30<sup>th</sup> January
             2022.
           </p>
 
@@ -89,6 +100,22 @@
           </div>
         </div>
       </ng-template>
+      <ng-template #verifyPinCode>
+        <form [formGroup]="form" class="verify-email">
+          <h4>Verify Code</h4>
+          <p>Please input the verify code to confirm and active your account.</p>
+          <mat-form-field class="example-full-width" appearance="fill">
+            <mat-label>Pin Code</mat-label>
+            <input matInput placeholder="" formControlName="pinCode">
+            <mat-error *ngIf="form.controls['pinCode'].hasError('required')">
+              This field is required.
+            </mat-error>
+          </mat-form-field>
+          <button mat-button type="submit" (click)="_onConfirm(form?.value)">
+            Confirm
+          </button>
+        </form>
+      </ng-template>
     </ng-container>
     <ng-template #verifyYourEmail>
       <div class="verify-email">
@@ -98,7 +125,8 @@
     </ng-template>
   </div>
 
-  <div class="app-home-listing-container" *ngIf="auth?.emailVerified  && adStore?.data?.length>0">
+  <div class="app-home-listing-container"
+    *ngIf="auth?.emailVerified && auth?.profile?.pinCode  && adStore?.data?.length>0">
     <div class="app-home-listing home-gcnp">
       <table class="home-listing-table">
         <tr>
@@ -178,7 +206,6 @@
   <div class="copy-right">
     <h4>Copyright © 2022 Cambodian National Police.</h4>
     <p>All rights reserved.</p>
-    <a (click)="_onSignOut()"><span *ngIf="auth?.profile?.gateName">{{auth?.profile?.displayName}} - </span>Sign
-      out</a>
+
   </div>
 </div>

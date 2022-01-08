@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { AngularFireAuth } from "@angular/fire/compat/auth";
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Router } from "@angular/router";
-import firebase from 'firebase/compat';
 import * as moment from 'moment'
+import { first } from 'rxjs/operators';
+import { pushToArray, pushToObject } from './mapping.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,12 @@ export class AuthService {
     public afs: AngularFirestore,
     public afAuth: AngularFireAuth,
     public router: Router,
-  ) {}
+  ) { }
+
+  async isLoggedIn() {
+    const auth = await this.afAuth.authState.pipe(first()).toPromise();
+    return auth;
+  }
 
   signOut() {
     return this.afAuth.signOut();
@@ -24,14 +30,14 @@ export class AuthService {
     return this.afAuth.authState
   }
 
-  authRef(){
+  authRef() {
     return this.afAuth;
   }
-  
-  userRef(){
+
+  userRef() {
     return this.afs.collection('users');
   }
-  userFireRef(){
+  userFireRef() {
     return this.afs.firestore.collection('users');
   }
 
@@ -76,5 +82,5 @@ export class AuthService {
     })
 
   }
- 
+
 }

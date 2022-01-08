@@ -1,4 +1,5 @@
-<form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection>
+<form [formGroup]="form" class="page-wrapper" style="padding: 30px; padding-bottom: 70px;" #printsection
+    (keydown.enter)="$event.preventDefault()" (keydown.shift.enter)="$event.preventDefault()">
     <div class="close-abs-button">
         <button mat-icon-button (click)="onBack()">
             <mat-icon class="mat-18">arrow_back</mat-icon>
@@ -22,24 +23,26 @@
 
     <div class="page-container form-page-container" id="print">
         <div class="header-box-container">
-            <h1 class="title">40<sup>th</sup> ASEANPOL CONFERENCE</h1>
+            <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
             <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
             <p class="location">Phnom Penh, Cambodia</p>
         </div>
 
         <div class="form-name-description-container">
-            <h1 class="form-name">Registration Form</h1>
+            <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name : auth?.profile?.member?.name}}</h1>
             <div class="form-desription-container">
                 <p>
-                  This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via email to
-                  <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than 31<sup>th</sup> January
-                  2022.
+                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
+                    email to
+                    <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
+                    30<sup>th</sup> January
+                    2022.
                 </p>
                 <p *ngIf="auth?.contact">
-                  Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-                  (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
+                    Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
+                    (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
                 </p>
-              </div>
+            </div>
         </div>
 
         <div class="section-container">
@@ -50,32 +53,70 @@
                     <div class="leftside-container">
                         <div class="field-container field-container-0">
                             <label class="label">Salutation/Title: <span class="fr">*</span></label>
-                            <input class="value-input" placeholder="Enter salutation / title" formControlName="title">
+                            <mat-form-field appearance="fill">
+                                <input formControlName="title" matInput placeholder="Enter salutation / title">
+                                <mat-error *ngIf="form.controls['title'].hasError('required')">
+                                    This field is required.
+                                </mat-error>
+                            </mat-form-field>
                         </div>
 
                         <div class="field-container field-container-0">
                             <label class="label">Full Name: <span class="fr">*</span></label>
-                            <input class="value-input" placeholder="Enter full name" formControlName="full_name">
+                            <mat-form-field appearance="fill">
+                                <input formControlName="full_name" matInput placeholder="Enter full name">
+                                <mat-error *ngIf="form.controls['full_name'].hasError('required')">
+                                    This field is required.
+                                </mat-error>
+                            </mat-form-field>
                         </div>
 
                         <div class="field-container field-container-0">
                             <label class="label">Position/Rank: <span class="fr">*</span></label>
-                            <input class="value-input" placeholder="Enter position / rank" formControlName="rank">
+                            <mat-form-field appearance="fill">
+                                <input formControlName="rank" matInput placeholder="Enter position / rank">
+                                <mat-error *ngIf="form.controls['rank'].hasError('required')">
+                                    This field is required.
+                                </mat-error>
+                            </mat-form-field>
                         </div>
 
                         <div class="field-container field-container-0">
                             <label class="label">Gender: <span class="fr">*</span></label>
-                            <mat-select class="c-select" formControlName="gender" [compareWith]="compareObjects">
-                                <mat-option *ngFor="let item of genderList;" [value]="item">
-                                    {{ item?.text }}
-                                </mat-option>
-                            </mat-select>
+                            <mat-form-field appearance="fill">
+                                <mat-select class="c-select" formControlName="gender" [compareWith]="compareObjects">
+                                    <mat-option *ngFor="let item of genderList;" [value]="item">
+                                        {{ item?.text }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="form.controls['gender'].hasError('required')">
+                                    This field is required.
+                                </mat-error>
+                            </mat-form-field>
                         </div>
 
                         <div class="field-container field-container-0">
                             <label class="label">Preferred Name on Identification Pass:</label>
-                            <input class="value-input" placeholder="Enter preferred name"
-                                formControlName="name_on_identification_pass">
+                            <mat-form-field appearance="fill">
+                                <input formControlName="name_on_identification_pass" matInput
+                                    placeholder="Enter preferred name">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="field-container field-container-0 dc">
+                            <label class="label subfield-title">Covid-19 Vaccination</label>
+                            <!-- <label class="subfield-subtitle">(All meals are provided is Halal Certified)</label> -->
+
+                            <div class="input-checkboxes-container">
+                                <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #covidV
+                                    formControlName="covid">
+                                    <mat-list-option class="no-padding" [selected]="item|checkedItem:covidSelected?.key"
+                                        [value]="item" checkboxPosition="before"
+                                        *ngFor="let item of covidList;let i=index">
+                                        {{item?.text}}
+                                    </mat-list-option>
+                                </mat-selection-list>
+                            </div>
                         </div>
 
                         <div class="field-container">
@@ -84,39 +125,65 @@
                             <div class="subfields-container">
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Organization: <span class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter organization"
-                                        formControlName="organization">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="organization" matInput placeholder="Enter organization">
+                                        <mat-error *ngIf="form.controls['organization'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Address of Organization: <span
                                             class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter address"
-                                        formControlName="organization_address">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="organization_address" matInput
+                                            placeholder="Enter address">
+                                        <mat-error *ngIf="form.controls['organization_address'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Telephone no: <span class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter telephone no"
-                                        formControlName="telephone_no">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="telephone_no" matInput placeholder="Enter telephone no">
+                                        <mat-error *ngIf="form.controls['telephone_no'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Mobile no: <span class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter mobile no"
-                                        formControlName="mobile_no">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="mobile_no" matInput placeholder="Enter mobile no">
+                                        <mat-error *ngIf="form.controls['mobile_no'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Fax no:</label>
-                                    <input class="subfield-value-input" placeholder="Enter fax no"
-                                        formControlName="fax_no">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="fax_no" matInput placeholder="Enter fax no">
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Email address: <span class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter email"
-                                        formControlName="email">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="email" matInput placeholder="Enter email">
+                                        <mat-error *ngIf="form.controls['email'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                        <mat-error
+                                            *ngIf="email.invalid && !form.controls['email'].hasError('required')">
+                                            This field is wrong email format.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
                             </div>
                         </div>
@@ -161,42 +228,70 @@
                             <div class="subfields-container">
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Passport No: <span class="fr">*</span></label>
-                                    <input class="subfield-value-input" placeholder="Enter passport no."
-                                        formControlName="passport_no">
+                                    <mat-form-field appearance="fill">
+                                        <input formControlName="passport_no" matInput placeholder="Enter passport no">
+                                        <mat-error *ngIf="form.controls['passport_no'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Place of Issue: <span class="fr">*</span></label>
-                                    <input class="autocomplete" type="text" [matAutocomplete]="autoCountry"
-                                        formControlName="passport_place_of_issue">
-                                    <mat-autocomplete #autoCountry="matAutocomplete" [displayWith]="displayItemCountry">
-                                        <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
-                                            {{state?.en_short_name }}
-                                        </mat-option>
-                                    </mat-autocomplete>
+                                    <mat-form-field appearance="fill">
+                                        <input class="autocomplete subfield-value-input" type="text"
+                                            [matAutocomplete]="autoCountry" matInput
+                                            formControlName="passport_place_of_issue">
+                                        <mat-autocomplete #autoCountry="matAutocomplete"
+                                            [displayWith]="displayItemCountry">
+                                            <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
+                                                {{state?.en_short_name }}
+                                            </mat-option>
+                                        </mat-autocomplete>
+                                        <mat-error class="error-message"
+                                            *ngIf="form.controls['passport_place_of_issue'].hasError('validKey')">
+                                            <div>Please item from list.</div>
+                                        </mat-error>
+                                        <mat-error
+                                            *ngIf="form.controls['passport_place_of_issue'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Date of Issue: <span class="fr">*</span></label>
-                                    <input class="input-date" type="text" (click)="adpicker1.open()"
-                                        formControlName="passport_date_of_issue" [matDatepicker]="adpicker1"
-                                        placeholder="Choose a date" />
-                                    <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
-                                    <mat-datepicker #adpicker1></mat-datepicker>
+                                    <mat-form-field appearance="fill">
+                                        <input class="input-date subfield-value-input" type="text" matInput
+                                            (click)="adpicker1.open()" formControlName="passport_date_of_issue"
+                                            [matDatepicker]="adpicker1" placeholder="Choose a date" />
+                                        <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
+                                        <mat-datepicker #adpicker1></mat-datepicker>
+                                        <mat-error *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Date of Expiry: <span class="fr">*</span></label>
-                                    <input class="input-date" type="text" (click)="adpicker2.open()"
-                                        formControlName="passport_date_of_expiry" [matDatepicker]="adpicker2"
-                                        placeholder="Choose a date" />
-                                    <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
-                                    <mat-datepicker #adpicker2></mat-datepicker>
+                                    <mat-form-field appearance="fill">
+                                        <input class="input-date subfield-value-input" type="text" matInput
+                                            (click)="adpicker2.open()" formControlName="passport_date_of_expiry"
+                                            [matDatepicker]="adpicker2" placeholder="Choose a date" />
+                                        <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
+                                        <mat-datepicker #adpicker2></mat-datepicker>
+                                        <mat-error *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
+                                            This field is required.
+                                        </mat-error>
+                                    </mat-form-field>
                                 </div>
 
                                 <div class="subfield-container subfield-container-0">
-                                    <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry date must be at least six months before this event starts.</label>
-                                  </div>
+                                    <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry
+                                        date must be at
+                                        least six months before this event starts.</label>
+                                </div>
 
                             </div>
                         </div>
@@ -233,9 +328,7 @@
                                         photo_camera
                                     </mat-icon>
                                 </div>
-
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -435,7 +528,7 @@
                     </div>
                 </div>
 
-                <div class="blocks-container">
+                <!-- <div class="blocks-container">
                     <div class="leftside-container" style="border-right: 0px;">
                         <div class="field-container">
                             <label class="label subfield-title">Hotel Accommodation</label>
@@ -683,15 +776,25 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
+
+            <p class="note-p">
+                By filling this form, I hereby present my consent to CNP to collect, process, and use my personal data
+                for the
+                purposes of processing my registration, and for the other uses in accordance with the existing Cambodian
+                laws,
+                and regulations.
+            </p>
         </div>
         <div class="form-action-submit">
             <div class="page-action-container">
                 <div class="note-submit" *ngIf="!ITEM">
                     <p>All red star (<span class="fr">*</span>) fields are required.</p>
-                  </div>
-                <button mat-button [disabled]="!form?.valid || store?.process" (click)="_save(form?.value)"
+                </div>
+                <button mat-button *ngIf="!ITEM" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
+                    Draft</button>
+                <button mat-button [disabled]="store?.process" (click)="_save(form?.value)"
                     class="smbtn">Submit</button>
             </div>
         </div>
