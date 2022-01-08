@@ -176,3 +176,20 @@ export interface IContact {
     country_members:any[];
     country_members_obj:any;
 }
+
+export interface IAccountPinCode {
+    key: string,
+    created_at: any;
+    created_by: string;
+    updated_by?: string;
+    updated_at?: any;
+    keyword: string[];
+    status: any;
+    date_key: number;
+    page_key: number;
+    //store info
+    pinCode: string;
+    member:any;
+
+    accountRef?:any;
+}

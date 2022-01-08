@@ -9,30 +9,9 @@
     <mat-dialog-content class="form-wrapper">
         <ng-container *ngIf="!success else verifyEmail;">
             <div class="form-group">
-                <mat-form-field class="member" appearance="outline">
-                    <mat-label>Countries / Institutions</mat-label>
-                    <input #inputRef  cdkFocusInitial matInputAutofocus type="text" placeholder="Select a countries or institutions" matInput
-                        formControlName="member" [matAutocomplete]="autoMember">
-                    <mat-autocomplete [displayWith]="displayFnName" #autoMember="matAutocomplete"
-                        class="country-code-item">
-                        <mat-option *ngFor="let item of filteredOptionsMember | async" [value]="item">
-                            <div class="rows">
-                                <span class="i-title">{{item?.name}}</span>
-                            </div>
-                        </mat-option>
-                    </mat-autocomplete>
-                    <mat-error class="error-message" *ngIf="form.controls['member'].hasError('validKey')">
-                        <div>Please item from list.</div>
-                    </mat-error>
-                    <mat-error *ngIf="form.controls['member'].hasError('required')">
-                        This field is required.
-                    </mat-error>
-                </mat-form-field>
-            </div>
-            <div class="form-group">
                 <mat-form-field appearance="outline">
                     <mat-label>Email</mat-label>
-                    <input  type="number" type="email"
+                    <input #inputRef  cdkFocusInitial matInputAutofocus type="email"
                         formControlName="email" required matInput placeholder="Email">
                     <mat-error *ngIf="form.controls['email'].hasError('email')">
                         Email have to invalid format

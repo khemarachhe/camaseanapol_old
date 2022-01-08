@@ -352,6 +352,24 @@ app-login {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  .mat-form-field-appearance-fill .mat-form-field-flex{
+    background-color: rgb(255 255 255 / 65%);
+  }
+  .mat-button{
+    background-color: $primary;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: $appFont;
+    border-radius: 100px;
+    min-width: 100px;
+  }
+  .mat-form-field{
+    width: 100%;
+    font-size: 19px;
+    font-weight: 500;
+    color: #fff;
+    margin-top: 16px;
+  }
   h4{
     font-family: $googleFontTitle !important;
     font-size: 32px !important;
@@ -401,5 +419,21 @@ app-login {
 
   .registration-form .app-header h4, .check-in-gate .app-header h4 {
     font-size: 26px;
+  }
+}
+
+.reset{
+  font-family: $appFont;
+  font-weight: 500;
+  font-size: 16px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  color: $primary;
+  cursor: pointer;
+  &:hover{
+    text-decoration: underline;
   }
 }

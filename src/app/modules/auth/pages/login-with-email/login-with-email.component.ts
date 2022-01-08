@@ -1,16 +1,11 @@
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
 import { AuthStore } from 'src/app/core';
 import { IUserGate } from 'src/app/core/interfaces/user';
 import { DataService } from 'src/app/core/services/data.service';
-import { sortBy } from 'src/app/core/services/mapping.service';
-import { BaseStore } from 'src/app/core/stores/base.store';
-import { MappingService } from 'src/app/services/mapping.service';
-
 
 @Component({
   selector: 'app-login-with-email',
@@ -23,8 +18,6 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
 
   form: FormGroup;
   success: boolean = false;
-  filteredOptionsMember: Observable<any[]>;
-  member: AbstractControl;
 
   constructor(
     public dialogRef: MatDialogRef<LoginWithEmailComponent>,
@@ -33,7 +26,6 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
     private auth: AuthStore,
     private snackBar: MatSnackBar,
     private router: Router,
-    private baseStore: BaseStore,
     public ds: DataService,
   ) { }
 
@@ -43,13 +35,7 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
     this.form = this.fb.group({
       email: [null, [Validators.required, Validators.email]],
       password: [null, [Validators.required, Validators.minLength(6)]],
-      member: [null, [Validators.required, MappingService.validSelected.bind(this)]]
     })
-    this.member = this.form.controls['member'];
-    let memberItems = await this.baseStore.fetchList(this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)))
-    memberItems = sortBy(memberItems, ["order", "name"])
-    this.filteredOptionsMember = MappingService.autoComplete(this.member, memberItems, 'name')
-
   }
 
   ngOnDestroy() {
@@ -61,7 +47,7 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
   async _onSave(f: any) {
     if (this.form.valid) {
       this.form.disable();
-      const { email, password, member } = f;
+      const { email, password } = f;
       const { isLogin } = this.data;
       if (isLogin) {
         this.auth.signInWithEmailAndPassword(email, password).then(user => {
@@ -71,7 +57,6 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
             updated_at: this.ds.serverTimestamp(),
             updated_by: uid,
             role: { key: 0, text: "Guest" },
-            member,
           }
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {
@@ -100,7 +85,6 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
             updated_at: this.ds.serverTimestamp(),
             updated_by: uid,
             role: { key: 0, text: "Guest" },
-            member,
           }
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {
