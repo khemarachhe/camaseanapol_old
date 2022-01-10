@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { AuthStore } from 'src/app/core';
+import { userTypeObj } from 'src/app/core/dummys/status';
 import { IUserGate } from 'src/app/core/interfaces/user';
 import { DataService } from 'src/app/core/services/data.service';
 
@@ -57,6 +58,7 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
             updated_at: this.ds.serverTimestamp(),
             updated_by: uid,
             role: uid === "vKMDSJcOSYdTg7IvCSniCEqc15H3" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
+            user_type: userTypeObj.countryNInstitute,
           }
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {

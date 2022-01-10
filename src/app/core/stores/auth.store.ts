@@ -10,6 +10,7 @@ import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
 import { IUserGate } from '../interfaces/user';
+import { userTypeObj } from '../dummys/status';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
@@ -121,6 +122,7 @@ export class AuthStore {
         gateName: null,
         gateNameKey: null,
         member: member || null,
+        user_type: userTypeObj.countryNInstitute
       }
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
         callback(true, null);

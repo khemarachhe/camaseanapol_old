@@ -7,3 +7,4 @@ export const Pages={
 
   CAM_KEY: "kyhpsIWcjz0kuYB3vCeA",
 }
+

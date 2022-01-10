@@ -134,6 +134,8 @@ export interface IUserGate {
     deviceName?: string;
     deviceNameKey?: string;
     emailVerified?:boolean;
+
+    user_type?:any;
 }
 
 
@@ -189,7 +191,8 @@ export interface IAccountPinCode {
     page_key: number;
     //store info
     pinCode: string;
-    member:any;
+    member?:any;
+    name?:any;
 
     accountRef?:any;
 }

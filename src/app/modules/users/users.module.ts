@@ -9,6 +9,8 @@ import { MemberComponent } from './member/member.component';
 import { MemberFormComponent } from './member/member-form/member-form.component';
 import { PinAccountComponent } from './pin-account/pin-account.component';
 import { PinAccountFormComponent } from './pin-account/pin-account-form/pin-account-form.component';
+import { KhmerPinAccountComponent } from './khmer-pin-account/khmer-pin-account.component';
+import { KhmerPinAccountFormComponent } from './khmer-pin-account/khmer-pin-account-form/khmer-pin-account-form.component';
 
 
 
@@ -20,7 +22,9 @@ import { PinAccountFormComponent } from './pin-account/pin-account-form/pin-acco
     MemberComponent,
     MemberFormComponent,
     PinAccountComponent,
-    PinAccountFormComponent
+    PinAccountFormComponent,
+    KhmerPinAccountComponent,
+    KhmerPinAccountFormComponent
   ],
   imports: [
     CommonModule,

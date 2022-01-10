@@ -1,4 +1,8 @@
 
+export const CONFIG={
+  IMG_SIZE: 10000,
+}
+
 export const COVID19 = [
   { key: 1, text: '1st Dose' },
   { key: 2, text: 'Full Vaccination' },
@@ -30,6 +34,11 @@ export const personType = [
 export const personTypeObj = {
   delegate: { key: 1, text: 'Delegate' },
   accompany: { key: 2, text: 'Accompany' },
+}
+
+export const userTypeObj = {
+  countryNInstitute: { key: 1, text: 'Country / Institute' },
+  secretariat: { key: 2, text: 'Secretariat' },
 }
 
 export const SHIRT_SIZE = [

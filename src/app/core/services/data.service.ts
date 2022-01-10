@@ -244,4 +244,8 @@ export class DataService {
   pinCodeRef(ref?: QueryFn) {
     return this.db.collection('account_pin_codes', ref)
   }
+
+  pinCodeKhmerRef(ref?: QueryFn) {
+    return this.db.collection('account_pin_codes_khmer', ref)
+  }
 }
