@@ -19,6 +19,9 @@
                     <mat-error *ngIf="form.controls['email'].hasError('required')">
                         This field is required.
                     </mat-error>
+                    <mat-error *ngIf="form.controls['email'].hasError('nameAvailable')">
+                        This email is already exist in other system. Please try anther!
+                    </mat-error>
                 </mat-form-field>
             </div>
             <div class="form-group">

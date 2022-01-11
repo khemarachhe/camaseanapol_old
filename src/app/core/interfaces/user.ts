@@ -136,6 +136,10 @@ export interface IUserGate {
     emailVerified?:boolean;
 
     user_type?:any;
+    pinCode?:any;
+    phoneNumber?:any;
+    email?:any;
+    is_email?:any;
 }
 
 

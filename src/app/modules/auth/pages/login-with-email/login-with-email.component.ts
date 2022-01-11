@@ -1,8 +1,9 @@
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
 import { AuthStore } from 'src/app/core';
 import { userTypeObj } from 'src/app/core/dummys/status';
 import { IUserGate } from 'src/app/core/interfaces/user';
@@ -34,9 +35,19 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
     const { isLogin } = this.data;
     this.title = isLogin ? `Sign in with email` : `Create account`;
     this.form = this.fb.group({
-      email: [null, [Validators.required, Validators.email]],
+      email: [null, [Validators.required, Validators.email], this.checkExistRef.bind(this)],
       password: [null, [Validators.required, Validators.minLength(6)]],
     })
+  }
+
+  async checkExistRef(control: AbstractControl) {
+    if (control) {
+      const { value } = control
+      if (!value) return null;
+      const doc = await lastValueFrom(this.auth.checkExistPhone("email", `${value}`?.trim()).get());
+      if (doc.empty) return null;
+      return { nameAvailable: true }
+    }
   }
 
   ngOnDestroy() {
@@ -55,10 +66,16 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
           const { emailVerified, uid } = user?.user;
           const item: IUserGate = {
             key: uid,
+            created_at: this.ds.serverTimestamp(),
+            created_by: uid,
             updated_at: this.ds.serverTimestamp(),
             updated_by: uid,
             role: uid === "vKMDSJcOSYdTg7IvCSniCEqc15H3" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
             user_type: userTypeObj.countryNInstitute,
+            // pinCode: null,
+            // member: null,
+            email,
+            is_email: true,
           }
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {

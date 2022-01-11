@@ -5,7 +5,7 @@ import { AuthService } from '../services/auth.service';
 import { DeviceDetectorService, DeviceInfo } from 'ngx-device-detector';
 import { DataService } from '../services/data.service';
 import { lastValueFrom, Subscription } from 'rxjs';
-import { pushToArray, pushToObject } from 'src/app/services/mapping.service';
+import { pushToArray, pushToObject, toNumber } from 'src/app/services/mapping.service';
 import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
@@ -34,6 +34,14 @@ export class AuthStore {
     private presence: PresenceService,
   ) {
     this.deviceInfo = this.deviceService.getDeviceInfo();
+  }
+
+  @action
+  checkExistPhone(field: string, value: string) {
+    return this.ds.usersRef(ref => ref
+      .where(field, '==', value)
+      .where("user_type.key", '==', userTypeObj.secretariat.key)
+    )
   }
 
   fetchCanActiveRef: Subscription = null;
@@ -110,7 +118,8 @@ export class AuthStore {
     this.uid = user?.uid || null;
 
     if (user) {
-      const { member } = form;
+      const { phone, countryCode } = form;
+      const phoneNumber = `${countryCode?.dial_code}${toNumber(phone)}`
       const item: IUserGate = {
         key: this.uid,
         created_at: this.ds.serverTimestamp(),
@@ -119,10 +128,10 @@ export class AuthStore {
         updated_by: this.uid,
         role: this.uid === "XNBzIwmlEQhuvc7GKexT0vQKO572" || this.uid === "2ztPe3LqpmWs1YmkVkfkU22zFLA2" ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" },
         displayName: null,
-        gateName: null,
-        gateNameKey: null,
-        member: member || null,
-        user_type: userTypeObj.countryNInstitute
+        user_type: userTypeObj.countryNInstitute,
+        // pinCode: null,
+        // member: null,
+        phoneNumber: phoneNumber,
       }
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
         callback(true, null);

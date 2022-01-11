@@ -7,7 +7,7 @@ import { MappingService, toNumber } from 'src/app/services/mapping.service';
 import { WindowService } from 'src/app/services/window.service';
 import firebase from 'firebase/compat/app';
 import { DataService } from 'src/app/core/services/data.service';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import { BaseStore } from 'src/app/core/stores/base.store';
 import { sortBy } from 'src/app/core/services/mapping.service';
 import { MatDialog } from '@angular/material/dialog';
@@ -42,7 +42,7 @@ export class LoginComponent implements OnInit {
 
   filteredOptionsCountry: Observable<any[]>;
   loading: boolean = true;
-  
+
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
@@ -51,13 +51,13 @@ export class LoginComponent implements OnInit {
     private changeRef: ChangeDetectorRef,
     public ds: DataService,
     private baseStore: BaseStore,
-    private router:Router,
+    private router: Router,
   ) { }
 
   async ngOnInit(): Promise<void> {
     this.form = this.fb.group({
       countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
-      phone: [null, [Validators.required]]
+      phone: [null, [Validators.required], this.checkExistRef.bind(this)],
     })
     this.countryCode = this.form.controls['countryCode'];
     this.member = this.form.controls['member'];
@@ -75,13 +75,24 @@ export class LoginComponent implements OnInit {
     this.form.enable()
   }
 
+  async checkExistRef(control: AbstractControl) {
+    if (control) {
+      const { value } = control
+      if (!value) return null;
+      const phoneNumber = `${this.countryCode?.value?.dial_code}${toNumber(value)}`
+      const doc = await lastValueFrom(this.auth.checkExistPhone("phoneNumber", `${phoneNumber}`?.trim()).get());
+      if (doc.empty) return null;
+      return { nameAvailable: true }
+    }
+  }
+
   async selectedMember(event) {
     const { value } = event.option
     if (value) {
       this.form.patchValue({
         countryCode: value?.country || null,
       })
-    }else{
+    } else {
       this.form.patchValue({
         countryCode: null,
       })
@@ -158,8 +169,8 @@ export class LoginComponent implements OnInit {
       const code = `${code1}`;
       this.windowRef.confirmationResult.confirm(code).then(p => {
         const { user } = p;
-        this.auth.loginWithUser(user, this.form.value, (res,error) => { 
-          if(res){
+        this.auth.loginWithUser(user, this.form.value, (res, error) => {
+          if (res) {
             this.router.navigate(['/'])
           }
         })
@@ -179,9 +190,9 @@ export class LoginComponent implements OnInit {
     })
   }
 
-  _onSignInWithEmail=(isLogin:boolean)=>{
+  _onSignInWithEmail = (isLogin: boolean) => {
     const dialogRef = this.dialog.open(LoginWithEmailComponent, {
-      data:{isLogin},
+      data: { isLogin },
       panelClass: 'cs-dialog-wrapper',
       width: '480px',
       height: '96vh',
@@ -191,9 +202,9 @@ export class LoginComponent implements OnInit {
     dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
   }
 
-  _onForgotPassword=()=>{
+  _onForgotPassword = () => {
     const dialogRef = this.dialog.open(ForgotPasswordFormComponent, {
-      data:null,
+      data: null,
       panelClass: 'cs-dialog-wrapper',
       width: '480px',
       height: '96vh',
