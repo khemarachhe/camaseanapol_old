@@ -12,6 +12,7 @@ import { AddMoreInformationComponent } from '../add-more-information/add-more-in
 import { AddCom1Component } from '../add-com1/add-com1.component';
 import { AddCom2Component } from '../add-com2/add-com2.component';
 import { AddCom3Component } from '../add-com3/add-com3.component';
+import { SwitchMemberComponent } from '../switch-member/switch-member.component';
 
 @Component({
   selector: 'app-home',
@@ -177,6 +178,20 @@ export class HomeComponent implements OnInit, OnDestroy {
   addCOM3(item?: any) {
     const dialogRef = this.dialog.open(AddCom3Component, {
       data: { item: item || null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '580px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+      autoFocus: false,
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+  }
+
+  switchMember() {
+    if (!this.isAdmin) return
+    const dialogRef = this.dialog.open(SwitchMemberComponent, {
+      data: null,
       panelClass: 'cs-dialog-wrapper',
       width: '580px',
       height: '96vh',

@@ -3,7 +3,7 @@ import { action, observable } from 'mobx';
 import { lastValueFrom, Subscription } from 'rxjs';
 import { IAccountPinCode } from '../interfaces/user';
 import { DataService } from '../services/data.service';
-import { pushToArray } from '../services/mapping.service';
+import { pushToArray, pushToObject } from '../services/mapping.service';
 
 @Injectable({
     providedIn: 'root'
@@ -30,11 +30,40 @@ export class PinCodeStore {
     }
 
     @action
+    fetchMemberCode = async () => {
+        const items = await lastValueFrom(this.ds.pinCodeRef(ref => ref.orderBy("member.order")).get());
+        return pushToArray(items)
+    }
+
+    @action
+    fetchMemberCodeItem = async (key) => {
+        const items = await lastValueFrom(this.ds.pinCodeRef(ref => ref.where("member.key", "==", key)).get());
+        return pushToArray(items)
+    }
+
+    @action
     save(item: IAccountPinCode, callback: (success: boolean, error: string) => void) {
         this.process = true;
         this.ds.pinCodeRef()
             .doc(item.key)
             .set(item, { merge: true })
+            .then(() => {
+                callback(true, null)
+            }).catch(error => {
+                callback(false, error)
+            }).finally(() => {
+                this.process = false;
+            })
+    }
+
+    @action
+    updateUserMember(item, uid, callback: (success: boolean, error: string) => void) {
+        this.process = true;
+        this.ds.usersRef()
+            .doc(uid)
+            .update({
+                ...item
+            })
             .then(() => {
                 callback(true, null)
             }).catch(error => {
