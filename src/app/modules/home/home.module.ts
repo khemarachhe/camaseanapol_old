@@ -14,6 +14,11 @@ import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
 import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component';
 import { SpouseOfDComponent } from './spouse-of-d/spouse-of-d.component';
 import { SpouseOfGComponent } from './spouse-of-g/spouse-of-g.component';
+import { AddMoreInformationComponent } from './add-more-information/add-more-information.component';
+import { AddCom1Component } from './add-com1/add-com1.component';
+import { AddCom2Component } from './add-com2/add-com2.component';
+import { AddCom3Component } from './add-com3/add-com3.component';
+import { HomeFilterMemberComponent } from './home-filter-member/home-filter-member.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +34,11 @@ import { SpouseOfGComponent } from './spouse-of-g/spouse-of-g.component';
     SpouseOfDhodComponent,
     SpouseOfDComponent,
     SpouseOfGComponent,
+    AddMoreInformationComponent,
+    AddCom1Component,
+    AddCom2Component,
+    AddCom3Component,
+    HomeFilterMemberComponent
   ],
   imports: [
     CommonModule,

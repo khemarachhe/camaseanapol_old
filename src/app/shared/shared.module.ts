@@ -32,8 +32,6 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { SecondPieChartComponent } from './layouts/statistic-layout/components/second-pie-chart/second-pie-chart.component';
 import { StatisticFilterMemberComponent } from '../modules/statistic/statistic-filter-member/statistic-filter-member.component';
 
-
-
 const modules = [
   CommonModule,
   RouterModule,

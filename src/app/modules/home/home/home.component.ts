@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationOptions } from 'ngx-lottie';
 import { AuthStore } from 'src/app/core';
 import { formTypeArray } from 'src/app/core/dummys/status';
@@ -8,6 +8,10 @@ import { SetupGateComponent } from '../setup-gate/setup-gate.component';
 import { AudiencesStore } from 'src/app/core/stores/audiences.store';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AddMoreInformationComponent } from '../add-more-information/add-more-information.component';
+import { AddCom1Component } from '../add-com1/add-com1.component';
+import { AddCom2Component } from '../add-com2/add-com2.component';
+import { AddCom3Component } from '../add-com3/add-com3.component';
 
 @Component({
   selector: 'app-home',
@@ -24,6 +28,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   mailText;
 
   form: FormGroup;
+  isAdmin = false
   constructor(
     public auth: AuthStore,
     private router: Router,
@@ -31,6 +36,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private fb: FormBuilder,
     private snackBar: MatSnackBar,
+    private route: ActivatedRoute,
+
   ) { }
 
   ngOnInit(): void {
@@ -38,8 +45,15 @@ export class HomeComponent implements OnInit, OnDestroy {
       pinCode: [null, [Validators.required]]
     })
     const { profile } = this.auth;
+    if (profile && profile.role && profile.role.key === -2) this.isAdmin = true
     this.mailText = `mailto:${this.auth?.contact?.email}`
-    this.adStore.fetchData(profile)
+
+    this.route.queryParams.subscribe(async queryParams => {
+      // this.ITEM = await this.store.fetchReport2(queryParams)
+      this.adStore.fetchData(profile, queryParams)
+
+    })
+    // this.adStore.fetchData(profile)
   }
 
   ngOnDestroy(): void {
@@ -51,10 +65,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       const { pinCode } = f;
       this.form.disable()
       await this.auth.verifyPinCode(pinCode).then(() => {
-        
+
       }).catch((error) => {
         alert(error)
-      }).finally(()=>{
+      }).finally(() => {
         this.form.enable();
       })
     }
@@ -132,6 +146,45 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   delete(item: any) {
     // this.adStore.delete(item)
+  }
+
+  addCOM1(item?: any) {
+    const dialogRef = this.dialog.open(AddCom1Component, {
+      data: { item: item || null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '580px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+      autoFocus: false,
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+  }
+
+  addCOM2(item?: any) {
+    const dialogRef = this.dialog.open(AddCom2Component, {
+      data: { item: item || null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '580px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+      autoFocus: false,
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+  }
+
+  addCOM3(item?: any) {
+    const dialogRef = this.dialog.open(AddCom3Component, {
+      data: { item: item || null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '580px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+      autoFocus: false,
+    });
+    dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
   }
 
 }

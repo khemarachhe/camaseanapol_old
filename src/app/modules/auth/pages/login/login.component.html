@@ -47,6 +47,9 @@
                             <mat-error *ngIf="form.controls['phone'].hasError('required')">
                                 This field is required.
                             </mat-error>
+                            <mat-error *ngIf="form.controls['phone'].hasError('nameAvailable')">
+                                This phone is already exist in other system. Please try anther!
+                            </mat-error>
                         </mat-form-field>
                     </div>
                     <button pButton type="submit" [disabled]="process" class="p-button-lg p-button-rounded"

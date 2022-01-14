@@ -194,6 +194,9 @@ export class DataService {
   displayName(item: any): string {
     return item ? item.name : item;
   }
+  displayText(item: any): string {
+    return item ? item.text : item;
+  }
 
   fireFieldValue() {
     return firebase.firestore.FieldValue;
@@ -216,6 +219,10 @@ export class DataService {
 
   designationRef(ref?: QueryFn) {
     return this.db.collection('designation', ref)
+  }
+
+  hotelRef(ref?: QueryFn) {
+    return this.db.collection('hotels', ref)
   }
 
   memberCountriesInstitutionsRef(ref?: QueryFn) {
@@ -244,4 +251,9 @@ export class DataService {
   pinCodeRef(ref?: QueryFn) {
     return this.db.collection('account_pin_codes', ref)
   }
+
+  pinCodeKhmerRef(ref?: QueryFn) {
+    return this.db.collection('account_pin_codes_khmer', ref)
+  }
+
 }

@@ -6,7 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { debounceTime, tap, switchMap, EMPTY, startWith } from 'rxjs';
 import { AuthService, AuthStore } from 'src/app/core';
-import { COVID19, formType, Genders, PHOTO_LIB, recordStatus, SHIRT_SIZE, YesNo } from 'src/app/core/dummys/status';
+import { CONFIG, COVID19, formType, Genders, PHOTO_LIB, recordStatus, SHIRT_SIZE, YesNo } from 'src/app/core/dummys/status';
 import { IHeadOfDelegationForm } from 'src/app/core/interfaces/user';
 import { ConvertService } from 'src/app/core/services/convert.service';
 import { DataService } from 'src/app/core/services/data.service';
@@ -225,6 +225,11 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
   onSelectedFile(event) {
     if (event && event.target.files.length > 0) {
       this.SELECTED_PHOTO = event.target.files[0];
+      if (this.SELECTED_PHOTO && this.SELECTED_PHOTO.size && ((this.SELECTED_PHOTO.size / 1024) > CONFIG.IMG_SIZE)) {
+        alert('Image size is too large. Please select image less than ' + (CONFIG.IMG_SIZE / 1000) + 'MB');
+        this.SELECTED_PHOTO = null
+        return;
+      }
       const reader = new FileReader();
       reader.readAsDataURL(event.target.files[0]);
       reader.onload = (event) => {
@@ -237,6 +242,11 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
   onSelectedFileCP(event) {
     if (event && event.target.files.length > 0) {
       this.SELECTED_PHOTO_CP = event.target.files[0];
+      if (this.SELECTED_PHOTO_CP && this.SELECTED_PHOTO_CP.size && ((this.SELECTED_PHOTO_CP.size / 1024) > CONFIG.IMG_SIZE)) {
+        alert('Image size is too large. Please select image less than ' + (CONFIG.IMG_SIZE / 1000) + 'MB');
+        this.SELECTED_PHOTO_CP = null
+        return;
+      }
       const reader = new FileReader();
       reader.readAsDataURL(event.target.files[0]);
       reader.onload = (event) => {

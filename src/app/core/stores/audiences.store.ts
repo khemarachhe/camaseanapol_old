@@ -62,34 +62,71 @@ export class AudiencesStore {
   }
 
   @action
-  fetchData(profile, callback?: (items: any[]) => void) {
+  fetchData(profile, queryParams, callback?: (items: any[]) => void) {
     this.loading = true;
-    const { role, key } = profile;
-    
-    this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
-    let ref = null
 
-    if (role.key === 0) {
-      ref = this.ds.audiencesDBRef(ref => ref
-        .where("status.key", "==", 1)
-        .where('create_by', '==', key)
-      )
+    const { memberKey } = queryParams;
+
+    if (memberKey) {
+
+      const { role, key } = profile;
+
+      this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
+      let ref = null
+
+      if (role.key === 0) {
+        ref = this.ds.audiencesDBRef(ref => ref
+          .where("status.key", "==", 1)
+          .where('member.key', '==', memberKey)
+        )
+      }
+
+      if (role.key === -2 || role.key > 0) {
+        ref = this.ds.audiencesDBRef(ref => ref
+          .where("status.key", "==", 1)
+          .where('member.key', '==', memberKey)
+          // .where('create_by', '==', key)
+        )
+      }
+
+      this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
+        this.data = sortBy(docs, ['form_type.key', "create_at"]);
+
+        this.empty = docs.length === 0;
+        this.loading = false;
+        callback && callback(this.data)
+      })
+
+
+    } else {
+
+      const { role, key } = profile;
+
+      this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
+      let ref = null
+
+      if (role.key === 0) {
+        ref = this.ds.audiencesDBRef(ref => ref
+          .where("status.key", "==", 1)
+          .where('create_by', '==', key)
+        )
+      }
+
+      if (role.key === -2 || role.key > 0) {
+        ref = this.ds.audiencesDBRef(ref => ref
+          .where("status.key", "==", 1)
+          // .where('create_by', '==', key)
+        )
+      }
+
+      this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
+        this.data = sortBy(docs, ['form_type.key', "create_at"]);
+
+        this.empty = docs.length === 0;
+        this.loading = false;
+        callback && callback(this.data)
+      })
     }
-
-    if (role.key === -2 || role.key > 0) {
-      ref = this.ds.audiencesDBRef(ref => ref
-        .where("status.key", "==", 1)
-        // .where('create_by', '==', key)
-      )
-    }
-
-    this.subscribeBaseData = ref.valueChanges().subscribe((docs) => {
-      this.data = sortBy(docs, ['form_type.key', "create_at"]);
-
-      this.empty = docs.length === 0;
-      this.loading = false;
-      callback && callback(this.data)
-    })
   }
 
   @action

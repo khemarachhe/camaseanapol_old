@@ -47,6 +47,17 @@ export class FormStore {
     })
   }
 
+  addMoreInformation(item: any, callback) {
+    this.process = true
+    this.ds.dbRef().collection("audiences").doc(item.key).update({ ...item }).then(() => {
+      this.process = false
+      callback(true, null)
+    }).catch(error => {
+      this.process = false
+      callback(false, error)
+    })
+  }
+
   addForm1(item: any, callback) {
     this.process = true
     this.ds.dbRef().collection("audiences").doc(item.key).set(item, { merge: true }).then(() => {
