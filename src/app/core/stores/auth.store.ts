@@ -10,7 +10,7 @@ import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
 import { IUserGate } from '../interfaces/user';
-import { userTypeObj } from '../dummys/status';
+import { phoneList, userTypeObj } from '../dummys/status';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
@@ -112,22 +112,7 @@ export class AuthStore {
     return this.ds.usersRef().doc(item.key).set(item, { merge: true })
   }
 
-  phoneList = [
-    '+85516555392',
-    '+85516805808',
-    '+855977240303',
-    '+85578299599',
-    '+85512321821',
-    '+85578985589',
-    '+85589880908',
-    '+85517997995',
-    '+85510889198',
-    '+855973842777',
-    '+85511324556',
-    '+85578546533',
-    '+85599855755',
 
-  ]
 
   @action
   async loginWithUser(user: any, form: any, callback: (status: boolean, error: string) => void) {
@@ -137,21 +122,42 @@ export class AuthStore {
     if (user) {
       const { phone, countryCode } = form;
       const phoneNumber = `${countryCode?.dial_code}${toNumber(phone)}`
+      const isAdmin = phoneList.includes(phoneNumber);
+      const roleData = phoneList.find(m => m === phoneNumber) ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" }
 
-      const roleData = this.phoneList.find(m => m === phoneNumber) ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" }
-      const item: IUserGate = {
-        key: this.uid,
-        created_at: this.ds.serverTimestamp(),
-        created_by: this.uid,
-        updated_at: this.ds.serverTimestamp(),
-        updated_by: this.uid,
-        role: roleData,
-        displayName: null,
-        user_type: userTypeObj.countryNInstitute,
-        // pinCode: null,
-        // member: null,
-        phoneNumber: phoneNumber,
+      let item: IUserGate = null
+      if (isAdmin) {
+
+        item = {
+          key: this.uid,
+          created_at: this.ds.serverTimestamp(),
+          created_by: this.uid,
+          updated_at: this.ds.serverTimestamp(),
+          updated_by: this.uid,
+          role: roleData,
+          displayName: null,
+          user_type: userTypeObj.countryNInstitute,
+          pinCode: null,
+          member: null,
+          phoneNumber: phoneNumber,
+        }
+      } else {
+
+        item = {
+          key: this.uid,
+          created_at: this.ds.serverTimestamp(),
+          created_by: this.uid,
+          updated_at: this.ds.serverTimestamp(),
+          updated_by: this.uid,
+          role: roleData,
+          displayName: null,
+          user_type: userTypeObj.countryNInstitute,
+          // pinCode: null,
+          // member: null,
+          phoneNumber: phoneNumber,
+        }
       }
+
       this.ds.usersRef().doc(this.uid).set(item, { merge: true }).then(() => {
         callback(true, null);
       }).catch((error) => {

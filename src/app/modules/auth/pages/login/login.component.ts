@@ -13,6 +13,7 @@ import { sortBy } from 'src/app/core/services/mapping.service';
 import { MatDialog } from '@angular/material/dialog';
 import { LoginWithEmailComponent } from '../login-with-email/login-with-email.component';
 import { ForgotPasswordFormComponent } from '../forgot-password-form/forgot-password-form.component';
+import { phoneList } from 'src/app/core/dummys/status';
 
 @Component({
   selector: 'app-login',
@@ -81,6 +82,8 @@ export class LoginComponent implements OnInit {
       const { value } = control
       if (!value) return null;
       const phoneNumber = `${this.countryCode?.value?.dial_code}${toNumber(value)}`
+      const isAdmin = phoneList.includes(phoneNumber);
+      if (isAdmin) return null;
       const doc = await lastValueFrom(this.auth.checkExistPhone("phoneNumber", `${phoneNumber}`?.trim()).get());
       if (doc.empty) return null;
       return { nameAvailable: true }

@@ -1,0 +1,39 @@
+<form [formGroup]="form" class="dialog-content-wrapper">
+    <div class="dialog-header">
+        <h2 mat-dialog-title>{{title}}</h2>
+        <div class="space1"></div>
+        <div mat-button mat-icon-button (click)="dialogRef.close()">
+            <mat-icon class="mat-18">clear</mat-icon>
+        </div>
+    </div>
+    <mat-dialog-content class="form-wrapper">
+
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Countries/Institutions</mat-label>
+                <input formControlName="member" [matAutocomplete]="autoUnit" matInput placeholder="Select member">
+                <mat-autocomplete [displayWith]="ds.displayMemberName" #autoUnit="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredOptionMember | async;let i=index" [value]="item">
+                        <div class="rows">
+                            <span class="flex1">{{item?.member?.name}}</span>
+                            <span>{{item?.pinCode}}</span>
+                        </div>
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['member'].hasError('required')">
+                    This field is required.
+                </mat-error>
+                <mat-error *ngIf="form.controls['member'].hasError('validKey')">
+                    Please select item from list.
+                </mat-error>
+            </mat-form-field>
+        </div>
+    </mat-dialog-content>
+    <mat-progress-bar mode="determinate" [value]="storage?.uploadPercent | async " *ngIf="storage?.startUpload">
+    </mat-progress-bar>
+    <mat-dialog-actions align="end">
+        <div class="flex1"></div>
+        <a mat-button mat-dialog-close class="cancel-btn">Cancel</a>
+        <button class="submit-btn" mat-button type="submit" (click)="_onSave(form.value)">Save</button>
+    </mat-dialog-actions>
+</form>

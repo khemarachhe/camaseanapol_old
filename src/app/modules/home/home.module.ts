@@ -19,6 +19,7 @@ import { AddCom1Component } from './add-com1/add-com1.component';
 import { AddCom2Component } from './add-com2/add-com2.component';
 import { AddCom3Component } from './add-com3/add-com3.component';
 import { HomeFilterMemberComponent } from './home-filter-member/home-filter-member.component';
+import { SwitchMemberComponent } from './switch-member/switch-member.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { HomeFilterMemberComponent } from './home-filter-member/home-filter-memb
     AddCom1Component,
     AddCom2Component,
     AddCom3Component,
-    HomeFilterMemberComponent
+    HomeFilterMemberComponent,
+    SwitchMemberComponent
   ],
   imports: [
     CommonModule,

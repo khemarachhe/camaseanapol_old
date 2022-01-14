@@ -194,6 +194,10 @@ export class DataService {
   displayName(item: any): string {
     return item ? item.name : item;
   }
+
+  displayMemberName(item: any): string {
+    return item && item.member ? item.member.name : item;
+  }
   displayText(item: any): string {
     return item ? item.text : item;
   }

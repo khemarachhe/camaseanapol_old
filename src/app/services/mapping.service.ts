@@ -28,14 +28,27 @@ export class MappingService {
     if (value.key || value.id || !data) {
       return data.filter(state => state?.key === value?.key);
     }
-    return data?.filter(state => {
-      if (field && state && (state[type]?.toLowerCase().indexOf(value?.toLowerCase()) > -1 || state[field]?.toLowerCase().indexOf(value?.toLowerCase()) > -1)) {
-        return state;
+
+    if (type === "member.name") {
+      switch (type) {
+
+        case "member.name":
+          return data.filter(state => state.member.name.toLowerCase().indexOf(value.toLowerCase()) > -1);
+        default:
+          return data.filter(state => state[type] && state[type].toLowerCase().indexOf(value.toLowerCase()) > -1);
       }
-      if (state && state[type]?.toLowerCase().indexOf(value?.toLowerCase()) > -1) {
-        return state
-      }
-    });
+    } else {
+
+      return data?.filter(state => {
+        if (field && state && (state[type]?.toLowerCase().indexOf(value?.toLowerCase()) > -1 || state[field]?.toLowerCase().indexOf(value?.toLowerCase()) > -1)) {
+          return state;
+        }
+        if (state && state[type]?.toLowerCase().indexOf(value?.toLowerCase()) > -1) {
+          return state
+        }
+      });
+    }
+
   }
 
   static orderBy(rows: Array<any>, field: string) {

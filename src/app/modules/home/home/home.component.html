@@ -64,7 +64,7 @@
 
       <div class="registration-form" *ngIf="auth?.profile?.pinCode else verifyPinCode;">
         <div class="app-header">
-          <h4>Registration Form - {{auth?.profile?.member?.name}}</h4>
+          <h4 style="cursor: pointer;" (click)="switchMember()">Registration Form - {{auth?.profile?.member?.name}}</h4>
           <p>
             This form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
             email to
