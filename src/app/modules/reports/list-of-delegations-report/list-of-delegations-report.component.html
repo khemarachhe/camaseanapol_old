@@ -11,8 +11,6 @@
         </div>
     </mat-menu>
 
-
-
     <div class="flex1"></div>
     <button mat-button class="options-dashboard primary" (click)="print()">
         <i class="material-icons">print</i>
@@ -59,7 +57,7 @@
                             <table class="tb-master-print">
                                 <thead class="table-header">
                                     <tr class="table-row">
-                                        <th class="table-col center" colspan="6">
+                                        <th class="table-col center" colspan="9">
                                             <strong>បញ្ជីឈ្មោះគណៈប្រតិភូ {{ITEM?.memberData?.name}}</strong>
                                         </th>
                                     </tr>
@@ -68,8 +66,11 @@
                                         <th class="table-col center" rowspan="2"> Name</th>
                                         <th class="table-col center" rowspan="2"> Designation</th>
                                         <th class="table-col center" rowspan="2"> Rank/Position </th>
-                                        <th class="table-col center" colspan="2" style="width: 100px;">
+                                        <th class="table-col center" colspan="2">
                                             Flight Schedule
+                                        </th>
+                                        <th class="table-col center" colspan="3">
+                                            Confirmation Information
                                         </th>
                                     </tr>
                                     <tr>
@@ -78,6 +79,15 @@
                                         </th>
                                         <th>
                                             Departure
+                                        </th>
+                                        <th>
+                                            Arrival confirmation
+                                        </th>
+                                        <th>
+                                            Arrival hotel
+                                        </th>
+                                        <th>
+                                            Information package
                                         </th>
                                     </tr>
 
@@ -101,14 +111,25 @@
                                             {{item?.arrival_date?.toDate() | date}}
                                             <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
                                                 {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
-                                            <span *ngIf="item?.arrival_date_flight_no">, {{item?.arrival_date_flight_no}}</span>
+                                            <span *ngIf="item?.arrival_date_flight_no">,
+                                                {{item?.arrival_date_flight_no}}</span>
                                         </td>
                                         <td class="table-col center">
                                             {{item?.departure_date?.toDate() | date}}
                                             <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
                                                 {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
-                                            <span *ngIf="item?.departure_date_flight_no">, {{item?.departure_date_flight_no}}</span>
+                                            <span *ngIf="item?.departure_date_flight_no">,
+                                                {{item?.departure_date_flight_no}}</span>
                                         </td>
+                                        <td class="table-col center">{{item?.confirmation_arrival?.text}}</td>
+                                        <td class="table-col center">
+                                            <span *ngIf="item?.confirmation_hotel?.name">
+                                                {{item?.confirmation_hotel?.name}},
+                                                {{item?.confirmation_hotel_room}}
+                                            </span>
+                                        </td>
+                                        <td class="table-col center">{{item?.information_package_collect_person}}</td>
+
                                     </tr>
                                 </tbody>
                             </table>

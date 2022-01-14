@@ -3,6 +3,11 @@ export const CONFIG={
   IMG_SIZE: 10000,
 }
 
+export const CON_ARRIVAL = [
+  { key: 1, text: 'YES' },
+  { key: 2, text: 'DELAY' },
+]
+
 export const COVID19 = [
   { key: 1, text: '1st Dose' },
   { key: 2, text: 'Full Vaccination' },

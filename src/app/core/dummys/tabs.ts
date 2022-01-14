@@ -54,5 +54,8 @@ export const Tabs = {
     accountPinCodesKhmer: [
         { path: '/apps/account-pin-codes-khmer', label: 'បញ្ជី' },
     ],
+    hotels: [
+        { path: '/apps/hotels', label: 'បញ្ជី' },
+    ],
 }
 

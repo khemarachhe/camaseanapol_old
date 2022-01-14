@@ -68,6 +68,7 @@ export class LoginComponent implements OnInit {
     })
 
     const countryItems = await this.auth.fetchCountryCode();
+    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
     this.form.patchValue({
       countryCode: countryItems?.find((m, index) => index === 0) || null,
     })

@@ -168,6 +168,11 @@ export class ReportStore {
             departure_date_flight_no: m.data().departure_date_flight_no,
             departure_date_airline: m.data().departure_date_airline,
 
+            confirmation_arrival: m.data().confirmation_arrival || null,
+            confirmation_hotel: m.data().confirmation_hotel || null,
+            confirmation_hotel_room: m.data().confirmation_hotel_room || null,
+            information_package_collect_person: m.data().information_package_collect_person || null,
+
         }));
         audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
 

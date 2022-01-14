@@ -798,6 +798,12 @@ mat-select{
   position: relative;
   z-index: 111;
   background: #0000;
+
+  &.home-filter{
+    padding: 0;
+    margin-top: 20px;
+    margin-left: 20px;
+  }
 }
 
 .options-dashboard.primary.mat-button {

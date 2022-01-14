@@ -20,9 +20,9 @@ import { ReportFilterPeriodComponent } from './report-filter-period/report-filte
     AllListOfDelegationsReportComponent,
     AllJoinOfDelegationsReportComponent,
     ReportFilterMemberComponent,
-    
+
     CountryListOfDelegationsReportComponent,
-          ReportFilterPeriodComponent
+    ReportFilterPeriodComponent,
   ],
   imports: [
     CommonModule,

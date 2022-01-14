@@ -11,6 +11,8 @@ import { PinAccountComponent } from './pin-account/pin-account.component';
 import { PinAccountFormComponent } from './pin-account/pin-account-form/pin-account-form.component';
 import { KhmerPinAccountComponent } from './khmer-pin-account/khmer-pin-account.component';
 import { KhmerPinAccountFormComponent } from './khmer-pin-account/khmer-pin-account-form/khmer-pin-account-form.component';
+import { HotelsComponent } from './hotels/hotels.component';
+import { HotelFormComponent } from './hotels/hotel-form/hotel-form.component';
 
 
 
@@ -24,7 +26,9 @@ import { KhmerPinAccountFormComponent } from './khmer-pin-account/khmer-pin-acco
     PinAccountComponent,
     PinAccountFormComponent,
     KhmerPinAccountComponent,
-    KhmerPinAccountFormComponent
+    KhmerPinAccountFormComponent,
+    HotelsComponent,
+    HotelFormComponent
   ],
   imports: [
     CommonModule,

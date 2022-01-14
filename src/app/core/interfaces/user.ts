@@ -189,12 +189,12 @@ export interface IAccountPinCode {
     created_by: string;
     updated_by?: string;
     updated_at?: any;
-    keyword: string[];
+    keyword?: string[];
     status: any;
     date_key: number;
     page_key: number;
     //store info
-    pinCode: string;
+    pinCode?: string;
     member?:any;
     name?:any;
 

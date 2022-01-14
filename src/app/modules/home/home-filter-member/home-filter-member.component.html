@@ -1,0 +1,24 @@
+<div class="filter-penal" [formGroup]="form">
+    <h4>ជ្រើសរើសប្រទេស ឬស្ថាប័នផ្សេងៗ</h4>
+    <div class="filter-box">
+        <button mat-button (click)="_onPress(true)" class="filter-panel-item">
+            មើលទាំងអស់
+        </button>
+    </div>
+    <div class="form-wrapper" style="padding: 0;">
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <input matInput type="text" formControlName="search" [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayItem">
+                    <mat-option *ngFor="let item of memberList | async" [value]="item">
+                        {{ item?.name}}
+                    </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <div class="price-footer">
+        <button mat-button (click)="_onPress(false)" class="btn-apply">បង្ហាញទិន្នន័យ</button>
+    </div>
+</div>

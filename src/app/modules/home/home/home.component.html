@@ -103,7 +103,8 @@
       <ng-template #verifyPinCode>
         <form [formGroup]="form" class="verify-email">
           <h4>Verify Code</h4>
-          <p>Please enter the code number provided by organizing committee of ASEANAPOL 40th, to confirm your legitimation.</p>
+          <p>Please enter the code number provided by organizing committee of ASEANAPOL 40th, to confirm your
+            legitimation.</p>
           <mat-form-field class="example-full-width" appearance="fill">
             <mat-label>Pin Code</mat-label>
             <input matInput placeholder="" formControlName="pinCode">
@@ -127,6 +128,24 @@
 
   <div class="app-home-listing-container"
     *ngIf="auth?.emailVerified && auth?.profile?.pinCode  && adStore?.data?.length>0">
+
+    <div *ngIf="isAdmin" class="app-container-nav has-border-bottom home-filter" style="min-width: unset;">
+      <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+        aria-label="Example icon-button with a menu">
+        <span>ជ្រើសរើសប្រទេស ឬស្ថាប័នផ្សេងៗ</span>
+        <i class="material-icons">arrow_drop_down</i>
+      </button>
+      <mat-menu #menuInspection="matMenu">
+        <div class="options-lags" (click)="$event.stopPropagation();">
+          <app-home-filter-member>
+          </app-home-filter-member>
+        </div>
+      </mat-menu>
+
+      <div class="flex1"></div>
+
+    </div>
+
     <div class="app-home-listing home-gcnp">
       <table class="home-listing-table">
         <tr>
@@ -136,10 +155,11 @@
           <th>
             Name
           </th>
+          <th></th>
         </tr>
-        <tr *ngFor="let item of adStore?.data; let i = index" (click)="create(item)">
+        <tr *ngFor="let item of adStore?.data; let i = index">
           <td style="width: 90px;">{{i+1}}</td>
-          <td>
+          <td (click)="create(item)">
             <div class="member-prof">
               <app-swot-image [file]="item?.photo" size="200"></app-swot-image>
               <div class="prof-txt">
@@ -151,7 +171,29 @@
                     <span *ngIf="last">{{d?.name}}</span>
                   </ng-container>
                 </span>
+                <span>{{item?.member?.name}}</span>
               </div>
+            </div>
+          </td>
+          <td style="width: 64px;">
+            <div class="card-list-action" *ngIf="isAdmin">
+              <button mat-icon-button [matMenuTriggerFor]="menu">
+                <i class="material-icons">more_vert</i>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="addCOM1(item)">
+                  <mat-icon>flight_land</mat-icon>
+                  <span>Arrival confirmation</span>
+                </button>
+                <button mat-menu-item (click)="addCOM2(item)">
+                  <mat-icon>key</mat-icon>
+                  <span>Arrival hotel</span>
+                </button>
+                <button mat-menu-item (click)="addCOM3(item)">
+                  <mat-icon>backpack</mat-icon>
+                  <span>Information package</span>
+                </button>
+              </mat-menu>
             </div>
           </td>
         </tr>
@@ -181,6 +223,10 @@
           <p>
             <span class="label">Rank/Position:</span>
             <span class="value">{{item?.rank}}</span>
+          </p>
+          <p>
+            <span class="label">Countries/Institutes:</span>
+            <span class="value">{{item?.member?.name}}</span>
           </p>
           <!-- <p>
             <span class="label">Arrival:</span>
