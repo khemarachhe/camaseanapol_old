@@ -179,6 +179,7 @@ export class LoginComponent implements OnInit {
           }
         })
       }).catch(err => {
+        this.process = false;
         this.errorMessage = err;
       });
     }
