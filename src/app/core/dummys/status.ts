@@ -20,6 +20,18 @@ export const phoneList = [
 
 ]
 
+export const emailList = [
+  'borenyou2959@gmail.com',
+  'hutsamnang@gmail.com',
+  'ounnith189@gmail.com',
+  'leakhenanoun0601@gmail.com',
+  'piseykhan@gmail.com',
+  'limkanchanasmile@gmail.com',
+  'raingsey.stp@gmail.com',
+  'khemarachhe@gmail.com',
+  'camaseanapol40@gmail.com',
+]
+
 export const CON_ARRIVAL = [
   { key: 1, text: 'YES' },
   { key: 2, text: 'DELAY' },

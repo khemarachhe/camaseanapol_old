@@ -108,11 +108,11 @@ export class LoginComponent implements OnInit {
     this.windowRef.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
       'size': 'invisible',
     });
-    if (this.isSendCode) {
-      this.code1?.nativeElement.focus()
-    } else {
-      this.phone.nativeElement.focus()
-    }
+    // if (this.isSendCode) {
+    //   this.code1?.nativeElement.focus()
+    // } else {
+    //   this.phone.nativeElement.focus()
+    // }
   }
   ngAfterViewChecked() {
     this.changeRef.detectChanges();
