@@ -16,11 +16,12 @@
                 <p class="location">Phnom Penh, Cambodia</p>
             </div>
 
-           
+
             <div class="ms-error" *ngIf="errorMessage">{{errorMessage}}</div>
-            <form [formGroup]="form" *ngIf="!isSendCode else formOTP;">
+            <form [formGroup]="form">
+                <!-- <form [formGroup]="form" *ngIf="!isSendCode else formOTP;"> -->
                 <div class="p-fluid">
-                    <div class="phone-auth">
+                    <!-- <div class="phone-auth">
                         <mat-form-field class="country-code" appearance="fill">
                             <mat-label>Country Code</mat-label>
                             <input type="text" placeholder="Country Code" aria-label="Number" matInput
@@ -58,7 +59,7 @@
                             <p-progressSpinner [style]="{width: '30px', height: '30px'}" styleClass="custom-btn-spinner"
                                 strokeWidth="4" animationDuration=".5s"></p-progressSpinner>
                         </div>
-                    </button>
+                    </button> -->
                     <button class="social-btn" type="button" (click)="_onSignInWithEmail(true)">
                         <span>Sign in with Email</span>
                     </button>
@@ -68,7 +69,7 @@
                     <a class="link" (click)="_onForgotPassword()">Forgot password?</a>
                 </div>
             </form>
-            <ng-template #formOTP>
+            <!-- <ng-template #formOTP>
                 <div class="p-fluid">
                     <form [formGroup]="formCode" style="width: 100%;">
                         <div class="rows txt-code">
@@ -91,7 +92,7 @@
                     </form>
                     <div style="height: 40px;"></div>
                 </div>
-            </ng-template>
+            </ng-template> -->
 
         </div>
     </div>
