@@ -486,6 +486,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
         golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
         golf_handicap,
 
+        isSubmitted: true,
       };
 
       if (this.SELECTED_PHOTO) {
@@ -596,6 +597,8 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
       golf_play: golf_play && golf_play.length > 0 ? golf_play[0] : null,
       golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
       golf_handicap,
+
+      isSubmitted: false,
 
     };
 

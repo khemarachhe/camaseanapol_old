@@ -105,7 +105,7 @@ export class AudiencesStore {
       this.subscribeBaseData && this.subscribeBaseData.unsubscribe()
       let ref = null
 
-      if (role.key === 0) {
+      if (role?.key === 0) {
         ref = this.ds.audiencesDBRef(ref => ref
           .where("status.key", "==", 1)
           .where('create_by', '==', key)

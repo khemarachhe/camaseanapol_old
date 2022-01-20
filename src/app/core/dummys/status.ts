@@ -53,6 +53,8 @@ export const MEMBER_TYPE = [
   { key: 1, text: 'Member Countries' },
   { key: 2, text: 'Dialogue Partners' },
   { key: 3, text: 'Observer' },
+  { key: 4, text: 'Guest Abroad' },
+  { key: 5, text: 'Guest Local' },
 ]
 
 export const YesNo = [
@@ -117,6 +119,10 @@ export const formType = {
   form35: { key: 3.5, text: 'Spouse of Delegates' },
   form4: { key: 4, text: 'GOLFER' },
   form45: { key: 4.5, text: 'Spouse of GOLFER' },
+  form5: { key: 5, text: 'Guest Abroad' },
+  form55: { key: 5.5, text: 'Spouse of Guest Abroad' },
+  form6: { key: 6, text: 'Guest Local' },
+  form65: { key: 6.5, text: 'Spouse of Guest Local' },
 }
 
 export const formTypeArray = [
@@ -124,6 +130,11 @@ export const formTypeArray = [
   { key: 2, text: 'Deputy Head of Delegation / Spouse (DHOD)', link: '/deputy-head-of-delegation', icon: 'add_circle' },
   { key: 3, text: 'Delegates / Accompany', link: '/delegates', icon: 'add_circle' },
   { key: 4, text: 'GOLFER', link: '/golfer', icon: 'add_circle' },
+]
+
+export const formTypeArrayGuest = [
+  { key: 5, text: 'Guest Abroad', link: '/guest-abroad', icon: 'add_circle' },
+  { key: 6, text: 'Guest Local', link: '/guest-local', icon: 'add_circle' },
 ]
 
 export const paymentType = {

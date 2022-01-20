@@ -44,6 +44,10 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
     if (control) {
       const { value } = control
       if (!value) return null;
+      const email = `${value}`
+      const isAdmin = emailList.includes(email);
+      if (isAdmin) return null;
+
       const doc = await lastValueFrom(this.auth.checkExistPhone("email", `${value}`?.trim()).get());
       if (doc.empty) return null;
       return { nameAvailable: true }
@@ -68,19 +72,37 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
           const isAdmin = emailList.includes(email);
           const roleData = emailList.find(m => m === email) ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" }
 
-          const item: IUserGate = {
-            key: uid,
-            created_at: this.ds.serverTimestamp(),
-            created_by: uid,
-            updated_at: this.ds.serverTimestamp(),
-            updated_by: uid,
-            role: roleData,
-            user_type: userTypeObj.countryNInstitute,
-            // pinCode: null,
-            // member: null,
-            email,
-            is_email: true,
+          let item: IUserGate = null
+          if (isAdmin) {
+            item = {
+              key: uid,
+              created_at: this.ds.serverTimestamp(),
+              created_by: uid,
+              updated_at: this.ds.serverTimestamp(),
+              updated_by: uid,
+              role: roleData,
+              user_type: userTypeObj.countryNInstitute,
+              pinCode: null,
+              member: null,
+              email,
+              is_email: true,
+            }
+          } else {
+            item = {
+              key: uid,
+              created_at: this.ds.serverTimestamp(),
+              created_by: uid,
+              updated_at: this.ds.serverTimestamp(),
+              updated_by: uid,
+              role: roleData,
+              user_type: userTypeObj.countryNInstitute,
+              // pinCode: null,
+              // member: null,
+              email,
+              is_email: true,
+            }
           }
+
           this.auth.createAccountProfile(item).then(() => {
             if (!emailVerified) {
               user.user.sendEmailVerification().then(() => {

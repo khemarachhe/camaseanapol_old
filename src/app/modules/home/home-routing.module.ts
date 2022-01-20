@@ -11,6 +11,10 @@ import { SpouseOfDhodComponent } from './spouse-of-dhod/spouse-of-dhod.component
 import { SpouseOfHodComponent } from './spouse-of-hod/spouse-of-hod.component';
 import { SpouseOfDComponent } from './spouse-of-d/spouse-of-d.component';
 import { SpouseOfGComponent } from './spouse-of-g/spouse-of-g.component';
+import { GuestAbroadComponent } from './guest-abroad/guest-abroad.component';
+import { GuestLocalComponent } from './guest-local/guest-local.component';
+import { SpouseOfGaComponent } from './spouse-of-ga/spouse-of-ga.component';
+import { SpouseOfGlComponent } from './spouse-of-gl/spouse-of-gl.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -22,6 +26,13 @@ const routes: Routes = [
   { path: 'delegates/:id/spouse/:sid/:bid', component: SpouseOfDComponent },
   { path: 'golfer/:id', component: GolferFormComponent },
   { path: 'golfer/:id/spouse/:sid/:bid', component: SpouseOfGComponent },
+
+  { path: 'guest-abroad/:id', component: GuestAbroadComponent },
+  { path: 'guest-abroad/:id/spouse/:sid/:bid', component: SpouseOfGaComponent },
+
+  { path: 'guest-local/:id', component: GuestLocalComponent },
+  { path: 'guest-local/:id/spouse/:sid/:bid', component: SpouseOfGlComponent },
+
 
   { path: 'check-in', component: CheckInComponent },
   { path: 'audiences', component: AudienceCardComponent },

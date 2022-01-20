@@ -811,6 +811,7 @@ export class GolferFormComponent implements OnInit {
         hotel_room_price_usd3: hotel_room_price_usd3 || null,
         hotel_room_price_riel3: hotel_room_price_riel3 || null,
 
+        isSubmitted: true,
       };
 
       if (this.SELECTED_PHOTO) {
@@ -972,6 +973,7 @@ export class GolferFormComponent implements OnInit {
       hotel_room_price_usd3: hotel_room_price_usd3 || null,
       hotel_room_price_riel3: hotel_room_price_riel3 || null,
 
+      isSubmitted: false,
     };
 
     if (this.SELECTED_PHOTO) {

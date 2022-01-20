@@ -86,7 +86,7 @@ export class AuthStore {
     if (this.uid) {
       this.fetchUserEnvRef = this.ds.usersRef().doc(this.uid).valueChanges().subscribe(async doc => {
         this.profile = doc;
-        if (this.profile && this.profile.role && this.profile.role.key === 0 && this.profile.member) {
+        if (this.profile && this.profile.role && (this.profile.role.key === 0 || this.profile.role.key === -2) && this.profile.member) {
           const { member } = this.profile;
           const contactDoc = await this.ds.contactsRef(ref => ref.where("country_members", "array-contains", member.key)).get().toPromise()
           const contactData = pushToArray(contactDoc)

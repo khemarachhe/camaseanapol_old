@@ -171,7 +171,8 @@
                     <span *ngIf="last">{{d?.name}}</span>
                   </ng-container>
                 </span>
-                <span>{{item?.member?.name}}</span>
+                <span
+                  *ngIf="item?.form_type?.key !== 5 && item?.form_type?.key !== 5.5 && item?.form_type?.key !== 6 && item?.form_type?.key !== 6.5">{{item?.member?.name}}</span>
               </div>
             </div>
           </td>
@@ -224,7 +225,8 @@
             <span class="label">Rank/Position:</span>
             <span class="value">{{item?.rank}}</span>
           </p>
-          <p>
+          <p
+            *ngIf="item?.form_type?.key !== 5 && item?.form_type?.key !== 5.5 && item?.form_type?.key !== 6 && item?.form_type?.key !== 6.5">
             <span class="label">Countries/Institutes:</span>
             <span class="value">{{item?.member?.name}}</span>
           </p>
