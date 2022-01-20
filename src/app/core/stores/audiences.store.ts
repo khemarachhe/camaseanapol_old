@@ -66,7 +66,6 @@ export class AudiencesStore {
     this.loading = true;
 
     const { memberKey } = queryParams;
-
     if (memberKey) {
 
       const { role, key } = profile;

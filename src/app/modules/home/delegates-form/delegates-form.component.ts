@@ -119,6 +119,8 @@ export class DelegatesFormComponent implements OnInit {
   isBorne1 = false
   mailText;
 
+  isNotMemberCountry = false
+
   constructor(
     private printService: PrintService,
     public auth: AuthStore,
@@ -136,6 +138,12 @@ export class DelegatesFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
+
+    const { profile } = this.auth
+    const { member } = profile
+    if (member && member.type && member.type.key === 2 || member.type.key === 3) {
+      this.isNotMemberCountry = true
+    }
 
     this.mailText = `mailto:${this.auth?.contact?.email}`
     this.route.params.forEach(async params => {
@@ -692,7 +700,7 @@ export class DelegatesFormComponent implements OnInit {
       return
     }
 
-    if (this.SELECTED_DESIGNATION?.length === 0) {
+    if (this.SELECTED_DESIGNATION?.length === 0 && !this.isNotMemberCountry) {
       alert("Designation is required")
       return
     }

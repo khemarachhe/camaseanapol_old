@@ -67,10 +67,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   getFormRegister(type) {
     switch (type.key) {
       case 2:
-        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 2)
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
         break;
       case 3:
-        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 2)
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
         break;
       case 4:
         this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 5)
