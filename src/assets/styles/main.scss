@@ -328,7 +328,7 @@
         .clothes-info-container-0 {
           display: flex;
           margin-top: 20px;
-
+          page-break-inside: auto;
           .clothes-container {
             width: 40%;
             padding-right: 20px;
@@ -537,6 +537,25 @@
       }
     }
   }
+
+  .section-content-table{
+    border: none;
+    margin: 0;
+    width: 100%;
+    padding: 0;
+    tr td{
+      border-top: 1px solid black;
+      border-bottom: 1px solid black;
+      // border: 1px solid $black;
+      margin: 0;
+      padding: 0;
+    }
+
+    .blocks-container .leftside-container .field-container{
+      border: none;
+    }
+  }
+  
 }
 
 @media print {
@@ -833,6 +852,7 @@
       }
     }
   }
+  
 }
 
 @media screen and (max-width: 850px) {

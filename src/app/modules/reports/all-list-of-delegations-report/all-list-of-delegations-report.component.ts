@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ReportStore } from 'src/app/core/stores/report.store';
 import { PrintService } from 'src/app/services/print.service';
+import { PrintClothesComponent } from './components/print-clothes/print-clothes.component';
 
 @Component({
   selector: 'app-all-list-of-delegations-report',
@@ -13,6 +15,7 @@ export class AllListOfDelegationsReportComponent implements OnInit {
   constructor(
     private ps:PrintService,
     private store: ReportStore,
+    private dialog:MatDialog,
   ) { }
 
   async ngOnInit(): Promise<void> {
@@ -23,4 +26,15 @@ export class AllListOfDelegationsReportComponent implements OnInit {
     this.ps.print('#print', 'a4l');
   }
 
+  printClothes(item) {
+    const dialogRef = this.dialog.open(PrintClothesComponent, {
+      data: { item: item || null },
+      panelClass: 'cs-dialog-wrapper',
+      width: '1500px',
+      height: '96vh',
+      disableClose: true,
+      role: 'dialog',
+    });
+    dialogRef.updatePosition({ top: '16px', right: '150px', bottom: '16px' });
+  }
 }

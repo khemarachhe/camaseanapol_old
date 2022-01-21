@@ -345,6 +345,19 @@
       0 1px 3px 1px rgb(60 64 67 / 15%);
   }
 }
+.btn-close1 {
+  
+  z-index: 3;
+  top: 10px;
+  right: 15px;
+  padding-left: 25px;
+
+  .mat-icon-button {
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%),
+      0 1px 3px 1px rgb(60 64 67 / 15%);
+  }
+}
 
 .btn-close-profile {
   position: absolute;
@@ -804,6 +817,7 @@ mat-select{
     margin-top: 20px;
     margin-left: 20px;
   }
+ 
 }
 
 .options-dashboard.primary.mat-button {

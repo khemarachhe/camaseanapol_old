@@ -70,7 +70,7 @@
                                     <tr
                                         *ngFor="let item of ITEM?.audiencesData | filterArrayByMember : group?.key;let i=index">
                                         <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
-                                        <td class="table-col">{{item?.full_name}}</td>
+                                        <td class="table-col" (click)="printClothes(item)" style="cursor: pointer;" >{{item?.full_name}}</td>
                                         <td class="table-col ">
                                             <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
                                             <span

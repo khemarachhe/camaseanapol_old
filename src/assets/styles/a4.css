@@ -4,15 +4,34 @@
     print-color-adjust: exact;
     color-adjust: exact;
   }
+ 
+}
+
+@media print {
   html, body {
     height: 100%;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden;
   }
   @page {
     size: A4;
+    margin: 1.5cm;
+    margin-bottom: 1.5cm;
+    margin-top: 1.5cm;
+  }
+  .report-wrapper{
+    padding: 0;
     margin: 0;
-    padding: 10px;
+  }
+  .page-container, .form-page-container{
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .section-container .section-content .blocks-container .leftside-container .field-container{
+    padding: 0;
   }
 }

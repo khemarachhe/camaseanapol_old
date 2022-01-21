@@ -1,0 +1,287 @@
+<div class="wrapper-print-clothes">
+    <div class="app-container-nav has-border-bottom" style="min-width: unset;">
+        <div class="btn-close1">
+            <button mat-icon-button (click)="closed()">
+                <mat-icon class="mat-18">close</mat-icon>
+            </button>
+        </div>
+        <div class="flex1"></div>
+        <button mat-button class="options-dashboard primary" (click)="print()">
+            <i class="material-icons">print</i>
+            <span>បោះពុម្ព</span>
+        </button>
+    </div>
+
+    <div class="report-wrapper" id="printD">
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <form [formGroup]="form" class="page-wrapper" style=""
+                                (keydown.enter)="$event.preventDefault()"
+                                (keydown.shift.enter)="$event.preventDefault()">
+
+                                <div class="page-container form-page-container">
+
+                                    <div class="section-container" style="padding: 0;">
+                                        <h1 class="section-title"> {{ITEM?.form_type.text}} : ( {{ITEM?.full_name}} )
+                                        </h1>
+
+
+                                        <table class="section-content section-content-table">
+                                            <tr>
+                                                <td>
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container" style="border-bottom: 0px;">
+                                                                <label class="label subfield-title">Souvenir Shirt
+                                                                    MEASUREMENTS (for HODS)</label>
+
+                                                                <div class="clothes-info-container-0">
+                                                                    <div class="clothes-container">
+                                                                        <img src="./assets/images/shirt-size-1.jpg">
+                                                                    </div>
+
+                                                                    <div class="info-container">
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(a) Collar Size:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_a">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one side of the button hole
+                                                                                to the other size of button</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(b) Cuff Size:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_b">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one side to the other side
+                                                                                of cuff base</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(c) Sleeve Length:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_c">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from shirt shoulder seam to the
+                                                                                end of the shirt cuff</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(d) Front Accross:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_d">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one side seam to another
+                                                                                side seam and bottom of shirt
+                                                                                sleeve armpit</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(e) Across Chest:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_e">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one side of the button hole
+                                                                                to the other size under the
+                                                                                armpit of shirt widest part
+                                                                            </p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(f) Stomach:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_f">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from the end of waistline from
+                                                                                one side to the other side</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(g) Hip:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_g">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure at the biggest part of your shirt
+                                                                            </p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(h) Shirt Length:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_h">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from the top to the bottom of
+                                                                                shirt</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(i) Shoulder:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_i">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one seam to other seam of
+                                                                                the shoulder of your shirt</p>
+                                                                        </div>
+
+                                                                        <div class="detail-container">
+                                                                            <div class="label-value-container">
+                                                                                <h4>(j) Back Across:</h4>
+                                                                                <input class="input-dotted"
+                                                                                    formControlName="size_j">
+                                                                                <h4>cm</h4>
+                                                                            </div>
+                                                                            <p>Measure from one side seam to another
+                                                                                side seam between the middle of
+                                                                                vertical line connecting
+                                                                                top and bottom of sleeve armpit</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container">
+                                                                <label class="label subfield-title">Golf
+                                                                    Participation</label>
+                                                                <label class="subfield-subtitle">(Please indicate if you
+                                                                    would be playing golf)</label>
+    
+                                                                <div class="input-checkboxes-container">
+    
+                                                                    <mat-selection-list [compareWith]="compareObjects"
+                                                                        class="mat-option-case" #playGolf
+                                                                        formControlName="golf_play">
+                                                                        <mat-list-option class="no-padding"
+                                                                            [selected]="item|checkedItem:yesNoSelected?.key"
+                                                                            [value]="item" checkboxPosition="before"
+                                                                            *ngFor="let item of yesNoList;let i=index">
+                                                                            {{item?.text}}
+                                                                        </mat-list-option>
+                                                                    </mat-selection-list>
+    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            
+
+
+                                        </table>
+                                        <div style="page-break-after: always;"></div>
+                                        <table  class="section-content section-content-table" >
+                                            <tr>
+                                                <td >
+                                                 <div class="blocks-container"  style="page-break-before: always;">
+                                                     <div class="leftside-container" style="border-right: 0px;">
+                                                         <div class="field-container">
+                                                             <label class="label subfield-title">Golf Shirt Size</label>
+ 
+                                                             <div class="clothes-info-container-1">
+                                                                 <img src="./assets/images/shirt-size-0.jpg">
+                                                             </div>
+ 
+                                                             <div class="input-checkboxes-container">
+ 
+                                                                 <mat-selection-list [compareWith]="compareObjects"
+                                                                     class="mat-option-case" #shirtSize
+                                                                     formControlName="golf_shirt_size">
+                                                                     <mat-list-option class="no-padding"
+                                                                         [selected]="item|checkedItem:shirtSizeSelected?.key"
+                                                                         [value]="item" checkboxPosition="before"
+                                                                         *ngFor="let item of shirtSizeList;let i=index">
+                                                                         {{item?.text}}
+                                                                     </mat-list-option>
+                                                                 </mat-selection-list>
+ 
+                                                             </div>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                                </td>
+                                             </tr>
+ 
+                                             <tr>
+                                                <td>
+                                                 <div class="blocks-container">
+                                                     <div class="leftside-container" style="border-right: 0px;">
+                                                         <div class="field-container">
+                                                             <label class="label subfield-title">Golf Handicap</label>
+ 
+                                                             <div
+                                                                 class="label-input-container label-input-container-top">
+                                                                 <input class="input-dotted"
+                                                                     placeholder="Enter description"
+                                                                     style="margin-left: 0px;"
+                                                                     formControlName="golf_handicap">
+                                                             </div>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                                </td>
+                                             </tr>
+                                        </table>
+
+                                        <p class="note-p">
+                                            By filling this form, I hereby present my consent to CNP to collect,
+                                            process, and use my personal
+                                            data for the
+                                            purposes of processing my registration, and for the other uses in accordance
+                                            with the existing
+                                            Cambodian laws,
+                                            and regulations.
+                                        </p>
+
+                                    </div>
+
+
+                                </div>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+
+
+            <tfoot>
+                <tr>
+                    <td>
+                        <div class="page-footer-space"></div>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+</div>
