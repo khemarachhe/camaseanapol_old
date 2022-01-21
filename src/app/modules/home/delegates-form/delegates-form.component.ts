@@ -122,7 +122,6 @@ export class DelegatesFormComponent implements OnInit {
   isNotMemberCountry = false
 
   constructor(
-    private printService: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -133,8 +132,13 @@ export class DelegatesFormComponent implements OnInit {
     private baseStore: BaseStore,
     private autoStore: AutoCompleteStore,
     private router: Router,
+    private ps:PrintService
 
   ) { }
+
+  print() {
+    // this.ps.print('#print', 'a4');
+  }
 
   ngOnInit(): void {
     this.buildForm();

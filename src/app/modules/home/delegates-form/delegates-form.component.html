@@ -21,7 +21,7 @@
     </div>
   </div>
 
-  <div class="page-container form-page-container">
+  <div class="page-container form-page-container" id="print">
     <div class="header-box-container">
       <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
       <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
@@ -146,7 +146,8 @@
 
             <div class="field-container field-container-0 dc">
               <label class="label subfield-title">Covid-19 Vaccination</label>
-              <label class="subfield-subtitle tc">Regarding to SOP of ministry of health of Cambodia, fully vaccinated must be required.</label>
+              <label class="subfield-subtitle tc">Regarding to SOP of ministry of health of Cambodia, fully vaccinated
+                must be required.</label>
               <div class="input-checkboxes-container">
                 <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #covidV
                   formControlName="covid">
@@ -786,7 +787,8 @@
           <p>All red star (<span class="fr">*</span>) fields are required.</p>
         </div>
         <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
-        <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save Draft</button>
+        <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)"
+          class="smbtn btn-l">Save Draft</button>
         <button mat-button [disabled]="store?.process" (click)="_save(form?.value)" class="smbtn">Submit</button>
       </div>
     </div>
