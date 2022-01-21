@@ -5,6 +5,7 @@ import { AllListOfDelegationsReportComponent } from './all-list-of-delegations-r
 import { CountryListOfDelegationsReportComponent } from './country-list-of-delegations-report/country-list-of-delegations-report.component';
 import { ListChairpersonDelegationsReportComponent } from './list-chairperson-delegations-report/list-chairperson-delegations-report.component';
 import { ListOfDelegationsReportComponent } from './list-of-delegations-report/list-of-delegations-report.component';
+import { SubSecretariatComponent } from './sub-secretariat/sub-secretariat.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'list-of-chairperson-delegations', pathMatch: 'full' },
@@ -12,7 +13,8 @@ const routes: Routes = [
   { path: 'list-of-delegations', component: ListOfDelegationsReportComponent },
   { path: 'all-join-of-delegations', component: AllJoinOfDelegationsReportComponent },
   { path: 'list-of-chairperson-delegations', component: ListChairpersonDelegationsReportComponent },
-  { path: 'country-list-of-delegations', component:CountryListOfDelegationsReportComponent}
+  { path: 'country-list-of-delegations', component:CountryListOfDelegationsReportComponent},
+  { path: 'sub-secretariat',component:SubSecretariatComponent},
 ];
 
 @NgModule({

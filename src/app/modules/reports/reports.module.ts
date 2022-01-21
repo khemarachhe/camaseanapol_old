@@ -10,6 +10,9 @@ import { ReportFilterMemberComponent } from './report-filter-member/report-filte
 
 import { CountryListOfDelegationsReportComponent } from './country-list-of-delegations-report/country-list-of-delegations-report.component';
 import { ReportFilterPeriodComponent } from './report-filter-period/report-filter-period.component';
+import { SubSecretariatComponent } from './sub-secretariat/sub-secretariat.component';
+import { ReportFilterConferenceComponent } from './report-filter-conference/report-filter-conference.component';
+import { PrintClothesComponent } from './all-list-of-delegations-report/components/print-clothes/print-clothes.component';
 
 
 
@@ -23,6 +26,9 @@ import { ReportFilterPeriodComponent } from './report-filter-period/report-filte
 
     CountryListOfDelegationsReportComponent,
     ReportFilterPeriodComponent,
+    SubSecretariatComponent,
+    ReportFilterConferenceComponent,
+    PrintClothesComponent,
   ],
   imports: [
     CommonModule,
