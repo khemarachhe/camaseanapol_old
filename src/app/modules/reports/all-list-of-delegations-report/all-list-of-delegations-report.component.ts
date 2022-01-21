@@ -27,14 +27,17 @@ export class AllListOfDelegationsReportComponent implements OnInit {
   }
 
   printClothes(item) {
-    const dialogRef = this.dialog.open(PrintClothesComponent, {
-      data: { item: item || null },
-      panelClass: 'cs-dialog-wrapper',
-      width: '1500px',
-      height: '96vh',
-      disableClose: true,
-      role: 'dialog',
-    });
-    dialogRef.updatePosition({ top: '16px', right: '150px', bottom: '16px' });
+    if(item.form_type.key === 1 || item.form_type.key === 2 || item.form_type.key === 4){
+      const dialogRef = this.dialog.open(PrintClothesComponent, {
+        data: { item: item || null },
+        panelClass: 'cs-dialog-wrapper',
+        width: '1500px',
+        height: '96vh',
+        disableClose: true,
+        role: 'dialog',
+      });
+      dialogRef.updatePosition({ top: '16px', right: '150px', bottom: '16px' });
+    }
+    
   }
 }

@@ -118,7 +118,6 @@ export class HeadOfDelegationFormComponent implements OnInit {
 
         this.store.formDoc(this.id, doc => {
           this.ITEM = doc
-          console.log(doc,'doc');
           
           if (this.ITEM) {
             const { title, full_name, designation, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,

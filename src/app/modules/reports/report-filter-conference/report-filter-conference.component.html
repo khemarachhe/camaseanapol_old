@@ -1,5 +1,10 @@
 <div class="filter-penal" [formGroup]="form">
     <h4>ជ្រើសរើសតួនាទីនៅក្នុងសន្និសីទ</h4>
+    <div class="filter-box">
+        <button mat-button (click)="_onPress(true)" class="filter-panel-item">
+            មើលទាំងអស់
+        </button>
+    </div>
     <div class="form-wrapper" style="padding: 0;">
         <div class="form-group">
             <mat-form-field appearance="outline">
@@ -14,6 +19,6 @@
     </div>
 
     <div class="price-footer">
-        <button mat-button (click)="_onPress(form.value)" class="btn-apply">បង្ហាញទិន្នន័យ</button>
+        <button mat-button (click)="_onPress(false)" class="btn-apply">បង្ហាញទិន្នន័យ</button>
     </div>
 </div>

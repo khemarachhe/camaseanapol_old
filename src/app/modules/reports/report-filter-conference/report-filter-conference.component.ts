@@ -40,7 +40,7 @@ export class ReportFilterConferenceComponent implements OnInit {
         const memberDoc = memberData.find(m => m.key === queryParams.memberKey)
         this.search.patchValue(memberDoc);
       }
-      
+
     })
   }
 
@@ -48,17 +48,23 @@ export class ReportFilterConferenceComponent implements OnInit {
     return item ? item.text : item;
   }
 
-  _onPress(f) {
+  _onPress(showAll) {
 
-    const { search } = f
-    console.log('Selected pos',search)
+    if (showAll) {
 
-    this.router.navigate(['/reports/' + this.reportType], {
-      queryParams:
-      {
-        'posKey' : search?.key+1,
-      }
-    });
+      this.search.patchValue(null);
+      this.router.navigate(['/reports/' + this.reportType]);
+    } else {
+      
+      const { search } = this.form.value;
+      this.router.navigate(['/reports/' + this.reportType], {
+        queryParams:
+        {
+          'posKey': search?.key + 1,
+        }
+      });
+    }
+
   }
 
 }

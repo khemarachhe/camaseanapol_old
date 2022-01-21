@@ -19,23 +19,18 @@ export class SubSecretariatComponent implements OnInit {
   posKey = null;
 
   constructor(
-    private ps:PrintService,
+    private ps: PrintService,
     private store: ReportStore,
-    private activatedRoute : ActivatedRoute,
+    private activatedRoute: ActivatedRoute,
   ) { }
 
   async ngOnInit(): Promise<void> {
-    this.activatedRoute.queryParams.subscribe(async param=>{
+    this.activatedRoute.queryParams.subscribe(async param => {
       this.posKey = param.posKey
-      const index = POSITIONS.findIndex((e)=>e.key+1==param.posKey)
-      if(index>=0){
-        this.ITEM = await this.store.fetchReport1(POSITIONS[index]);
-      }
+      const index = POSITIONS.findIndex((e) => e.key + 1 == param?.posKey)
+      this.ITEM = await this.store.fetchReport1(index >= 0 ? POSITIONS[index] : null);
     })
 
-    if(!this.posKey){
-      this.ITEM = await this.store.fetchReport1();
-    }
   }
 
   print() {
