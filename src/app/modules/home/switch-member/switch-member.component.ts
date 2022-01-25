@@ -83,9 +83,9 @@ export class SwitchMemberComponent implements OnInit {
       this.store.updateUserMember(data, uid, (success, res) => {
         this.form.enable();
         if (success) {
-          this.snackBar.open(`User has been updated successful.`, "Done", { duration: 3000 });
+          this.snackBar.open(`User member has been updated successful.`, "Done", { duration: 3000 });
           this.form.reset();
-          this.dialogRef.close(data);
+          this.dialogRef.close("yes");
         } else {
           alert(res);
         }

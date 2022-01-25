@@ -150,8 +150,8 @@ export class PrintClothesComponent implements OnInit {
     this.golf_shirt_size = this.form.controls["golf_shirt_size"];
     this.golf_handicap = this.form.controls["golf_handicap"];
 
-    this.playGolf.selectedOptions = new SelectionModel<MatListOption>(false);
-    this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
+    // this.playGolf.selectedOptions = new SelectionModel<MatListOption>(false);
+    // this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
     // this.covidV.selectedOptions = new SelectionModel<MatListOption>(false);
 
   }

@@ -25,11 +25,11 @@
                                 <div class="page-container form-page-container">
 
                                     <div class="section-container" style="padding: 0;">
-                                        <h1 class="section-title"> {{ITEM?.form_type.text}} : ( {{ITEM?.full_name}} )
+                                        <h1 class="section-title"> {{ITEM?.form_type?.text}} : ( {{ITEM?.full_name}} )
                                         </h1>
 
-
-                                        <table class="section-content section-content-table">
+                                        <table class="section-content section-content-table"
+                                            *ngIf="ITEM?.form_type?.key === 1 || ITEM?.form_type?.key === 2">
                                             <tr>
                                                 <td>
                                                     <div class="blocks-container">
@@ -175,9 +175,9 @@
                                                                     Participation</label>
                                                                 <label class="subfield-subtitle">(Please indicate if you
                                                                     would be playing golf)</label>
-    
+
                                                                 <div class="input-checkboxes-container">
-    
+
                                                                     <mat-selection-list [compareWith]="compareObjects"
                                                                         class="mat-option-case" #playGolf
                                                                         formControlName="golf_play">
@@ -188,69 +188,71 @@
                                                                             {{item?.text}}
                                                                         </mat-list-option>
                                                                     </mat-selection-list>
-    
+
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </td>
                                             </tr>
-                                            
+
 
 
                                         </table>
                                         <div style="page-break-after: always;"></div>
-                                        <table  class="section-content section-content-table" >
+                                        <table class="section-content section-content-table">
                                             <tr>
-                                                <td >
-                                                 <div class="blocks-container"  style="page-break-before: always;">
-                                                     <div class="leftside-container" style="border-right: 0px;">
-                                                         <div class="field-container">
-                                                             <label class="label subfield-title">Golf Shirt Size</label>
- 
-                                                             <div class="clothes-info-container-1">
-                                                                 <img src="./assets/images/shirt-size-0.jpg">
-                                                             </div>
- 
-                                                             <div class="input-checkboxes-container">
- 
-                                                                 <mat-selection-list [compareWith]="compareObjects"
-                                                                     class="mat-option-case" #shirtSize
-                                                                     formControlName="golf_shirt_size">
-                                                                     <mat-list-option class="no-padding"
-                                                                         [selected]="item|checkedItem:shirtSizeSelected?.key"
-                                                                         [value]="item" checkboxPosition="before"
-                                                                         *ngFor="let item of shirtSizeList;let i=index">
-                                                                         {{item?.text}}
-                                                                     </mat-list-option>
-                                                                 </mat-selection-list>
- 
-                                                             </div>
-                                                         </div>
-                                                     </div>
-                                                 </div>
-                                                </td>
-                                             </tr>
- 
-                                             <tr>
                                                 <td>
-                                                 <div class="blocks-container">
-                                                     <div class="leftside-container" style="border-right: 0px;">
-                                                         <div class="field-container">
-                                                             <label class="label subfield-title">Golf Handicap</label>
- 
-                                                             <div
-                                                                 class="label-input-container label-input-container-top">
-                                                                 <input class="input-dotted"
-                                                                     placeholder="Enter description"
-                                                                     style="margin-left: 0px;"
-                                                                     formControlName="golf_handicap">
-                                                             </div>
-                                                         </div>
-                                                     </div>
-                                                 </div>
+                                                    <div class="blocks-container" style="page-break-before: always;">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container">
+                                                                <label class="label subfield-title">Golf Shirt
+                                                                    Size</label>
+
+                                                                <div class="clothes-info-container-1">
+                                                                    <img src="./assets/images/shirt-size-0.jpg">
+                                                                </div>
+
+                                                                <div class="input-checkboxes-container">
+
+                                                                    <mat-selection-list [compareWith]="compareObjects"
+                                                                        class="mat-option-case" #shirtSize
+                                                                        formControlName="golf_shirt_size">
+                                                                        <mat-list-option class="no-padding"
+                                                                            [selected]="item|checkedItem:shirtSizeSelected?.key"
+                                                                            [value]="item" checkboxPosition="before"
+                                                                            *ngFor="let item of shirtSizeList;let i=index">
+                                                                            {{item?.text}}
+                                                                        </mat-list-option>
+                                                                    </mat-selection-list>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </td>
-                                             </tr>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container">
+                                                                <label class="label subfield-title">Golf
+                                                                    Handicap</label>
+
+                                                                <div
+                                                                    class="label-input-container label-input-container-top">
+                                                                    <input class="input-dotted"
+                                                                        placeholder="Enter description"
+                                                                        style="margin-left: 0px;"
+                                                                        formControlName="golf_handicap">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
                                         </table>
 
                                         <p class="note-p">
@@ -264,7 +266,6 @@
                                         </p>
 
                                     </div>
-
 
                                 </div>
                             </form>

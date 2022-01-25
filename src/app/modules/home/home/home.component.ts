@@ -1,14 +1,13 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AnimationOptions } from 'ngx-lottie';
-import { AuthStore } from 'src/app/core';
-import { formTypeArray } from 'src/app/core/dummys/status';
+import { AuthService, AuthStore } from 'src/app/core';
+import { formTypeArray, formTypeArrayGuest } from 'src/app/core/dummys/status';
 import { MatDialog } from '@angular/material/dialog';
 import { SetupGateComponent } from '../setup-gate/setup-gate.component';
 import { AudiencesStore } from 'src/app/core/stores/audiences.store';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { AddMoreInformationComponent } from '../add-more-information/add-more-information.component';
 import { AddCom1Component } from '../add-com1/add-com1.component';
 import { AddCom2Component } from '../add-com2/add-com2.component';
 import { AddCom3Component } from '../add-com3/add-com3.component';
@@ -25,13 +24,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     path: '../../../../assets/bgsty.json',
   };
 
-  formTypeArray = formTypeArray
+  formTypeArray = []
   mailText;
 
   form: FormGroup;
   isAdmin = false
   constructor(
     public auth: AuthStore,
+    public authService: AuthService,
     private router: Router,
     public adStore: AudiencesStore,
     private dialog: MatDialog,
@@ -51,10 +51,37 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.route.queryParams.subscribe(async queryParams => {
       // this.ITEM = await this.store.fetchReport2(queryParams)
+      if (!profile) return
+
+      const { member } = profile
+      if (member && member.type) {
+        this.getFormRegister(member.type)
+      }
+
       this.adStore.fetchData(profile, queryParams)
 
     })
-    // this.adStore.fetchData(profile)
+
+  }
+
+  getFormRegister(type) {
+    switch (type.key) {
+      case 2:
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+        break;
+      case 3:
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+        break;
+      case 4:
+        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 5)
+        break;
+      case 5:
+        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 6)
+        break;
+      default:
+        this.formTypeArray = formTypeArray
+        break;
+    }
   }
 
   ngOnDestroy(): void {
@@ -74,6 +101,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       })
     }
   }
+
   _onSignOut = () => {
     const { fetchUserEnvRef } = this.auth;
     fetchUserEnvRef && fetchUserEnvRef.unsubscribe()
@@ -140,6 +168,18 @@ export class HomeComponent implements OnInit, OnDestroy {
       case 4.5:
         this.router.navigate([`golfer/${item?.ref}/spouse/${item?.key}/home`]);
         break;
+      case 5:
+        this.router.navigate([`/guest-abroad/${item?.key}`]);
+        break;
+      case 5.5:
+        this.router.navigate([`guest-abroad/${item?.ref}/spouse/${item?.key}/home`]);
+        break;
+      case 6:
+        this.router.navigate([`/guest-local/${item?.key}`]);
+        break;
+      case 6.5:
+        this.router.navigate([`guest-local/${item?.ref}/spouse/${item?.key}/home`]);
+        break;
       default:
         break;
     }
@@ -200,6 +240,16 @@ export class HomeComponent implements OnInit, OnDestroy {
       autoFocus: false,
     });
     dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result === 'yes') {
+        const { profile } = this.auth
+        const { member } = profile
+        if (member && member.type) {
+          this.getFormRegister(member.type)
+        }
+      }
+    });
   }
 
 }

@@ -866,7 +866,7 @@
                       <p>All red star (<span class="fr">*</span>) fields are required.</p>
                     </div>
                     <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
-                    <button mat-button *ngIf="!ITEM" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
+                    <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
                       Draft</button>
                     <button mat-button [disabled]="store?.process" (click)="_save(form?.value)"
                       class="smbtn">Submit</button>

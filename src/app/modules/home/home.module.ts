@@ -20,6 +20,10 @@ import { AddCom2Component } from './add-com2/add-com2.component';
 import { AddCom3Component } from './add-com3/add-com3.component';
 import { HomeFilterMemberComponent } from './home-filter-member/home-filter-member.component';
 import { SwitchMemberComponent } from './switch-member/switch-member.component';
+import { GuestAbroadComponent } from './guest-abroad/guest-abroad.component';
+import { GuestLocalComponent } from './guest-local/guest-local.component';
+import { SpouseOfGaComponent } from './spouse-of-ga/spouse-of-ga.component';
+import { SpouseOfGlComponent } from './spouse-of-gl/spouse-of-gl.component';
 
 @NgModule({
   declarations: [
@@ -40,7 +44,11 @@ import { SwitchMemberComponent } from './switch-member/switch-member.component';
     AddCom2Component,
     AddCom3Component,
     HomeFilterMemberComponent,
-    SwitchMemberComponent
+    SwitchMemberComponent,
+    GuestAbroadComponent,
+    GuestLocalComponent,
+    SpouseOfGaComponent,
+    SpouseOfGlComponent
   ],
   imports: [
     CommonModule,

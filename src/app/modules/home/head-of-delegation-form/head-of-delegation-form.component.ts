@@ -118,7 +118,6 @@ export class HeadOfDelegationFormComponent implements OnInit {
 
         this.store.formDoc(this.id, doc => {
           this.ITEM = doc
-          console.log(doc,'doc');
           
           if (this.ITEM) {
             const { title, full_name, designation, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
@@ -487,6 +486,8 @@ export class HeadOfDelegationFormComponent implements OnInit {
         golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
         golf_handicap,
 
+        isSubmitted: true,
+
       };
 
       if (this.SELECTED_PHOTO) {
@@ -598,6 +599,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
       golf_shirt_size: golf_shirt_size && golf_shirt_size.length > 0 ? golf_shirt_size[0] : null,
       golf_handicap,
 
+      isSubmitted: false,
     };
 
     if (this.SELECTED_PHOTO) {

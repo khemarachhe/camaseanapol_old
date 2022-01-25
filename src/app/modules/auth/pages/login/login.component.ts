@@ -13,7 +13,9 @@ import { sortBy } from 'src/app/core/services/mapping.service';
 import { MatDialog } from '@angular/material/dialog';
 import { LoginWithEmailComponent } from '../login-with-email/login-with-email.component';
 import { ForgotPasswordFormComponent } from '../forgot-password-form/forgot-password-form.component';
-import { phoneList } from 'src/app/core/dummys/status';
+import { emailList, phoneList, userTypeObj } from 'src/app/core/dummys/status';
+import { IUserGate } from 'src/app/core/interfaces/user';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login',
@@ -43,6 +45,7 @@ export class LoginComponent implements OnInit {
 
   filteredOptionsCountry: Observable<any[]>;
   loading: boolean = true;
+  success: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -53,28 +56,35 @@ export class LoginComponent implements OnInit {
     public ds: DataService,
     private baseStore: BaseStore,
     private router: Router,
+    private snackBar: MatSnackBar,
+
   ) { }
 
   async ngOnInit(): Promise<void> {
+    // this.form = this.fb.group({
+    //   countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+    //   phone: [null, [Validators.required], this.checkExistRef.bind(this)],
+    // })
+    // this.countryCode = this.form.controls['countryCode'];
+    // this.member = this.form.controls['member'];
+
     this.form = this.fb.group({
-      countryCode: [null, [Validators.required, MappingService.validSelected.bind(this)]],
-      phone: [null, [Validators.required], this.checkExistRef.bind(this)],
-    })
-    this.countryCode = this.form.controls['countryCode'];
-    this.member = this.form.controls['member'];
-
-    this.form.disable();
-    this.formCode = this.fb.group({
-      code1: [null, [Validators.required]],
+      email: [null, [Validators.required, Validators.email], this.checkExistRef.bind(this)],
+      password: [null, [Validators.required, Validators.minLength(6)]],
     })
 
-    const countryItems = await this.auth.fetchCountryCode();
-    this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
-    this.form.patchValue({
-      countryCode: countryItems?.find((m, index) => index === 0) || null,
-    })
+    // this.form.disable();
+    // this.formCode = this.fb.group({
+    //   code1: [null, [Validators.required]],
+    // })
+
+    // const countryItems = await this.auth.fetchCountryCode();
+    // this.filteredOptionsCountry = MappingService.autoComplete(this.countryCode, countryItems, 'name', 'dial_code')
+    // this.form.patchValue({
+    //   countryCode: countryItems?.find((m, index) => index === 0) || null,
+    // })
     this.loading = false;
-    this.form.enable()
+    // this.form.enable()
   }
 
   async checkExistRef(control: AbstractControl) {
@@ -218,4 +228,100 @@ export class LoginComponent implements OnInit {
     });
     dialogRef.updatePosition({ top: '16px', right: '16px', bottom: '16px' });
   }
+
+  async _onSave(f: any) {
+    if (this.form.valid) {
+      this.form.disable();
+      const { email, password } = f;
+      const isLogin = true
+      this.process = true;
+      if (isLogin) {
+        this.auth.signInWithEmailAndPassword(email, password).then(user => {
+          const { emailVerified, uid } = user?.user;
+
+          const isAdmin = emailList.includes(email);
+          const roleData = emailList.find(m => m === email) ? { key: -2, text: "Admin Panel" } : { key: 0, text: "Guest" }
+
+          let item: IUserGate = null
+          if (isAdmin) {
+            item = {
+              key: uid,
+              created_at: this.ds.serverTimestamp(),
+              created_by: uid,
+              updated_at: this.ds.serverTimestamp(),
+              updated_by: uid,
+              role: roleData,
+              user_type: userTypeObj.countryNInstitute,
+              pinCode: null,
+              member: null,
+              email,
+              is_email: true,
+            }
+          } else {
+            item = {
+              key: uid,
+              created_at: this.ds.serverTimestamp(),
+              created_by: uid,
+              updated_at: this.ds.serverTimestamp(),
+              updated_by: uid,
+              role: roleData,
+              user_type: userTypeObj.countryNInstitute,
+              // pinCode: null,
+              // member: null,
+              email,
+              is_email: true,
+            }
+          }
+
+          this.auth.createAccountProfile(item).then(() => {
+            if (!emailVerified) {
+              user.user.sendEmailVerification().then(() => {
+                this.success = true;
+                this.snackBar.open('Please check your email and click on link to verify.', 'Done', { duration: 4000 });
+                this.process = false;
+                this.router.navigate([`/`])
+              })
+            } else {
+              this.process = false;
+              this.router.navigate([`/`])
+            }
+          })
+        }).catch((error) => {
+          alert('Invalid your email and password.')
+          this.form.enable()
+          this.process = false;
+        })
+      } else {
+        this.auth.createWithEmailAndPassword(email, password).then(user => {
+          const { emailVerified, uid } = user?.user;
+          const item: IUserGate = {
+            key: uid,
+            created_at: this.ds.serverTimestamp(),
+            created_by: uid,
+            updated_at: this.ds.serverTimestamp(),
+            updated_by: uid,
+            role: { key: 0, text: "Guest" },
+          }
+          this.auth.createAccountProfile(item).then(() => {
+            if (!emailVerified) {
+              user.user.sendEmailVerification().then(() => {
+                this.success = true;
+                this.snackBar.open('Please check your email and click on link to verify.', 'Done', { duration: 4000 });
+                this.process = false;
+                this.router.navigate([`/`])
+              })
+            } else {
+              this.process = false;
+              this.snackBar.open('Account has been created successful.', 'Done');
+            }
+          })
+        }).catch((error) => {
+          alert('The email address is already in use by another account')
+          this.process = false;
+          this.form.enable()
+        })
+      }
+    }
+  }
+
 }
