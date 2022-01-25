@@ -557,7 +557,9 @@
   }
   
 }
-
+.for-display-print{
+  display: none;
+}
 @media print {
   * {
     -webkit-print-color-adjust: exact !important; /*Chrome, Safari */

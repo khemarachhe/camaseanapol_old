@@ -2,7 +2,18 @@
   position: relative;
   z-index: 2;
 }
-
+.btn-print{
+  
+  display: flex;
+  .options-dashboard{
+    z-index: 4;
+    .mat-button{
+      background-color: #fff;
+    color:black
+    }
+    
+  } 
+}
 .page-container {
   margin: 20px;
   padding: 40px;
@@ -31,3 +42,4 @@
     box-shadow: unset;
   }
 }
+

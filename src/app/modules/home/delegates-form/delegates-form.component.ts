@@ -120,7 +120,7 @@ export class DelegatesFormComponent implements OnInit {
   mailText;
 
   constructor(
-    private printService: PrintService,
+    private ps: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -1021,5 +1021,7 @@ export class DelegatesFormComponent implements OnInit {
     const { key, ref } = this.ITEM
     this.router.navigate([`/delegates/${key}/spouse/${ref || 'draft'}/add`]);
   }
-
+  print(){
+    this.ps.print('#printA', 'a4');
+  }
 }

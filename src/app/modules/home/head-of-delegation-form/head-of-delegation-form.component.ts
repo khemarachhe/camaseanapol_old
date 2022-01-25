@@ -93,7 +93,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
   mailText;
 
   constructor(
-    private printService: PrintService,
+    private ps: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -639,4 +639,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
     this.router.navigate([`/head-of-delegation/draft`]);
   }
 
+  print(){
+    this.ps.print('#printA', 'a4');
+  }
 }

@@ -120,7 +120,7 @@ export class GolferFormComponent implements OnInit {
   isBorne1 = false
   mailText;
   constructor(
-    private printService: PrintService,
+    private ps: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -1014,6 +1014,10 @@ export class GolferFormComponent implements OnInit {
   _addSpouse() {
     const { key, ref } = this.ITEM
     this.router.navigate([`/golfer/${key}/spouse/${ref || 'draft'}/add`]);
+  }
+
+  print(){
+    this.ps.print('#printG', 'a4');
   }
 
 }

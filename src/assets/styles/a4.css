@@ -15,9 +15,25 @@
   }
   @page {
     size: A4;
-    margin: 1.5cm;
+    /* margin: 1.5cm;
     margin-bottom: 1.5cm;
-    margin-top: 1.5cm;
+    margin-top: 1.5cm; */
+    
+  }
+  .for-display-input{
+    display: none;
+
+  }
+  .mat-datepicker-toggle{
+    display: none;
+  }
+  .for-display-print{
+    padding: 12px;
+    font-size: 14px;
+    line-height: 16px;
+    display: block !important;
+    align-items: center;
+
   }
   .report-wrapper{
     padding: 0;
@@ -33,5 +49,22 @@
 
   .section-container .section-content .blocks-container .leftside-container .field-container{
     padding: 0;
+    
+  }
+
+  .form-action-submit .page-action-container{
+    display: none;
+  }
+  .btn-close-profile{
+    display: none;
+  }
+  .btn-close{
+    display: none;
+  }
+  .section-container .section-content .blocks-container .rightside-container .photo-container .change-profile{
+    display: none;
+  }
+  .section-container .section-content .blocks-container .rightside-container .attachement-file-container .photo-container .change-profile{
+    display: none;
   }
 }

@@ -92,7 +92,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
   shirtSizeSelected;
   mailText;
   constructor(
-    private printService: PrintService,
+    private ps: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -633,5 +633,12 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
     const { key, ref } = this.ITEM
     this.router.navigate([`/deputy-head-of-delegation/${key}/spouse/${ref || 'draft'}/add`]);
   }
-
+  print(){
+    this.ps.print('#printA', 'a4');
+  }
+  inputChange(event,index){
+    const value = event.target.value;
+    let dom = document.querySelector("#print"+index);
+    dom.innerHTML = value
+  }
 }
