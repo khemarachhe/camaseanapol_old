@@ -1021,5 +1021,9 @@ export class GolferFormComponent implements OnInit {
   print(){
     this.ps.print('#printG', 'a4');
   }
-
+  inputChanged(event,index){
+    const value = event.target.value
+    let dom = document.querySelector('print'+index)
+    dom.innerHTML =value
+  }
 }

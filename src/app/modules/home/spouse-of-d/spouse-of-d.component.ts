@@ -122,7 +122,7 @@ export class SpouseOfDComponent implements OnInit {
   mailText;
 
   constructor(
-    private printService: PrintService,
+    private ps: PrintService,
     public auth: AuthStore,
     private fb: FormBuilder,
     private ds: DataService,
@@ -1031,5 +1031,12 @@ export class SpouseOfDComponent implements OnInit {
     });
 
   }
-
+  print(){
+    this.ps.print('#print', 'a4');
+  }
+  inputChanged(event,index){
+    const value = event.target.value
+    let dom = document.querySelector('print'+index)
+    dom.innerHTML =value
+  }
 }

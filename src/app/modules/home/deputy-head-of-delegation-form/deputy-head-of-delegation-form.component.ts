@@ -639,7 +639,7 @@ export class DeputyHeadOfDelegationFormComponent implements OnInit {
   print(){
     this.ps.print('#printA', 'a4');
   }
-  inputChange(event,index){
+  inputChanged(event,index){
     const value = event.target.value;
     let dom = document.querySelector("#print"+index);
     dom.innerHTML = value

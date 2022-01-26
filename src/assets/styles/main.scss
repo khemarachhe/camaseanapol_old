@@ -560,6 +560,9 @@
 .for-display-print{
   display: none;
 }
+.for-display-print-one{
+  display: none;
+}
 @media print {
   * {
     -webkit-print-color-adjust: exact !important; /*Chrome, Safari */

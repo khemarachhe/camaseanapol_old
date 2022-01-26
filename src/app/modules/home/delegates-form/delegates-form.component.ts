@@ -1032,6 +1032,11 @@ export class DelegatesFormComponent implements OnInit {
     this.router.navigate([`/delegates/${key}/spouse/${ref || 'draft'}/add`]);
   }
   print(){
-    this.ps.print('#printA', 'a4');
+    this.ps.print('#print', 'a4');
+  }
+  inputChanged(event,index){
+    const value = event.target.value
+    let dom = document.querySelector('print'+index)
+    dom.innerHTML =value
   }
 }

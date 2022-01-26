@@ -18,7 +18,7 @@
     /* margin: 1.5cm;
     margin-bottom: 1.5cm;
     margin-top: 1.5cm; */
-    
+   
   }
   .for-display-input{
     display: none;
@@ -30,10 +30,22 @@
   .for-display-print{
     padding: 12px;
     font-size: 14px;
-    line-height: 16px;
+    line-height: 14px;
+   
     display: block !important;
     align-items: center;
 
+  }
+  p{
+    font-weight: 400;
+  }
+  .for-display-print-one{
+   padding-right: 50px;
+    font-size: 14px;
+    line-height: 14px;
+    
+    display: block !important;
+    align-items: center;
   }
   .report-wrapper{
     padding: 0;
@@ -67,4 +79,8 @@
   .section-container .section-content .blocks-container .rightside-container .attachement-file-container .photo-container .change-profile{
     display: none;
   }
+  .section-container .section-content .blocks-container .rightside-container .photo-container img{
+    padding:2px;
+  }
+  
 }
