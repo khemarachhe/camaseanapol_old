@@ -16,9 +16,85 @@ export class StatisticStore {
     @observable public memberStatistic = null;
     @observable public totalMP = null;
     @observable public totalM = null;
+    @observable public totalPK = null;
   
 
     constructor(private ds: DataService) {}
+
+    
+    @action 
+    fetchNumberofPostionEachType(callback){
+        this.loading = true;
+        this.ds.audiencesKhmerDBRef(ref=>{
+            let condition = ref.where("status.key","==", 1)
+                            
+            return condition;
+        }).valueChanges().subscribe((docs:any)=>{
+            
+            this.totalPK = docs.length || 0;
+
+            const temp1 = docs.filter((e)=>{
+                return e.position.key===1
+            })
+            
+            const temp2 = docs.filter((e)=>{
+                return e.position.key===2
+            })
+            
+
+            const temp3 = docs.filter((e)=>{
+                return e.position.key===3
+            })
+            const temp4 = docs.filter((e)=>{
+                return e.position.key===4
+            })
+            
+            const temp5 = docs.filter((e)=>{
+                return e.position.key===5
+            })
+            
+
+            const temp6 = docs.filter((e)=>{
+                return e.position.key===6
+            })
+            const temp7 = docs.filter((e)=>{
+                return e.position.key===7
+            })
+            
+            const temp8 = docs.filter((e)=>{
+                return e.position.key===8
+            })
+            
+
+            const temp9 = docs.filter((e)=>{
+                return e.position.key===9
+            })
+            const temp10 = docs.filter((e)=>{
+                return e.position.key===10
+            })
+            
+
+            if(callback){
+                callback(
+                    {
+                        'a':temp1.length,
+                        'b':temp2.length,
+                        'c': temp3.length,
+                        'd':temp4.length,
+                        'e':temp5.length,
+                        'f': temp6.length,
+                        'g':temp7.length,
+                        'h':temp8.length,
+                        'i': temp9.length,
+                        'j':temp10.length,
+                        
+                        
+                    }
+                );
+            }
+            this.loading=false;
+        })
+    }
     @action
     fetchNumberOfMemberEachType(callback?){
         this.loading = true;

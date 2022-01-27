@@ -31,6 +31,7 @@ import { PieChartComponent } from './layouts/statistic-layout/components/pie-cha
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { SecondPieChartComponent } from './layouts/statistic-layout/components/second-pie-chart/second-pie-chart.component';
 import { StatisticFilterMemberComponent } from '../modules/statistic/statistic-filter-member/statistic-filter-member.component';
+import { ThirdPieChartComponent } from './layouts/statistic-layout/components/third-pie-chart/third-pie-chart.component';
 
 const modules = [
   CommonModule,
@@ -77,6 +78,7 @@ const components = [
 @NgModule({
   declarations: [
     ...components,
+    ThirdPieChartComponent,
    
     
     

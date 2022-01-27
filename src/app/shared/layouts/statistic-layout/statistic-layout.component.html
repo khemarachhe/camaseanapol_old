@@ -93,6 +93,38 @@
 
                 </div>
             </div>
+            <div class="wrapper-chart">
+                <div class="content-chart-two">
+                    <div class="top-chart">
+                        <div class="chart">
+                            <h4>សិត្ថិចំនួនមុខដំណែងនិងតួលេខសរុបនៃគណៈប្រតិភូខ្មែរ</h4>
+                            <div class="chart-divider"></div>
+
+                            <div class="wrapper-content">
+                                <div class="chart-icon">
+                                    <mat-icon>groups</mat-icon>
+                                </div>
+                                <span class="chart-label">ចំនួនសរុប</span>
+                                <div class="chart-text">
+                                    <strong>{{store?.totalPK > 0 ? store?.totalPK : '' }}</strong><span>នាក់</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-pie">
+                            <div class="flex">
+                                <div class="left-pie-chart">
+                                    <app-third-pie-chart></app-third-pie-chart>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                  
+                </div>
+               
+
+            </div>
             <!-- <app-spinner *ngIf="store?.loading"></app-spinner> -->
         </ng-container>
 

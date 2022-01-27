@@ -239,7 +239,9 @@ export class DataService {
   audiencesDBRef(ref?: QueryFn) {
     return this.db.collection('audiences', ref)
   }
-
+  audiencesKhmerDBRef(ref?: QueryFn){
+    return this.db.collection('audiences_khmer',ref)
+  }
   dbRef() {
     return this.db;
   }
