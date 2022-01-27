@@ -10,7 +10,7 @@ import { User } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 import { PresenceService } from '../services/presence.service';
 import { IUserGate } from '../interfaces/user';
-import { phoneList, userTypeObj } from '../dummys/status';
+import { formTypeArray, formTypeArrayGuest, phoneList, userTypeObj } from '../dummys/status';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
@@ -20,6 +20,7 @@ export class AuthStore {
   @observable uid: string = null;
   @observable profile: any = null;
   @observable contact: any = null;
+  @observable formTypeArray: any = [];
 
   deviceInfo: DeviceInfo = null;
   serverDateTime: Date = null;
@@ -88,11 +89,35 @@ export class AuthStore {
         this.profile = doc;
         if (this.profile && this.profile.role && (this.profile.role.key === 0 || this.profile.role.key === -2) && this.profile.member) {
           const { member } = this.profile;
+
+          if (member && member.type) {
+            this.getFormRegister(member.type)
+          }
           const contactDoc = await this.ds.contactsRef(ref => ref.where("country_members", "array-contains", member.key)).get().toPromise()
           const contactData = pushToArray(contactDoc)
           this.contact = contactData && contactData.length > 0 ? contactData[0] : null
         }
       })
+    }
+  }
+
+  getFormRegister(type) {
+    switch (type.key) {
+      case 2:
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+        break;
+      case 3:
+        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+        break;
+      case 4:
+        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 5)
+        break;
+      case 5:
+        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 6)
+        break;
+      default:
+        this.formTypeArray = formTypeArray
+        break;
     }
   }
 

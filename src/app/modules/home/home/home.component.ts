@@ -52,37 +52,30 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.route.queryParams.subscribe(async queryParams => {
       // this.ITEM = await this.store.fetchReport2(queryParams)
       if (!profile) return
-
-      const { member } = profile
-      if (member && member.type) {
-        this.getFormRegister(member.type)
-      }
-
       this.adStore.fetchData(profile, queryParams)
-
     })
 
   }
 
-  getFormRegister(type) {
-    switch (type.key) {
-      case 2:
-        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
-        break;
-      case 3:
-        this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
-        break;
-      case 4:
-        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 5)
-        break;
-      case 5:
-        this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 6)
-        break;
-      default:
-        this.formTypeArray = formTypeArray
-        break;
-    }
-  }
+  // getFormRegister(type) {
+  //   switch (type.key) {
+  //     case 2:
+  //       this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+  //       break;
+  //     case 3:
+  //       this.formTypeArray = formTypeArray.filter(m => m.key === 1 || m.key === 3)
+  //       break;
+  //     case 4:
+  //       this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 5)
+  //       break;
+  //     case 5:
+  //       this.formTypeArray = formTypeArrayGuest.filter(m => m.key === 6)
+  //       break;
+  //     default:
+  //       this.formTypeArray = formTypeArray
+  //       break;
+  //   }
+  // }
 
   ngOnDestroy(): void {
     this.adStore.unsubscribe()
@@ -245,9 +238,9 @@ export class HomeComponent implements OnInit, OnDestroy {
       if (result === 'yes') {
         const { profile } = this.auth
         const { member } = profile
-        if (member && member.type) {
-          this.getFormRegister(member.type)
-        }
+        // if (member && member.type) {
+        //   this.getFormRegister(member.type)
+        // }
       }
     });
   }

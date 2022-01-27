@@ -79,7 +79,7 @@
           </p>
         </div>
         <div class="app-form">
-          <a *ngFor="let item of formTypeArray" (click)="onLink(item)" class="form-card">
+          <a *ngFor="let item of auth?.formTypeArray" (click)="onLink(item)" class="form-card">
             <h4>{{item?.text}}</h4>
             <div class="rows">
               <span class="material-icons">{{item?.icon}}</span>
