@@ -3,10 +3,10 @@
     <div class="btn-print">
         <div class="flex1"></div>
         <button mat-button class="options-dashboard" (click)="print()">
-          <i class="material-icons">print</i>
-          <span>Print</span>
+            <i class="material-icons">print</i>
+            <span>Print</span>
         </button>
-      </div>
+    </div>
     <div class="close-abs-button">
         <button mat-icon-button (click)="onBack()">
             <mat-icon class="mat-18">arrow_back</mat-icon>
@@ -29,560 +29,784 @@
     </div>
     <div class="report-wrapper" id="printD">
         <table>
-          <tbody>
-            <tr>
-              <td>
-                <div class="page">
-                    <div class="page-container form-page-container" id="print">
-                        <div class="header-box-container">
-                            <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
-                            <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
-                            <p class="location">Phnom Penh, Cambodia</p>
-                        </div>
-                
-                        <div class="form-name-description-container">
-                            <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name : auth?.profile?.member?.name}}</h1>
-                            <div class="form-desription-container">
-                                <p>
-                                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
-                                    email to
-                                    <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
-                                    30<sup>th</sup> January
-                                    2022.
-                                </p>
-                                <p *ngIf="auth?.contact">
-                                    Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-                                    (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
-                                </p>
-                            </div>
-                        </div>
-                
-                        <div class="section-container">
-                            <h1 class="section-title">1. SPOUSE</h1>
-                            <div class="section-content">
-                            <table>
-                                <tr>
-                                    <td>
-                                        <div class="blocks-container">
-                                            <div class="leftside-container">
-                                                <div class="field-container field-container-0">
-                                                    <label class="label">Salutation/Title: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="title" matInput placeholder="Enter salutation / title">
-                                                        <mat-error *ngIf="form.controls['title'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['title'].value}}</p>
-                                                </div>
-                        
-                                                <div class="field-container field-container-0">
-                                                    <label class="label">Full Name: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="full_name" matInput placeholder="Enter full name">
-                                                        <mat-error *ngIf="form.controls['full_name'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['full_name'].value}}</p>
-                                                </div>
-                        
-                                                <div class="field-container field-container-0">
-                                                    <label class="label">Position/Rank: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="rank" matInput placeholder="Enter position / rank">
-                                                        <mat-error *ngIf="form.controls['rank'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['rank'].value}}</p>
-                                                </div>
-                        
-                                                <div class="field-container field-container-0">
-                                                    <label class="label">Gender: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill">
-                                                        <mat-select class="c-select" formControlName="gender" [compareWith]="compareObjects">
-                                                            <mat-option *ngFor="let item of genderList;" [value]="item">
-                                                                {{ item?.text }}
-                                                            </mat-option>
-                                                        </mat-select>
-                                                        <mat-error *ngIf="form.controls['gender'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                </div>
-                        
-                                                <div class="field-container field-container-0">
-                                                    <label class="label">Preferred Name on Identification Pass:</label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="name_on_identification_pass" matInput
-                                                            placeholder="Enter preferred name">
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['name_on_identification_pass'].value}}</p>
-                                                </div>
-                        
-                                                <div class="field-container field-container-0 dc">
-                                                    <label class="label subfield-title">Covid-19 Vaccination</label>
-                                                    <label class="subfield-subtitle tc">Regarding to SOP of ministry of health of Cambodia, fully vaccinated must be required.</label>
-                                                    <div class="input-checkboxes-container">
-                                                        <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #covidV
-                                                            formControlName="covid">
-                                                            <mat-list-option class="no-padding" [selected]="item|checkedItem:covidSelected?.key"
-                                                                [value]="item" checkboxPosition="before"
-                                                                *ngFor="let item of covidList;let i=index">
-                                                                {{item?.text}}
-                                                            </mat-list-option>
-                                                        </mat-selection-list>
-                                                    </div>
-                                                </div>
-                        
-                                                <div class="field-container">
-                                                    <label class="label subfield-title">Contact Details</label>
-                        
-                                                    <div class="subfields-container">
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Organization: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                                <input (change)="inputChanged($event,1)" formControlName="organization" matInput placeholder="Enter organization">
-                                                                <mat-error *ngIf="form.controls['organization'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['organization'].value}}</p>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Address of Organization: <span
-                                                                    class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                                <input (change)="inputChanged($event,1)" formControlName="organization_address" matInput
-                                                                    placeholder="Enter address">
-                                                                <mat-error *ngIf="form.controls['organization_address'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['organization_address'].value}}</p>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Telephone no: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                                <input (change)="inputChanged($event,1)" formControlName="telephone_no" matInput placeholder="Enter telephone no">
-                                                                <mat-error *ngIf="form.controls['telephone_no'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['telephone_no'].value}}</p>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Mobile no: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                                <input (change)="inputChanged($event,1)" formControlName="mobile_no" matInput placeholder="Enter mobile no">
-                                                                <mat-error *ngIf="form.controls['mobile_no'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['mobile_no'].value}}</p>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label" class="for-display-input">Fax no:</label>
-                                                            <mat-form-field appearance="fill">
-                                                                <input (change)="inputChanged($event,1)" formControlName="fax_no" matInput placeholder="Enter fax no">
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['fax_no'].value}}</p>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Email address: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                                <input (change)="inputChanged($event,1)" formControlName="email" matInput placeholder="Enter email">
-                                                                <mat-error *ngIf="form.controls['email'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                                <mat-error
-                                                                    *ngIf="email.invalid && !form.controls['email'].hasError('required')">
-                                                                    This field is wrong email format.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                            <p class="for-display-print" id="print1">{{form.controls['email'].value}}</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="rightside-container">
-                                                <div class="btn-close-profile" *ngIf="URL">
-                                                    <button mat-icon-button (click)="onRemovePhoto()">
-                                                        <mat-icon class="mat-18">close</mat-icon>
-                                                    </button>
-                                                </div>
-                                                <div class="photo-container">
-                                                    <ng-container *ngIf="URL">
-                                                        <img [src]="URL" />
-                                                    </ng-container>
-                                                    <ng-container *ngIf="!URL">
-                                                        <p class="main" (click)="photoFile.click()">
-                                                            <mat-icon class="mat-icon" role="img">
-                                                                add_photo_alternate
-                                                            </mat-icon>
-                                                            Photo
-                                                        </p>
-                                                        <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
-                                                    </ng-container>
-                                                    <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)"
-                                                        style="display:none;" />
-                        
-                                                    <div (click)="photoFile.click()" class="change-profile">
-                                                        <mat-icon class="mat-icon" role="img">
-                                                            photo_camera
-                                                        </mat-icon>
-                                                    </div>
-                        
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
-                            <table>
-                                <tr>
-                                    <td>
-                                        <div class="blocks-container">
-                                            <div class="leftside-container">
-                                                <div class="field-container pb">
-                                                    <label class="label subfield-title">Passport Details</label>
-                        
-                                                    <div class="subfields-container">
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Passport No: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill">
-                                                                <input formControlName="passport_no" matInput placeholder="Enter passport no">
-                                                                <mat-error *ngIf="form.controls['passport_no'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Place of Issue: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill">
-                                                                <input class="autocomplete subfield-value-input" type="text"
-                                                                    [matAutocomplete]="autoCountry" matInput
-                                                                    formControlName="passport_place_of_issue">
-                                                                <mat-autocomplete #autoCountry="matAutocomplete"
-                                                                    [displayWith]="displayItemCountry">
-                                                                    <mat-option *ngFor="let state of filteredStatesCountry" [value]="state">
-                                                                        {{state?.en_short_name }}
-                                                                    </mat-option>
-                                                                </mat-autocomplete>
-                                                                <mat-error class="error-message"
-                                                                    *ngIf="form.controls['passport_place_of_issue'].hasError('validKey')">
-                                                                    <div>Please item from list.</div>
-                                                                </mat-error>
-                                                                <mat-error
-                                                                    *ngIf="form.controls['passport_place_of_issue'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Date of Issue: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill">
-                                                                <input class="input-date subfield-value-input" type="text" matInput
-                                                                    (click)="adpicker1.open()" formControlName="passport_date_of_issue"
-                                                                    [matDatepicker]="adpicker1" placeholder="Choose a date" />
-                                                                <mat-datepicker-toggle matSuffix [for]="adpicker1"></mat-datepicker-toggle>
-                                                                <mat-datepicker #adpicker1></mat-datepicker>
-                                                                <mat-error *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Date of Expiry: <span class="fr">*</span></label>
-                                                            <mat-form-field appearance="fill">
-                                                                <input class="input-date subfield-value-input" type="text" matInput
-                                                                    (click)="adpicker2.open()" formControlName="passport_date_of_expiry"
-                                                                    [matDatepicker]="adpicker2" placeholder="Choose a date" />
-                                                                <mat-datepicker-toggle matSuffix [for]="adpicker2"></mat-datepicker-toggle>
-                                                                <mat-datepicker #adpicker2></mat-datepicker>
-                                                                <mat-error *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
-                                                                    This field is required.
-                                                                </mat-error>
-                                                            </mat-form-field>
-                                                        </div>
-                        
-                                                        <div class="subfield-container subfield-container-0">
-                                                            <label class="subfield-label">Note <span class="fr">*</span>: Your passport expiry
-                                                                date must be at
-                                                                least six months before this event starts.</label>
-                                                        </div>
-                        
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="rightside-container">
-                                                <div class="attachement-file-container">
-                                                    <p>Attach Scanned Copy of Passport</p>
-                                                    <p class="p-note"><strong>Note:</strong> The attached copy passport must include photo page.
-                                                    </p>
-                        
-                                                    <div class="photo-container">
-                                                        <div class="btn-close" *ngIf="CP_URL">
-                                                            <button mat-icon-button (click)="onRemovePhotoCP()">
-                                                                <mat-icon class="mat-18">close</mat-icon>
-                                                            </button>
-                                                        </div>
-                                                        <ng-container *ngIf="CP_URL">
-                                                            <img [src]="CP_URL" />
-                                                        </ng-container>
-                                                        <ng-container *ngIf="!CP_URL">
-                                                            <p class="main" (click)="photoFileCP.click()">
-                                                                <mat-icon class="mat-icon" role="img">
-                                                                    add_photo_alternate
-                                                                </mat-icon>
-                                                                Photo
-                                                            </p>
-                                                            <p class="sub-main">(COPY OF PASSPORT<span class="fr">*</span>)</p>
-                                                        </ng-container>
-                                                        <input #photoFileCP type="file" accept='image/*' (change)="onSelectedFileCP($event)"
-                                                            style="display:none;" />
-                        
-                                                        <div (click)="photoFileCP.click()" class="change-profile">
-                                                            <mat-icon class="mat-icon" role="img">
-                                                                photo_camera
-                                                            </mat-icon>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                        
-                                        <div class="blocks-container">
-                                            <div class="leftside-container" style="border-right: 0px;">
-                                                <div class="field-container" style="border-bottom: 0px;">
-                                                    <label class="label subfield-title">Flight Details</label>
-                        
-                                                    <div class="table-0-unresponsive-container">
-                                                        <table class="table-0">
-                                                            <tr>
-                                                                <td>Date Time of Arrival</td>
-                                                                <td class="td-input">
-                                                                    <div class="input-flight">
-                                                                        <div class="input-r">
-                                                                            <ng-container class="for-display-input">
-                                                                                <input (change)="inputChanged($event,1)" class="input-date" type="text" (click)="adpicker5.open()"
-                                                                                formControlName="arrival_date" [matDatepicker]="adpicker5"
-                                                                                placeholder="Choose a date" />
-                                                                            <mat-datepicker-toggle matSuffix [for]="adpicker5">
-                                                                            </mat-datepicker-toggle>
-                                                                            <mat-datepicker #adpicker5></mat-datepicker>
-                                                                            </ng-container>
-                                                                            <p class="for-display-print" id="print1">{{form.controls['arrival_date'].value}}</p>
-                                                                        </div>
-                                                                        <div class="input-l">
-                                                                            <h4>Time</h4>
-                                                                            <ng-container class="for-display-input">
-                                                                                <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="arrival_date_hh"
-                                                                                placeholder="HH">
-                                                                            <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="arrival_date_mm"
-                                                                                placeholder="MM">
-                                                                            </ng-container>
-                                                                            <p class="for-display-print" id="print1">{{form.controls['arrival_date_hh'].value}}</p>
-                                                                            <p class="for-display-print-one" id="print1">{{form.controls['arrival_date_mm'].value}}</p>
-                                                                        </div>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <div class="page-container form-page-container" id="print">
+                                <div class="header-box-container">
+                                    <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
+                                    <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
+                                    <p class="location">Phnom Penh, Cambodia</p>
+                                </div>
+
+                                <div class="form-name-description-container">
+                                    <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name :
+                                        auth?.profile?.member?.name}}</h1>
+                                    <div class="form-desription-container">
+                                        <p>
+                                            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference
+                                            Organizing Committee via
+                                            email to
+                                            <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not
+                                            later than
+                                            30<sup>th</sup> January
+                                            2022.
+                                        </p>
+                                        <p *ngIf="auth?.contact">
+                                            Contact person (Name): {{auth?.contact?.name}}, (Designation):
+                                            {{auth?.contact?.designation}},
+                                            (Mobile): {{auth?.contact?.phone}}, (Email): <a
+                                                [href]="mailText">{{auth?.contact?.email}}</a>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="section-container">
+                                    <h1 class="section-title">1. SPOUSE</h1>
+                                    <div class="section-content">
+                                        <table>
+                                            <tr>
+                                                <td>
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container">
+                                                            <div class="field-container field-container-0">
+                                                                <label class="label">Salutation/Title: <span
+                                                                        class="fr">*</span></label>
+                                                                <mat-form-field appearance="fill"
+                                                                    class="for-display-input">
+                                                                    <input (change)="inputChanged($event,1)"
+                                                                        formControlName="title" matInput
+                                                                        placeholder="Enter salutation / title">
+                                                                    <mat-error
+                                                                        *ngIf="form.controls['title'].hasError('required')">
+                                                                        This field is required.
+                                                                    </mat-error>
+                                                                </mat-form-field>
+                                                                <p class="for-display-print" id="print1">
+                                                                    {{form.controls['title'].value}}</p>
+                                                            </div>
+
+                                                            <div class="field-container field-container-0">
+                                                                <label class="label">Full Name: <span
+                                                                        class="fr">*</span></label>
+                                                                <mat-form-field appearance="fill"
+                                                                    class="for-display-input">
+                                                                    <input (change)="inputChanged($event,1)"
+                                                                        formControlName="full_name" matInput
+                                                                        placeholder="Enter full name">
+                                                                    <mat-error
+                                                                        *ngIf="form.controls['full_name'].hasError('required')">
+                                                                        This field is required.
+                                                                    </mat-error>
+                                                                </mat-form-field>
+                                                                <p class="for-display-print" id="print1">
+                                                                    {{form.controls['full_name'].value}}</p>
+                                                            </div>
+
+                                                            <div class="field-container field-container-0">
+                                                                <label class="label">Position/Rank: <span
+                                                                        class="fr">*</span></label>
+                                                                <mat-form-field appearance="fill"
+                                                                    class="for-display-input">
+                                                                    <input (change)="inputChanged($event,1)"
+                                                                        formControlName="rank" matInput
+                                                                        placeholder="Enter position / rank">
+                                                                    <mat-error
+                                                                        *ngIf="form.controls['rank'].hasError('required')">
+                                                                        This field is required.
+                                                                    </mat-error>
+                                                                </mat-form-field>
+                                                                <p class="for-display-print" id="print1">
+                                                                    {{form.controls['rank'].value}}</p>
+                                                            </div>
+
+                                                            <div class="field-container field-container-0">
+                                                                <label class="label">Gender: <span
+                                                                        class="fr">*</span></label>
+                                                                <mat-form-field appearance="fill">
+                                                                    <mat-select class="c-select"
+                                                                        formControlName="gender"
+                                                                        [compareWith]="compareObjects">
+                                                                        <mat-option *ngFor="let item of genderList;"
+                                                                            [value]="item">
+                                                                            {{ item?.text }}
+                                                                        </mat-option>
+                                                                    </mat-select>
+                                                                    <mat-error
+                                                                        *ngIf="form.controls['gender'].hasError('required')">
+                                                                        This field is required.
+                                                                    </mat-error>
+                                                                </mat-form-field>
+                                                            </div>
+
+                                                            <div class="field-container field-container-0">
+                                                                <label class="label">Preferred Name on Identification
+                                                                    Pass:</label>
+                                                                <mat-form-field appearance="fill"
+                                                                    class="for-display-input">
+                                                                    <input (change)="inputChanged($event,1)"
+                                                                        formControlName="name_on_identification_pass"
+                                                                        matInput placeholder="Enter preferred name">
+                                                                </mat-form-field>
+                                                                <p class="for-display-print" id="print1">
+                                                                    {{form.controls['name_on_identification_pass'].value}}
+                                                                </p>
+                                                            </div>
+
+                                                            <div class="field-container field-container-0 dc">
+                                                                <label class="label subfield-title">Covid-19
+                                                                    Vaccination</label>
+                                                                <label class="subfield-subtitle tc">Regarding to SOP of
+                                                                    ministry of health of Cambodia, fully vaccinated
+                                                                    must be required.</label>
+                                                                <div class="input-checkboxes-container">
+                                                                    <mat-selection-list [compareWith]="compareObjects"
+                                                                        class="mat-option-case" #covidV
+                                                                        formControlName="covid">
+                                                                        <mat-list-option class="no-padding"
+                                                                            [selected]="item|checkedItem:covidSelected?.key"
+                                                                            [value]="item" checkboxPosition="before"
+                                                                            *ngFor="let item of covidList;let i=index">
+                                                                            {{item?.text}}
+                                                                        </mat-list-option>
+                                                                    </mat-selection-list>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="field-container">
+                                                                <label class="label subfield-title">Contact
+                                                                    Details</label>
+
+                                                                <div class="subfields-container">
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Organization:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill"
+                                                                            class="for-display-input">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="organization" matInput
+                                                                                placeholder="Enter organization">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['organization'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['organization'].value}}</p>
                                                                     </div>
-                                                                </td>
-                                                                <td>Flight No.</td>
-                                                                <td class="td-input">
-                                                                    <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter flight no."
-                                                                        formControlName="arrival_date_flight_no">
-                                                                        <p class="for-display-print" id="print1">{{form.controls['arrival_date_flight_no'].value}}</p>
-                                                                </td>
-                                                                <td>Airline</td>
-                                                                <td class="td-input">
-                                                                    <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter airline's name"
-                                                                        formControlName="arrival_date_airline">
-                                                                        <p class="for-display-print" id="print1">{{form.controls['arrival_date_airline'].value}}</p>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Date Time of Departure</td>
-                                                                <td class="td-input">
-                                                                    <div class="input-flight">
-                                                                        <div class="input-r">
-                                                                            <ng-container class="for-display-input">
-                                                                                <input (change)="inputChanged($event,1)" class="input-date" type="text" (click)="adpicker6.open()"
-                                                                                formControlName="departure_date" [matDatepicker]="adpicker6"
-                                                                                placeholder="Choose a date" />
-                                                                            <mat-datepicker-toggle matSuffix [for]="adpicker6">
-                                                                            </mat-datepicker-toggle>
-                                                                            <mat-datepicker #adpicker6></mat-datepicker>
-                                                                            </ng-container>
-                                                                            <p class="for-display-print" id="print1">{{form.controls['departure_date'].value}}</p>
-                                                                        </div>
-                                                                        <div class="input-l">
-                                                                            <h4>Time</h4>
-                                                                            <ng-container class="for-display-input">
-                                                                                <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="departure_date_hh"
-                                                                                placeholder="HH">
-                                                                            <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="departure_date_mm"
-                                                                                placeholder="MM">
-                                                                            </ng-container>
-                                                                            <p class="for-display-print" id="print1">{{form.controls['departure_date_hh'].value}}</p>
-                                                                            <p class="for-display-print-one" id="print1">{{form.controls['departure_date_mm'].value}}</p>
-                                                                            
-                                                                        </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Address of
+                                                                            Organization: <span
+                                                                                class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill"
+                                                                            class="for-display-input">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="organization_address"
+                                                                                matInput placeholder="Enter address">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['organization_address'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['organization_address'].value}}
+                                                                        </p>
                                                                     </div>
-                                                                </td>
-                                                                <td>Flight No.</td>
-                                                                <td class="td-input">
-                                                                    <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter flight no."
-                                                                        formControlName="departure_date_flight_no">
-                                                                        <p class="for-display-print" id="print1">{{form.controls['departure_date_flight_no'].value}}</p>
-                                                                </td>
-                                                                <td>Airline</td>
-                                                                <td class="td-input">
-                                                                    <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter airline's name"
-                                                                        formControlName="departure_date_airline">
-                                                                        <p class="for-display-print" id="print1">{{form.controls['departure_date_airline'].value}}</p>
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </div>
-                        
-                                                    <div class="table-0-responsive-container">
-                                                        <table class="table-0">
-                                                            <tr>
-                                                                <td>Date Time of Arrival</td>
-                                                                <td class="td-input">
-                                                                    <div class="input-flight">
-                                                                        <div class="input-r">
-                                                                            <input class="input-date" type="text" (click)="adpicker3.open()"
-                                                                                formControlName="arrival_date" [matDatepicker]="adpicker3"
-                                                                                placeholder="Choose a date" />
-                                                                            <mat-datepicker-toggle matSuffix [for]="adpicker3">
-                                                                            </mat-datepicker-toggle>
-                                                                            <mat-datepicker #adpicker3></mat-datepicker>
-                                                                        </div>
-                                                                        <div class="input-l">
-                                                                            <h4>Time</h4>
-                                                                            <input class="hm" type="text" formControlName="arrival_date_hh"
-                                                                                placeholder="HH">
-                                                                            <input class="hm" type="text" formControlName="arrival_date_mm"
-                                                                                placeholder="MM">
-                                                                        </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Telephone no:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill"
+                                                                            class="for-display-input">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="telephone_no" matInput
+                                                                                placeholder="Enter telephone no">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['telephone_no'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['telephone_no'].value}}</p>
                                                                     </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Flight No.</td>
-                                                                <td class="td-input">
-                                                                    <input type="text" placeholder="Enter flight no."
-                                                                        formControlName="arrival_date_flight_no">
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Airline</td>
-                                                                <td class="td-input">
-                                                                    <input type="text" placeholder="Enter airline's name"
-                                                                        formControlName="arrival_date_airline">
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                        
-                                                        <table class="table-0">
-                                                            <tr>
-                                                                <td>Date Time of Departure</td>
-                                                                <td class="td-input">
-                                                                    <div class="input-flight">
-                                                                        <div class="input-r">
-                                                                            <input class="input-date" type="text" (click)="adpicker4.open()"
-                                                                                formControlName="departure_date" [matDatepicker]="adpicker4"
-                                                                                placeholder="Choose a date" />
-                                                                            <mat-datepicker-toggle matSuffix [for]="adpicker4">
-                                                                            </mat-datepicker-toggle>
-                                                                            <mat-datepicker #adpicker4></mat-datepicker>
-                                                                        </div>
-                                                                        <div class="input-l">
-                                                                            <h4>Time</h4>
-                                                                            <input class="hm" type="text" formControlName="departure_date_hh"
-                                                                                placeholder="HH">
-                                                                            <input class="hm" type="text" formControlName="departure_date_mm"
-                                                                                placeholder="MM">
-                                                                        </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Mobile no: <span
+                                                                                class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill"
+                                                                            class="for-display-input">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="mobile_no" matInput
+                                                                                placeholder="Enter mobile no">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['mobile_no'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['mobile_no'].value}}</p>
                                                                     </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Flight No.</td>
-                                                                <td class="td-input">
-                                                                    <input type="text" placeholder="Enter flight no."
-                                                                        formControlName="departure_date_flight_no">
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Airline</td>
-                                                                <td class="td-input">
-                                                                    <input type="text" placeholder="Enter airline's name"
-                                                                        formControlName="departure_date_airline">
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </div>
-                        
-                                                    <div class="label-input-container">
-                                                        <label class="label">Others (please specify):</label>
-                                                        <input (change)="inputChanged($event,1)" class="for-display-input" placeholder="Enter description" formControlName="flight_other">
-                                                        <p class="for-display-print" id="print1">{{form.controls['flight_other'].value}}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                        
-                                        <div class="blocks-container">
-                                            <div class="leftside-container" style="border-right: 0px;">
-                                                <div class="field-container">
-                                                    <label class="label subfield-title">Dietary Restrictions</label>
-                                                    <label class="subfield-subtitle">(All meals are provided is Halal Certified)</label>
-                        
-                                                    <div class="input-checkboxes-container">
-                        
-                                                        <section>
-                                                            <mat-checkbox formControlName="meal_vegetarian"
-                                                                (change)="onChangeMeaVegetarian($event)">Vegetarian
-                                                            </mat-checkbox>
-                                                        </section>
-                        
-                                                        <div class="d-meal">
-                                                            <section>
-                                                                <mat-checkbox formControlName="meal_other" (change)="onChangeMealOther($event)">
-                                                                    Others (please
-                                                                    specify):
-                                                                </mat-checkbox>
-                                                            </section>
-                        
-                                                            <div class="label-checkbox-container">
-                                                                <input type="text" placeholder="Enter your options"
-                                                                    formControlName="meal_other_description">
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label"
+                                                                            class="for-display-input">Fax no:</label>
+                                                                        <mat-form-field appearance="fill">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="fax_no" matInput
+                                                                                placeholder="Enter fax no">
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['fax_no'].value}}</p>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Email address:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill"
+                                                                            class="for-display-input">
+                                                                            <input (change)="inputChanged($event,1)"
+                                                                                formControlName="email" matInput
+                                                                                placeholder="Enter email">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['email'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                            <mat-error
+                                                                                *ngIf="email.invalid && !form.controls['email'].hasError('required')">
+                                                                                This field is wrong email format.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                        <p class="for-display-print" id="print1">
+                                                                            {{form.controls['email'].value}}</p>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
-                        
+                                                        <div class="rightside-container">
+                                                            <div class="btn-close-profile" *ngIf="URL">
+                                                                <button mat-icon-button (click)="onRemovePhoto()">
+                                                                    <mat-icon class="mat-18">close</mat-icon>
+                                                                </button>
+                                                            </div>
+                                                            <div class="photo-container">
+                                                                <ng-container *ngIf="URL">
+                                                                    <img [src]="URL" />
+                                                                </ng-container>
+                                                                <ng-container *ngIf="!URL">
+                                                                    <p class="main" (click)="photoFile.click()">
+                                                                        <mat-icon class="mat-icon" role="img">
+                                                                            add_photo_alternate
+                                                                        </mat-icon>
+                                                                        Photo
+                                                                    </p>
+                                                                    <p class="sub-main">(PASSPORT SIZE<span
+                                                                            class="fr">*</span>)</p>
+                                                                </ng-container>
+                                                                <input #photoFile type="file" accept='image/*'
+                                                                    (change)="onSelectedFile($event)"
+                                                                    style="display:none;" />
+
+                                                                <div (click)="photoFile.click()" class="change-profile">
+                                                                    <mat-icon class="mat-icon" role="img">
+                                                                        photo_camera
+                                                                    </mat-icon>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
-                                
-                
-                              
-                
-                                <!-- <div class="blocks-container">
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <table>
+                                            <tr>
+                                                <td>
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container">
+                                                            <div class="field-container pb">
+                                                                <label class="label subfield-title">Passport
+                                                                    Details</label>
+
+                                                                <div class="subfields-container">
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Passport No: <span
+                                                                                class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill">
+                                                                            <input formControlName="passport_no"
+                                                                                matInput
+                                                                                placeholder="Enter passport no">
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['passport_no'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Place of Issue:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill">
+                                                                            <input
+                                                                                class="autocomplete subfield-value-input"
+                                                                                type="text"
+                                                                                [matAutocomplete]="autoCountry" matInput
+                                                                                formControlName="passport_place_of_issue">
+                                                                            <mat-autocomplete
+                                                                                #autoCountry="matAutocomplete"
+                                                                                [displayWith]="displayItemCountry">
+                                                                                <mat-option
+                                                                                    *ngFor="let state of filteredStatesCountry"
+                                                                                    [value]="state">
+                                                                                    {{state?.en_short_name }}
+                                                                                </mat-option>
+                                                                            </mat-autocomplete>
+                                                                            <mat-error class="error-message"
+                                                                                *ngIf="form.controls['passport_place_of_issue'].hasError('validKey')">
+                                                                                <div>Please item from list.</div>
+                                                                            </mat-error>
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['passport_place_of_issue'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Date of Issue:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill">
+                                                                            <input
+                                                                                class="input-date subfield-value-input"
+                                                                                type="text" matInput
+                                                                                (click)="adpicker1.open()"
+                                                                                formControlName="passport_date_of_issue"
+                                                                                [matDatepicker]="adpicker1"
+                                                                                placeholder="Choose a date" />
+                                                                            <mat-datepicker-toggle matSuffix
+                                                                                [for]="adpicker1">
+                                                                            </mat-datepicker-toggle>
+                                                                            <mat-datepicker #adpicker1></mat-datepicker>
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Date of Expiry:
+                                                                            <span class="fr">*</span></label>
+                                                                        <mat-form-field appearance="fill">
+                                                                            <input
+                                                                                class="input-date subfield-value-input"
+                                                                                type="text" matInput
+                                                                                (click)="adpicker2.open()"
+                                                                                formControlName="passport_date_of_expiry"
+                                                                                [matDatepicker]="adpicker2"
+                                                                                placeholder="Choose a date" />
+                                                                            <mat-datepicker-toggle matSuffix
+                                                                                [for]="adpicker2">
+                                                                            </mat-datepicker-toggle>
+                                                                            <mat-datepicker #adpicker2></mat-datepicker>
+                                                                            <mat-error
+                                                                                *ngIf="form.controls['passport_date_of_issue'].hasError('required')">
+                                                                                This field is required.
+                                                                            </mat-error>
+                                                                        </mat-form-field>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="subfield-container subfield-container-0">
+                                                                        <label class="subfield-label">Note <span
+                                                                                class="fr">*</span>: Your passport
+                                                                            expiry
+                                                                            date must be at
+                                                                            least six months before this event
+                                                                            starts.</label>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="rightside-container">
+                                                            <div class="attachement-file-container">
+                                                                <p>Attach Scanned Copy of Passport</p>
+                                                                <p class="p-note"><strong>Note:</strong> The attached
+                                                                    copy passport must include photo page.
+                                                                </p>
+
+                                                                <div class="photo-container">
+                                                                    <div class="btn-close" *ngIf="CP_URL">
+                                                                        <button mat-icon-button
+                                                                            (click)="onRemovePhotoCP()">
+                                                                            <mat-icon class="mat-18">close</mat-icon>
+                                                                        </button>
+                                                                    </div>
+                                                                    <ng-container *ngIf="CP_URL">
+                                                                        <img [src]="CP_URL" />
+                                                                    </ng-container>
+                                                                    <ng-container *ngIf="!CP_URL">
+                                                                        <p class="main" (click)="photoFileCP.click()">
+                                                                            <mat-icon class="mat-icon" role="img">
+                                                                                add_photo_alternate
+                                                                            </mat-icon>
+                                                                            Photo
+                                                                        </p>
+                                                                        <p class="sub-main">(COPY OF PASSPORT<span
+                                                                                class="fr">*</span>)</p>
+                                                                    </ng-container>
+                                                                    <input #photoFileCP type="file" accept='image/*'
+                                                                        (change)="onSelectedFileCP($event)"
+                                                                        style="display:none;" />
+
+                                                                    <div (click)="photoFileCP.click()"
+                                                                        class="change-profile">
+                                                                        <mat-icon class="mat-icon" role="img">
+                                                                            photo_camera
+                                                                        </mat-icon>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container" style="border-bottom: 0px;">
+                                                                <label class="label subfield-title">Flight
+                                                                    Details</label>
+
+                                                                <div class="table-0-unresponsive-container">
+                                                                    <table class="table-0">
+                                                                        <tr>
+                                                                            <td>Date Time of Arrival</td>
+                                                                            <td class="td-input">
+                                                                                <div class="input-flight">
+                                                                                    <div class="input-r">
+                                                                                        <ng-container
+                                                                                            class="for-display-input">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="input-date"
+                                                                                                type="text"
+                                                                                                (click)="adpicker5.open()"
+                                                                                                formControlName="arrival_date"
+                                                                                                [matDatepicker]="adpicker5"
+                                                                                                placeholder="Choose a date" />
+                                                                                            <mat-datepicker-toggle
+                                                                                                matSuffix
+                                                                                                [for]="adpicker5">
+                                                                                            </mat-datepicker-toggle>
+                                                                                            <mat-datepicker #adpicker5>
+                                                                                            </mat-datepicker>
+                                                                                        </ng-container>
+                                                                                        <p class="for-display-print"
+                                                                                            id="print1">
+                                                                                            {{form.controls['arrival_date'].value}}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                    <div class="input-l">
+                                                                                        <h4>Time</h4>
+                                                                                        <ng-container
+                                                                                            class="for-display-input">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="hm" type="text"
+                                                                                                formControlName="arrival_date_hh"
+                                                                                                placeholder="HH">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="hm" type="text"
+                                                                                                formControlName="arrival_date_mm"
+                                                                                                placeholder="MM">
+                                                                                        </ng-container>
+                                                                                        <p class="for-display-print"
+                                                                                            id="print1">
+                                                                                            {{form.controls['arrival_date_hh'].value}}
+                                                                                        </p>
+                                                                                        <p class="for-display-print-one"
+                                                                                            id="print1">
+                                                                                            {{form.controls['arrival_date_mm'].value}}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td>Flight No.</td>
+                                                                            <td class="td-input">
+                                                                                <input (change)="inputChanged($event,1)"
+                                                                                    class="for-display-input"
+                                                                                    type="text"
+                                                                                    placeholder="Enter flight no."
+                                                                                    formControlName="arrival_date_flight_no">
+                                                                                <p class="for-display-print"
+                                                                                    id="print1">
+                                                                                    {{form.controls['arrival_date_flight_no'].value}}
+                                                                                </p>
+                                                                            </td>
+                                                                            <td>Airline</td>
+                                                                            <td class="td-input">
+                                                                                <input (change)="inputChanged($event,1)"
+                                                                                    class="for-display-input"
+                                                                                    type="text"
+                                                                                    placeholder="Enter airline's name"
+                                                                                    formControlName="arrival_date_airline">
+                                                                                <p class="for-display-print"
+                                                                                    id="print1">
+                                                                                    {{form.controls['arrival_date_airline'].value}}
+                                                                                </p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Date Time of Departure</td>
+                                                                            <td class="td-input">
+                                                                                <div class="input-flight">
+                                                                                    <div class="input-r">
+                                                                                        <ng-container
+                                                                                            class="for-display-input">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="input-date"
+                                                                                                type="text"
+                                                                                                (click)="adpicker6.open()"
+                                                                                                formControlName="departure_date"
+                                                                                                [matDatepicker]="adpicker6"
+                                                                                                placeholder="Choose a date" />
+                                                                                            <mat-datepicker-toggle
+                                                                                                matSuffix
+                                                                                                [for]="adpicker6">
+                                                                                            </mat-datepicker-toggle>
+                                                                                            <mat-datepicker #adpicker6>
+                                                                                            </mat-datepicker>
+                                                                                        </ng-container>
+                                                                                        <p class="for-display-print"
+                                                                                            id="print1">
+                                                                                            {{form.controls['departure_date'].value}}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                    <div class="input-l">
+                                                                                        <h4>Time</h4>
+                                                                                        <ng-container
+                                                                                            class="for-display-input">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="hm" type="text"
+                                                                                                formControlName="departure_date_hh"
+                                                                                                placeholder="HH">
+                                                                                            <input
+                                                                                                (change)="inputChanged($event,1)"
+                                                                                                class="hm" type="text"
+                                                                                                formControlName="departure_date_mm"
+                                                                                                placeholder="MM">
+                                                                                        </ng-container>
+                                                                                        <p class="for-display-print"
+                                                                                            id="print1">
+                                                                                            {{form.controls['departure_date_hh'].value}}
+                                                                                        </p>
+                                                                                        <p class="for-display-print-one"
+                                                                                            id="print1">
+                                                                                            {{form.controls['departure_date_mm'].value}}
+                                                                                        </p>
+
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td>Flight No.</td>
+                                                                            <td class="td-input">
+                                                                                <input (change)="inputChanged($event,1)"
+                                                                                    class="for-display-input"
+                                                                                    type="text"
+                                                                                    placeholder="Enter flight no."
+                                                                                    formControlName="departure_date_flight_no">
+                                                                                <p class="for-display-print"
+                                                                                    id="print1">
+                                                                                    {{form.controls['departure_date_flight_no'].value}}
+                                                                                </p>
+                                                                            </td>
+                                                                            <td>Airline</td>
+                                                                            <td class="td-input">
+                                                                                <input (change)="inputChanged($event,1)"
+                                                                                    class="for-display-input"
+                                                                                    type="text"
+                                                                                    placeholder="Enter airline's name"
+                                                                                    formControlName="departure_date_airline">
+                                                                                <p class="for-display-print"
+                                                                                    id="print1">
+                                                                                    {{form.controls['departure_date_airline'].value}}
+                                                                                </p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+
+                                                                <div class="table-0-responsive-container">
+                                                                    <table class="table-0">
+                                                                        <tr>
+                                                                            <td>Date Time of Arrival</td>
+                                                                            <td class="td-input">
+                                                                                <div class="input-flight">
+                                                                                    <div class="input-r">
+                                                                                        <input class="input-date"
+                                                                                            type="text"
+                                                                                            (click)="adpicker3.open()"
+                                                                                            formControlName="arrival_date"
+                                                                                            [matDatepicker]="adpicker3"
+                                                                                            placeholder="Choose a date" />
+                                                                                        <mat-datepicker-toggle matSuffix
+                                                                                            [for]="adpicker3">
+                                                                                        </mat-datepicker-toggle>
+                                                                                        <mat-datepicker #adpicker3>
+                                                                                        </mat-datepicker>
+                                                                                    </div>
+                                                                                    <div class="input-l">
+                                                                                        <h4>Time</h4>
+                                                                                        <input class="hm" type="text"
+                                                                                            formControlName="arrival_date_hh"
+                                                                                            placeholder="HH">
+                                                                                        <input class="hm" type="text"
+                                                                                            formControlName="arrival_date_mm"
+                                                                                            placeholder="MM">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Flight No.</td>
+                                                                            <td class="td-input">
+                                                                                <input type="text"
+                                                                                    placeholder="Enter flight no."
+                                                                                    formControlName="arrival_date_flight_no">
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Airline</td>
+                                                                            <td class="td-input">
+                                                                                <input type="text"
+                                                                                    placeholder="Enter airline's name"
+                                                                                    formControlName="arrival_date_airline">
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+
+                                                                    <table class="table-0">
+                                                                        <tr>
+                                                                            <td>Date Time of Departure</td>
+                                                                            <td class="td-input">
+                                                                                <div class="input-flight">
+                                                                                    <div class="input-r">
+                                                                                        <input class="input-date"
+                                                                                            type="text"
+                                                                                            (click)="adpicker4.open()"
+                                                                                            formControlName="departure_date"
+                                                                                            [matDatepicker]="adpicker4"
+                                                                                            placeholder="Choose a date" />
+                                                                                        <mat-datepicker-toggle matSuffix
+                                                                                            [for]="adpicker4">
+                                                                                        </mat-datepicker-toggle>
+                                                                                        <mat-datepicker #adpicker4>
+                                                                                        </mat-datepicker>
+                                                                                    </div>
+                                                                                    <div class="input-l">
+                                                                                        <h4>Time</h4>
+                                                                                        <input class="hm" type="text"
+                                                                                            formControlName="departure_date_hh"
+                                                                                            placeholder="HH">
+                                                                                        <input class="hm" type="text"
+                                                                                            formControlName="departure_date_mm"
+                                                                                            placeholder="MM">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Flight No.</td>
+                                                                            <td class="td-input">
+                                                                                <input type="text"
+                                                                                    placeholder="Enter flight no."
+                                                                                    formControlName="departure_date_flight_no">
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Airline</td>
+                                                                            <td class="td-input">
+                                                                                <input type="text"
+                                                                                    placeholder="Enter airline's name"
+                                                                                    formControlName="departure_date_airline">
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+
+                                                                <div class="label-input-container">
+                                                                    <label class="label">Others (please
+                                                                        specify):</label>
+                                                                    <input (change)="inputChanged($event,1)"
+                                                                        class="for-display-input"
+                                                                        placeholder="Enter description"
+                                                                        formControlName="flight_other">
+                                                                    <p class="for-display-print" id="print1">
+                                                                        {{form.controls['flight_other'].value}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="blocks-container">
+                                                        <div class="leftside-container" style="border-right: 0px;">
+                                                            <div class="field-container">
+                                                                <label class="label subfield-title">Dietary
+                                                                    Restrictions</label>
+                                                                <label class="subfield-subtitle">(All meals are provided
+                                                                    is Halal Certified)</label>
+
+                                                                <div class="input-checkboxes-container">
+
+                                                                    <section>
+                                                                        <mat-checkbox formControlName="meal_vegetarian"
+                                                                            (change)="onChangeMeaVegetarian($event)">
+                                                                            Vegetarian
+                                                                        </mat-checkbox>
+                                                                    </section>
+
+                                                                    <div class="d-meal">
+                                                                        <section>
+                                                                            <mat-checkbox formControlName="meal_other"
+                                                                                (change)="onChangeMealOther($event)">
+                                                                                Others (please
+                                                                                specify):
+                                                                            </mat-checkbox>
+                                                                        </section>
+
+                                                                        <div class="label-checkbox-container">
+                                                                            <input type="text"
+                                                                                placeholder="Enter your options"
+                                                                                formControlName="meal_other_description">
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+
+
+
+                                        <!-- <div class="blocks-container">
                                     <div class="leftside-container" style="border-right: 0px;">
                                         <div class="field-container">
                                             <label class="label subfield-title">Hotel Accommodation</label>
@@ -831,33 +1055,37 @@
                                         </div>
                                     </div>
                                 </div> -->
-                            </div>
-                
-                            <p class="note-p">
-                                By filling this form, I hereby present my consent to CNP to collect, process, and use my personal data
-                                for the
-                                purposes of processing my registration, and for the other uses in accordance with the existing Cambodian
-                                laws,
-                                and regulations.
-                            </p>
-                        </div>
-                        <div class="form-action-submit">
-                            <div class="page-action-container">
-                                <div class="note-submit" *ngIf="!ITEM">
-                                    <p>All red star (<span class="fr">*</span>) fields are required.</p>
+                                    </div>
+
+                                    <p class="note-p">
+                                        By filling this form, I hereby present my consent to CNP to collect, process,
+                                        and use my personal data
+                                        for the
+                                        purposes of processing my registration, and for the other uses in accordance
+                                        with the existing Cambodian
+                                        laws,
+                                        and regulations.
+                                    </p>
                                 </div>
-                                <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
-                                    Draft</button>
-                                <button mat-button [disabled]="store?.process" (click)="_save(form?.value)"
-                                    class="smbtn">Submit</button>
+                                <div class="form-action-submit">
+                                    <div class="page-action-container">
+                                        <div class="note-submit" *ngIf="!ITEM">
+                                            <p>All red star (<span class="fr">*</span>) fields are required.</p>
+                                        </div>
+                                        <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted"
+                                            [disabled]="store?.process || process" (click)="_saveDraft(form?.value)"
+                                            class="smbtn btn-l">Save
+                                            Draft</button>
+                                        <button mat-button [disabled]="store?.process || process"
+                                            (click)="_save(form?.value)" class="smbtn">Submit</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                </td>
+                    </td>
                 </tr>
-                </tbody>
-                </table>
+            </tbody>
+        </table>
     </div>
-    
+
 </form>

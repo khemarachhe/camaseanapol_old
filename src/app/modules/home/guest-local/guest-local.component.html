@@ -3,10 +3,10 @@
     <div class="btn-print">
         <div class="flex1"></div>
         <button mat-button class="options-dashboard" (click)="print()">
-          <i class="material-icons">print</i>
-          <span>Print</span>
+            <i class="material-icons">print</i>
+            <span>Print</span>
         </button>
-      </div>
+    </div>
     <div class="close-abs-button">
         <button mat-icon-button [routerLink]="['/']">
             <mat-icon class="mat-18">arrow_back</mat-icon>
@@ -29,88 +29,104 @@
     </div>
     <div class="report-wrapper" id="printD">
         <table>
-          <tbody>
-            <tr>
-                <td>
-                <div class="page">
-                    <div class="page-container form-page-container" id="print">
-                        <div class="header-box-container">
-                            <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
-                            <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
-                            <p class="location">Phnom Penh, Cambodia</p>
-                        </div>
-                
-                        <div class="form-name-description-container">
-                            <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name : auth?.profile?.member?.name}}</h1>
-                            <div class="form-desription-container">
-                                <p>
-                                    This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference Organizing Committee via
-                                    email to
-                                    <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not later than
-                                    30<sup>th</sup> January
-                                    2022.
-                                </p>
-                                <p *ngIf="auth?.contact">
-                                    Contact person (Name): {{auth?.contact?.name}}, (Designation): {{auth?.contact?.designation}},
-                                    (Mobile): {{auth?.contact?.phone}}, (Email): <a [href]="mailText">{{auth?.contact?.email}}</a>
-                                </p>
-                            </div>
-                        </div>
-                
-                        <div class="section-container">
-                            <h1 class="section-title">1. Guest Local</h1>
-                            <div class="section-content">
-                
-                                <div class="blocks-container">
-                                    <div class="leftside-container">
-                                        <div class="field-container field-container-0">
-                                            <label class="label">Salutation/Title: <span class="fr">*</span></label>
-                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                <input (change)="inputChanged($event,1)" formControlName="title" matInput placeholder="Enter salutation / title">
-                                                <mat-error *ngIf="form.controls['title'].hasError('required')">
-                                                    This field is required.
-                                                </mat-error>
-                                            </mat-form-field>
-                                            <p class="for-display-print" id="print1">{{form.controls['title'].value}}</p>
-                                        </div>
-                
-                                        <div class="field-container field-container-0">
-                                            <label class="label">Full Name: <span class="fr">*</span></label>
-                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                <input (change)="inputChanged($event,1)" formControlName="full_name" matInput placeholder="Enter full name">
-                                                <mat-error *ngIf="form.controls['full_name'].hasError('required')">
-                                                    This field is required.
-                                                </mat-error>
-                                            </mat-form-field>
-                                            <p class="for-display-print" id="print1">{{form.controls['full_name'].value}}</p>
-                                        </div>
-                
-                                        <div class="field-container field-container-0">
-                                            <label class="label">Position/Rank: <span class="fr">*</span></label>
-                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                <input (change)="inputChanged($event,1)" formControlName="rank" matInput placeholder="Enter position / rank">
-                                                <mat-error *ngIf="form.controls['rank'].hasError('required')">
-                                                    This field is required.
-                                                </mat-error>
-                                            </mat-form-field>
-                                            <p class="for-display-print" id="print1">{{form.controls['rank'].value}}</p>
-                                        </div>
-                
-                                        <div class="field-container field-container-0">
-                                            <label class="label">Gender: <span class="fr">*</span></label>
-                                            <mat-form-field appearance="fill">
-                                                <mat-select class="c-select" formControlName="gender" [compareWith]="compareObjects">
-                                                    <mat-option *ngFor="let item of genderList;" [value]="item">
-                                                        {{ item?.text }}
-                                                    </mat-option>
-                                                </mat-select>
-                                                <mat-error *ngIf="form.controls['gender'].hasError('required')">
-                                                    This field is required.
-                                                </mat-error>
-                                            </mat-form-field>
-                                        </div>
-                
-                                        <!-- <div class="field-container field-container-0">
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <div class="page-container form-page-container" id="print">
+                                <div class="header-box-container">
+                                    <h1 class="title">40<sup>th</sup> ASEANAPOL CONFERENCE</h1>
+                                    <p class="date">01<sup>st</sup> - 05<sup>th</sup> March 2022</p>
+                                    <p class="location">Phnom Penh, Cambodia</p>
+                                </div>
+
+                                <div class="form-name-description-container">
+                                    <h1 class="form-name">Registration Form - {{ITEM ? ITEM?.member?.name :
+                                        auth?.profile?.member?.name}}</h1>
+                                    <div class="form-desription-container">
+                                        <p>
+                                            This Form must be submitted to the 40<sup>th</sup> ASEANAPOL Conference
+                                            Organizing Committee via
+                                            email to
+                                            <a href="mailto:camaseanapol40@gmail.com">camaseanapol40@gmail.com</a> not
+                                            later than
+                                            30<sup>th</sup> January
+                                            2022.
+                                        </p>
+                                        <p *ngIf="auth?.contact">
+                                            Contact person (Name): {{auth?.contact?.name}}, (Designation):
+                                            {{auth?.contact?.designation}},
+                                            (Mobile): {{auth?.contact?.phone}}, (Email): <a
+                                                [href]="mailText">{{auth?.contact?.email}}</a>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="section-container">
+                                    <h1 class="section-title">1. Guest Local</h1>
+                                    <div class="section-content">
+
+                                        <div class="blocks-container">
+                                            <div class="leftside-container">
+                                                <div class="field-container field-container-0">
+                                                    <label class="label">Salutation/Title: <span
+                                                            class="fr">*</span></label>
+                                                    <mat-form-field appearance="fill" class="for-display-input">
+                                                        <input (change)="inputChanged($event,1)" formControlName="title"
+                                                            matInput placeholder="Enter salutation / title">
+                                                        <mat-error *ngIf="form.controls['title'].hasError('required')">
+                                                            This field is required.
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                    <p class="for-display-print" id="print1">
+                                                        {{form.controls['title'].value}}</p>
+                                                </div>
+
+                                                <div class="field-container field-container-0">
+                                                    <label class="label">Full Name: <span class="fr">*</span></label>
+                                                    <mat-form-field appearance="fill" class="for-display-input">
+                                                        <input (change)="inputChanged($event,1)"
+                                                            formControlName="full_name" matInput
+                                                            placeholder="Enter full name">
+                                                        <mat-error
+                                                            *ngIf="form.controls['full_name'].hasError('required')">
+                                                            This field is required.
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                    <p class="for-display-print" id="print1">
+                                                        {{form.controls['full_name'].value}}</p>
+                                                </div>
+
+                                                <div class="field-container field-container-0">
+                                                    <label class="label">Position/Rank: <span
+                                                            class="fr">*</span></label>
+                                                    <mat-form-field appearance="fill" class="for-display-input">
+                                                        <input (change)="inputChanged($event,1)" formControlName="rank"
+                                                            matInput placeholder="Enter position / rank">
+                                                        <mat-error *ngIf="form.controls['rank'].hasError('required')">
+                                                            This field is required.
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                    <p class="for-display-print" id="print1">
+                                                        {{form.controls['rank'].value}}</p>
+                                                </div>
+
+                                                <div class="field-container field-container-0">
+                                                    <label class="label">Gender: <span class="fr">*</span></label>
+                                                    <mat-form-field appearance="fill">
+                                                        <mat-select class="c-select" formControlName="gender"
+                                                            [compareWith]="compareObjects">
+                                                            <mat-option *ngFor="let item of genderList;" [value]="item">
+                                                                {{ item?.text }}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                        <mat-error *ngIf="form.controls['gender'].hasError('required')">
+                                                            This field is required.
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+
+                                                <!-- <div class="field-container field-container-0">
                                             <label class="label">Delegates/Accompany: <span class="fr">*</span></label>
                                             <mat-form-field appearance="fill">
                                                 <mat-select class="c-select" formControlName="person_type"
@@ -156,140 +172,170 @@
                                                 </mat-chip-list>
                                             </div>
                                         </div> -->
-                
-                                        <div class="field-container field-container-0">
-                                            <label class="label">Preferred Name on Identification Pass:</label>
-                                            <mat-form-field appearance="fill" class="for-display-input">
-                                                <input (change)="inputChanged($event,1)" formControlName="name_on_identification_pass" matInput
-                                                    placeholder="Enter preferred name">
-                                            </mat-form-field>
-                                            <p class="for-display-print" id="print1">{{form.controls['name_on_identification_pass'].value}}</p>
-                                        </div>
-                
-                                        <div class="field-container field-container-0 dc">
-                                            <label class="label subfield-title">Covid-19 Vaccination</label>
-                                            <label class="subfield-subtitle tc">Regarding to SOP of ministry of health of Cambodia,
-                                                fully vaccinated must be required.</label>
-                                            <div class="input-checkboxes-container">
-                                                <mat-selection-list [compareWith]="compareObjects" class="mat-option-case" #covidV
-                                                    formControlName="covid">
-                                                    <mat-list-option class="no-padding" [selected]="item|checkedItem:covidSelected?.key"
-                                                        [value]="item" checkboxPosition="before"
-                                                        *ngFor="let item of covidList;let i=index">
-                                                        {{item?.text}}
-                                                    </mat-list-option>
-                                                </mat-selection-list>
+
+                                                <div class="field-container field-container-0">
+                                                    <label class="label">Preferred Name on Identification Pass:</label>
+                                                    <mat-form-field appearance="fill" class="for-display-input">
+                                                        <input (change)="inputChanged($event,1)"
+                                                            formControlName="name_on_identification_pass" matInput
+                                                            placeholder="Enter preferred name">
+                                                    </mat-form-field>
+                                                    <p class="for-display-print" id="print1">
+                                                        {{form.controls['name_on_identification_pass'].value}}</p>
+                                                </div>
+
+                                                <div class="field-container field-container-0 dc">
+                                                    <label class="label subfield-title">Covid-19 Vaccination</label>
+                                                    <label class="subfield-subtitle tc">Regarding to SOP of ministry of
+                                                        health of Cambodia,
+                                                        fully vaccinated must be required.</label>
+                                                    <div class="input-checkboxes-container">
+                                                        <mat-selection-list [compareWith]="compareObjects"
+                                                            class="mat-option-case" #covidV formControlName="covid">
+                                                            <mat-list-option class="no-padding"
+                                                                [selected]="item|checkedItem:covidSelected?.key"
+                                                                [value]="item" checkboxPosition="before"
+                                                                *ngFor="let item of covidList;let i=index">
+                                                                {{item?.text}}
+                                                            </mat-list-option>
+                                                        </mat-selection-list>
+                                                    </div>
+                                                </div>
+
+                                                <div class="field-container">
+                                                    <label class="label subfield-title">Contact Details</label>
+
+                                                    <div class="subfields-container">
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Organization: <span
+                                                                    class="fr">*</span></label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="organization" matInput
+                                                                    placeholder="Enter organization">
+                                                                <mat-error
+                                                                    *ngIf="form.controls['organization'].hasError('required')">
+                                                                    This field is required.
+                                                                </mat-error>
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['organization'].value}}</p>
+                                                        </div>
+
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Address of Organization: <span
+                                                                    class="fr">*</span></label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="organization_address" matInput
+                                                                    placeholder="Enter address">
+                                                                <mat-error
+                                                                    *ngIf="form.controls['organization_address'].hasError('required')">
+                                                                    This field is required.
+                                                                </mat-error>
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['organization_address'].value}}</p>
+                                                        </div>
+
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Telephone no: <span
+                                                                    class="fr">*</span></label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="telephone_no" matInput
+                                                                    placeholder="Enter telephone no">
+                                                                <mat-error
+                                                                    *ngIf="form.controls['telephone_no'].hasError('required')">
+                                                                    This field is required.
+                                                                </mat-error>
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['telephone_no'].value}}</p>
+                                                        </div>
+
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Mobile no: <span
+                                                                    class="fr">*</span></label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="mobile_no" matInput
+                                                                    placeholder="Enter mobile no">
+                                                                <mat-error
+                                                                    *ngIf="form.controls['mobile_no'].hasError('required')">
+                                                                    This field is required.
+                                                                </mat-error>
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['mobile_no'].value}}</p>
+                                                        </div>
+
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Fax no:</label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="fax_no" matInput
+                                                                    placeholder="Enter fax no">
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['fax_no'].value}}</p>
+                                                        </div>
+
+                                                        <div class="subfield-container subfield-container-0">
+                                                            <label class="subfield-label">Email address: <span
+                                                                    class="fr">*</span></label>
+                                                            <mat-form-field appearance="fill" class="for-display-input">
+                                                                <input (change)="inputChanged($event,1)"
+                                                                    formControlName="email" matInput
+                                                                    placeholder="Enter email">
+                                                                <mat-error
+                                                                    *ngIf="form.controls['email'].hasError('required')">
+                                                                    This field is required.
+                                                                </mat-error>
+                                                                <mat-error
+                                                                    *ngIf="email.invalid && !form.controls['email'].hasError('required')">
+                                                                    This field is wrong email format.
+                                                                </mat-error>
+                                                            </mat-form-field>
+                                                            <p class="for-display-print" id="print1">
+                                                                {{form.controls['email'].value}}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="rightside-container">
+                                                <div class="btn-close-profile" *ngIf="URL">
+                                                    <button mat-icon-button (click)="onRemovePhoto()">
+                                                        <mat-icon class="mat-18">close</mat-icon>
+                                                    </button>
+                                                </div>
+                                                <div class="photo-container">
+                                                    <ng-container *ngIf="URL">
+                                                        <img [src]="URL" />
+                                                    </ng-container>
+                                                    <ng-container *ngIf="!URL">
+                                                        <p class="main" (click)="photoFile.click()">
+                                                            <mat-icon class="mat-icon" role="img">
+                                                                add_photo_alternate
+                                                            </mat-icon>
+                                                            Photo
+                                                        </p>
+                                                        <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
+                                                    </ng-container>
+                                                    <input #photoFile type="file" accept='image/*'
+                                                        (change)="onSelectedFile($event)" style="display:none;" />
+
+                                                    <div (click)="photoFile.click()" class="change-profile">
+                                                        <mat-icon class="mat-icon" role="img">
+                                                            photo_camera
+                                                        </mat-icon>
+                                                    </div>
+
+                                                </div>
                                             </div>
                                         </div>
-                
-                                        <div class="field-container">
-                                            <label class="label subfield-title">Contact Details</label>
-                
-                                            <div class="subfields-container">
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Organization: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="organization" matInput placeholder="Enter organization">
-                                                        <mat-error *ngIf="form.controls['organization'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['organization'].value}}</p>
-                                                </div>
-                
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Address of Organization: <span
-                                                            class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="organization_address" matInput
-                                                            placeholder="Enter address">
-                                                        <mat-error *ngIf="form.controls['organization_address'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['organization_address'].value}}</p>
-                                                </div>
-                
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Telephone no: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="telephone_no" matInput placeholder="Enter telephone no">
-                                                        <mat-error *ngIf="form.controls['telephone_no'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['telephone_no'].value}}</p>
-                                                </div>
-                
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Mobile no: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="mobile_no" matInput placeholder="Enter mobile no">
-                                                        <mat-error *ngIf="form.controls['mobile_no'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['mobile_no'].value}}</p>
-                                                </div>
-                
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Fax no:</label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="fax_no" matInput placeholder="Enter fax no">
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['fax_no'].value}}</p>
-                                                </div>
-                
-                                                <div class="subfield-container subfield-container-0">
-                                                    <label class="subfield-label">Email address: <span class="fr">*</span></label>
-                                                    <mat-form-field appearance="fill" class="for-display-input">
-                                                        <input (change)="inputChanged($event,1)" formControlName="email" matInput placeholder="Enter email">
-                                                        <mat-error *ngIf="form.controls['email'].hasError('required')">
-                                                            This field is required.
-                                                        </mat-error>
-                                                        <mat-error
-                                                            *ngIf="email.invalid && !form.controls['email'].hasError('required')">
-                                                            This field is wrong email format.
-                                                        </mat-error>
-                                                    </mat-form-field>
-                                                    <p class="for-display-print" id="print1">{{form.controls['email'].value}}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="rightside-container">
-                                        <div class="btn-close-profile" *ngIf="URL">
-                                            <button mat-icon-button (click)="onRemovePhoto()">
-                                                <mat-icon class="mat-18">close</mat-icon>
-                                            </button>
-                                        </div>
-                                        <div class="photo-container">
-                                            <ng-container *ngIf="URL">
-                                                <img [src]="URL" />
-                                            </ng-container>
-                                            <ng-container *ngIf="!URL">
-                                                <p class="main" (click)="photoFile.click()">
-                                                    <mat-icon class="mat-icon" role="img">
-                                                        add_photo_alternate
-                                                    </mat-icon>
-                                                    Photo
-                                                </p>
-                                                <p class="sub-main">(PASSPORT SIZE<span class="fr">*</span>)</p>
-                                            </ng-container>
-                                            <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)"
-                                                style="display:none;" />
-                
-                                            <div (click)="photoFile.click()" class="change-profile">
-                                                <mat-icon class="mat-icon" role="img">
-                                                    photo_camera
-                                                </mat-icon>
-                                            </div>
-                
-                                        </div>
-                                    </div>
-                                </div>
-                
-                                <!-- <div class="blocks-container">
+
+                                        <!-- <div class="blocks-container">
                                     <div class="leftside-container">
                                         <div class="field-container pb">
                                             <label class="label subfield-title">Passport Details</label>
@@ -858,36 +904,39 @@
                                         </div>
                                     </div>
                                 </div> -->
-                            </div>
-                
-                            <p class="note-p">
-                                By filling this form, I hereby present my consent to CNP to collect, process, and use my personal data
-                                for the
-                                purposes of processing my registration, and for the other uses in accordance with the existing Cambodian
-                                laws,
-                                and regulations.
-                            </p>
-                
-                        </div>
-                        <div class="form-action-submit">
-                            <div class="page-action-container">
-                                <div class="note-submit" *ngIf="!ITEM">
-                                    <p>All red star (<span class="fr">*</span>) fields are required.</p>
-                                </div>
-                                <!-- <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button> -->
-                                <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)"
-                                    class="smbtn btn-l">Save Draft</button>
-                                <button mat-button [disabled]="store?.process" (click)="_save(form?.value)"
-                                    class="smbtn">Submit</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                </td>
-            </tr>
-        </tbody>
-        </table>
-        </div>
+                                    </div>
 
-   
+                                    <p class="note-p">
+                                        By filling this form, I hereby present my consent to CNP to collect, process,
+                                        and use my personal data
+                                        for the
+                                        purposes of processing my registration, and for the other uses in accordance
+                                        with the existing Cambodian
+                                        laws,
+                                        and regulations.
+                                    </p>
+
+                                </div>
+                                <div class="form-action-submit">
+                                    <div class="page-action-container">
+                                        <div class="note-submit" *ngIf="!ITEM">
+                                            <p>All red star (<span class="fr">*</span>) fields are required.</p>
+                                        </div>
+                                        <!-- <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button> -->
+                                        <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted"
+                                            [disabled]="store?.process || process" (click)="_saveDraft(form?.value)"
+                                            class="smbtn btn-l">Save Draft</button>
+                                        <button mat-button [disabled]="store?.process || process"
+                                            (click)="_save(form?.value)" class="smbtn">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
 </form>

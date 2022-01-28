@@ -29,7 +29,7 @@ export class ReportStore {
         this.periodMonthDaily = `ចាប់ពីខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)} ដល់ខែ${toKhMonth(this.toDate)} ឆ្នាំ${toKhYear(this.toDate)}`
     }
     async fetchMembers() {
-      
+
         const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let memberData = memberDocs.docs.map((m: any) => ({
             key: m.data().key,
@@ -38,21 +38,21 @@ export class ReportStore {
             order: m.data().order,
         }));
         memberData = sortBy(memberData, ["order", "name"])
-       
+
         return memberData
     }
-    async fetchPositions(){
-        const audiencesMemberDoc = await this.ds.dbRef().collection("audiences_khmer",ref => ref.where("status","==",1)).get().toPromise();
-        let audiencesMemberData = audiencesMemberDoc.docs.map((m:any)=>({
+    async fetchPositions() {
+        const audiencesMemberDoc = await this.ds.dbRef().collection("audiences_khmer", ref => ref.where("status", "==", 1)).get().toPromise();
+        let audiencesMemberData = audiencesMemberDoc.docs.map((m: any) => ({
             key: m.data().key,
             rank: m.data().rank,
             member: m.data().member,
             position: m.data().position,
         }));
-        audiencesMemberData = sortBy(audiencesMemberData, ["position","rank"])
+        audiencesMemberData = sortBy(audiencesMemberData, ["position", "rank"])
         return audiencesMemberData
-        
-        
+
+
     }
     @action
     async fetchReport1(position?) {
@@ -73,6 +73,7 @@ export class ReportStore {
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            key: m.data().key,
             member: m.data().member,
             form_type: m.data().form_type,
             person_type: m.data().person_type,
@@ -81,30 +82,30 @@ export class ReportStore {
             designationData: m.data().designationData,
         }));
 
-        const audiencesMemberDoc = await this.ds.dbRef().collection("audiences_khmer",ref => {
-                                    let condition = ref.where("status.key","==",1)
-                                    if(position){
-                                        condition = condition.where("position.key","==",position.key)
-                                    }
-                                    return condition;
+        const audiencesMemberDoc = await this.ds.dbRef().collection("audiences_khmer", ref => {
+            let condition = ref.where("status.key", "==", 1)
+            if (position) {
+                condition = condition.where("position.key", "==", position.key)
+            }
+            return condition;
         }).get().toPromise();
         const audiencesMenberData = MappingService.pushToArray(audiencesMemberDoc)
-        
+
         let audiencesMenberData0 = [];
 
-        if(audiencesMenberData){
+        if (audiencesMenberData) {
 
-            audiencesMenberData0 = audiencesMenberData.map(m=>({
-                full_name : m.full_name,
-                full_name_kh : m.full_name_kh,
-                gender : m.gender,
-                mobile_no : m.mobile_no,
-                telephone_no : m.telephone_no,
-                rank : m.rank,
+            audiencesMenberData0 = audiencesMenberData.map(m => ({
+                full_name: m.full_name,
+                full_name_kh: m.full_name_kh,
+                gender: m.gender,
+                mobile_no: m.mobile_no,
+                telephone_no: m.telephone_no,
+                rank: m.rank,
                 position: m.position,
-                email : m.email
+                email: m.email
             }));
-            audiencesMenberData0 = orderBy(audiencesMenberData0,'full_name_kh')
+            audiencesMenberData0 = orderBy(audiencesMenberData0, 'full_name_kh')
 
         }
 
@@ -128,16 +129,16 @@ export class ReportStore {
                     })
                 }
             })
-    
+
             audiencesDC = MappingService.groupBy(audiencesDC, "key", "key")
-    
+
             const totalDA = dataDA.length
             const totalDC = audiencesDC.length
             const totalD = totalDA - totalDC
 
             const totalG = sByMember.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
             // const type = sByMember && sByMember.length > 0 ? sByMember[0].member?.type : null
-            
+
             return ({
                 key: v.key,
                 name: v.name,
@@ -152,16 +153,16 @@ export class ReportStore {
                 type: v.type
             })
         })
-        
+
         this.loading = false;
-        
+
         return {
             memberStatistic: memberStatistic,
             audiencesMenberData0
-            
-            
+
+
         };
-        
+
     }
 
     @action
@@ -190,6 +191,7 @@ export class ReportStore {
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", memberKey)).get().toPromise();
 
         let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            key: m.data().key,
             form_type: m.data().form_type,
             person_type: m.data().person_type,
             full_name: m.data().full_name,

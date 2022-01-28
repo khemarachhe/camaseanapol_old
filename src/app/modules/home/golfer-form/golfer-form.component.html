@@ -69,7 +69,8 @@
                               <div class="field-container field-container-0">
                                 <label class="label">Salutation/Title: <span class="fr">*</span></label>
                                 <mat-form-field appearance="fill" class="for-display-input">
-                                  <input (change)="inputChanged($event,1)" formControlName="title" matInput placeholder="Enter salutation / title">
+                                  <input (change)="inputChanged($event,1)" formControlName="title" matInput
+                                    placeholder="Enter salutation / title">
                                   <mat-error *ngIf="form.controls['title'].hasError('required')">
                                     This field is required.
                                   </mat-error>
@@ -81,7 +82,8 @@
                               <div class="field-container field-container-0">
                                 <label class="label">Full Name: <span class="fr">*</span></label>
                                 <mat-form-field appearance="fill" class="for-display-input">
-                                  <input (change)="inputChanged($event,1)" formControlName="full_name" matInput placeholder="Enter full name">
+                                  <input (change)="inputChanged($event,1)" formControlName="full_name" matInput
+                                    placeholder="Enter full name">
                                   <mat-error *ngIf="form.controls['full_name'].hasError('required')">
                                     This field is required.
                                   </mat-error>
@@ -93,7 +95,8 @@
                               <div class="field-container field-container-0">
                                 <label class="label">Position/Rank: <span class="fr">*</span></label>
                                 <mat-form-field appearance="fill" class="for-display-input">
-                                  <input (change)="inputChanged($event,1)" formControlName="rank" matInput placeholder="Enter position / rank">
+                                  <input (change)="inputChanged($event,1)" formControlName="rank" matInput
+                                    placeholder="Enter position / rank">
                                   <mat-error *ngIf="form.controls['rank'].hasError('required')">
                                     This field is required.
                                   </mat-error>
@@ -119,10 +122,11 @@
                               <div class="field-container field-container-0">
                                 <label class="label">Preferred Name on Identification Pass:</label>
                                 <mat-form-field appearance="fill" class="for-display-input">
-                                  <input (change)="inputChanged($event,1)" formControlName="name_on_identification_pass" matInput
-                                    placeholder="Enter preferred name">
+                                  <input (change)="inputChanged($event,1)" formControlName="name_on_identification_pass"
+                                    matInput placeholder="Enter preferred name">
                                 </mat-form-field>
-                                <p class="for-display-print" id="print1">{{form.controls['name_on_identification_pass'].value}}
+                                <p class="for-display-print" id="print1">
+                                  {{form.controls['name_on_identification_pass'].value}}
                                 </p>
                               </div>
 
@@ -149,7 +153,8 @@
                                   <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Organization: <span class="fr">*</span></label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="organization" matInput placeholder="Enter organization">
+                                      <input (change)="inputChanged($event,1)" formControlName="organization" matInput
+                                        placeholder="Enter organization">
                                       <mat-error *ngIf="form.controls['organization'].hasError('required')">
                                         This field is required.
                                       </mat-error>
@@ -162,20 +167,22 @@
                                     <label class="subfield-label">Address of Organization: <span
                                         class="fr">*</span></label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="organization_address" matInput
-                                        placeholder="Enter address">
+                                      <input (change)="inputChanged($event,1)" formControlName="organization_address"
+                                        matInput placeholder="Enter address">
                                       <mat-error *ngIf="form.controls['organization_address'].hasError('required')">
                                         This field is required.
                                       </mat-error>
                                     </mat-form-field>
-                                    <p class="for-display-print" id="print1">{{form.controls['organization_address'].value}}
+                                    <p class="for-display-print" id="print1">
+                                      {{form.controls['organization_address'].value}}
                                     </p>
                                   </div>
 
                                   <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Telephone no: <span class="fr">*</span></label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="telephone_no" matInput placeholder="Enter telephone no">
+                                      <input (change)="inputChanged($event,1)" formControlName="telephone_no" matInput
+                                        placeholder="Enter telephone no">
                                       <mat-error *ngIf="form.controls['telephone_no'].hasError('required')">
                                         This field is required.
                                       </mat-error>
@@ -187,7 +194,8 @@
                                   <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Mobile no: <span class="fr">*</span></label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="mobile_no" matInput placeholder="Enter mobile no">
+                                      <input (change)="inputChanged($event,1)" formControlName="mobile_no" matInput
+                                        placeholder="Enter mobile no">
                                       <mat-error *ngIf="form.controls['mobile_no'].hasError('required')">
                                         This field is required.
                                       </mat-error>
@@ -199,7 +207,8 @@
                                   <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Fax no:</label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="fax_no" matInput placeholder="Enter fax no">
+                                      <input (change)="inputChanged($event,1)" formControlName="fax_no" matInput
+                                        placeholder="Enter fax no">
                                     </mat-form-field>
                                     <p class="for-display-print" id="print1">{{form.controls['fax_no'].value}}
                                     </p>
@@ -208,7 +217,8 @@
                                   <div class="subfield-container subfield-container-0">
                                     <label class="subfield-label">Email address: <span class="fr">*</span></label>
                                     <mat-form-field appearance="fill" class="for-display-input">
-                                      <input (change)="inputChanged($event,1)" formControlName="email" matInput placeholder="Enter email">
+                                      <input (change)="inputChanged($event,1)" formControlName="email" matInput
+                                        placeholder="Enter email">
                                       <mat-error *ngIf="form.controls['email'].hasError('required')">
                                         This field is required.
                                       </mat-error>
@@ -254,7 +264,7 @@
                             </div>
                           </div>
 
-                          
+
                         </td>
                       </tr>
                     </table>
@@ -387,41 +397,46 @@
                                         <div class="input-flight">
                                           <div class="input-r">
                                             <ng-container class="for-display-input"></ng-container>
-                                            <input (change)="inputChanged($event,1)" class="input-date" type="text" (click)="adpicker5.open()"
-                                              formControlName="arrival_date" [matDatepicker]="adpicker5"
-                                              placeholder="Choose a date" />
+                                            <input (change)="inputChanged($event,1)" class="input-date" type="text"
+                                              (click)="adpicker5.open()" formControlName="arrival_date"
+                                              [matDatepicker]="adpicker5" placeholder="Choose a date" />
                                             <mat-datepicker-toggle matSuffix [for]="adpicker5"></mat-datepicker-toggle>
                                             <mat-datepicker #adpicker5></mat-datepicker>
-                                            <p class="for-display-print" id="print1">{{form.controls['arrival_date'].value|dateOnly}}
+                                            <p class="for-display-print" id="print1">
+                                              {{form.controls['arrival_date'].value|dateOnly}}
                                             </p>
                                           </div>
                                           <div class="input-l">
                                             <h4>Time</h4>
                                             <ng-container class="for-display-input"></ng-container>
-                                            <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="arrival_date_hh"
-                                              placeholder="HH">
+                                            <input (change)="inputChanged($event,1)" class="hm" type="text"
+                                              formControlName="arrival_date_hh" placeholder="HH">
                                             <input class="hm" type="text" formControlName="arrival_date_mm"
                                               placeholder="MM">
-                                              <p class="for-display-print" id="print1">{{form.controls['arrival_date_hh'].value}}
-                                              </p>
-                                              <p class="for-display-print-one" id="print1">{{form.controls['arrival_date_mm'].value}}
-                                              </p>
+                                            <p class="for-display-print" id="print1">
+                                              {{form.controls['arrival_date_hh'].value}}
+                                            </p>
+                                            <p class="for-display-print-one" id="print1">
+                                              {{form.controls['arrival_date_mm'].value}}
+                                            </p>
                                           </div>
                                         </div>
                                       </td>
                                       <td>Flight No.</td>
                                       <td class="td-input">
-                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter flight no."
-                                          formControlName="arrival_date_flight_no">
-                                          <p class="for-display-print" id="print1">{{form.controls['arrival_date_flight_no'].value}}
-                                          </p>
+                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text"
+                                          placeholder="Enter flight no." formControlName="arrival_date_flight_no">
+                                        <p class="for-display-print" id="print1">
+                                          {{form.controls['arrival_date_flight_no'].value}}
+                                        </p>
                                       </td>
                                       <td>Airline</td>
                                       <td class="td-input">
-                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter airline's name"
-                                          formControlName="arrival_date_airline">
-                                          <p class="for-display-print" id="print1">{{form.controls['arrival_date_airline'].value}}
-                                          </p>
+                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text"
+                                          placeholder="Enter airline's name" formControlName="arrival_date_airline">
+                                        <p class="for-display-print" id="print1">
+                                          {{form.controls['arrival_date_airline'].value}}
+                                        </p>
                                       </td>
                                     </tr>
                                     <tr>
@@ -430,45 +445,51 @@
                                         <div class="input-flight">
                                           <div class="input-r">
                                             <ng-container class="for-display-input">
-                                              <input (change)="inputChanged($event,1)" class="input-date" type="text" (click)="adpicker6.open()"
-                                              formControlName="departure_date" [matDatepicker]="adpicker6"
-                                              placeholder="Choose a date" />
-                                            <mat-datepicker-toggle matSuffix [for]="adpicker6"></mat-datepicker-toggle>
-                                            <mat-datepicker #adpicker6></mat-datepicker>
-                                            
+                                              <input (change)="inputChanged($event,1)" class="input-date" type="text"
+                                                (click)="adpicker6.open()" formControlName="departure_date"
+                                                [matDatepicker]="adpicker6" placeholder="Choose a date" />
+                                              <mat-datepicker-toggle matSuffix [for]="adpicker6">
+                                              </mat-datepicker-toggle>
+                                              <mat-datepicker #adpicker6></mat-datepicker>
+
                                             </ng-container>
-                                            <p class="for-display-print" id="print1">{{form.controls['departure_date'].value|dateOnly}}
+                                            <p class="for-display-print" id="print1">
+                                              {{form.controls['departure_date'].value|dateOnly}}
                                             </p>
                                           </div>
                                           <div class="input-l">
                                             <h4>Time</h4>
                                             <ng-container class="for-display-input">
-                                              <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="departure_date_hh"
-                                              placeholder="HH">
-                                            <input (change)="inputChanged($event,1)" class="hm" type="text" formControlName="departure_date_mm"
-                                              placeholder="MM">
+                                              <input (change)="inputChanged($event,1)" class="hm" type="text"
+                                                formControlName="departure_date_hh" placeholder="HH">
+                                              <input (change)="inputChanged($event,1)" class="hm" type="text"
+                                                formControlName="departure_date_mm" placeholder="MM">
                                             </ng-container>
-                                            
-                                              <p class="for-display-print" id="print1">{{form.controls['departure_date_hh'].value}}
-                                              </p>
-                                              <p class="for-display-print-one" id="print1">{{form.controls['departure_date_mm'].value}}
-                                              </p>
+
+                                            <p class="for-display-print" id="print1">
+                                              {{form.controls['departure_date_hh'].value}}
+                                            </p>
+                                            <p class="for-display-print-one" id="print1">
+                                              {{form.controls['departure_date_mm'].value}}
+                                            </p>
                                           </div>
                                         </div>
                                       </td>
                                       <td>Flight No.</td>
                                       <td class="td-input">
-                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter flight no."
-                                          formControlName="departure_date_flight_no">
-                                          <p class="for-display-print" id="print1">{{form.controls['departure_date_flight_no'].value}}
-                                          </p>
+                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text"
+                                          placeholder="Enter flight no." formControlName="departure_date_flight_no">
+                                        <p class="for-display-print" id="print1">
+                                          {{form.controls['departure_date_flight_no'].value}}
+                                        </p>
                                       </td>
                                       <td>Airline</td>
                                       <td class="td-input">
-                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text" placeholder="Enter airline's name"
-                                          formControlName="departure_date_airline">
-                                          <p class="for-display-print" id="print1">{{form.controls['departure_date_airline'].value}}
-                                          </p>
+                                        <input (change)="inputChanged($event,1)" class="for-display-input" type="text"
+                                          placeholder="Enter airline's name" formControlName="departure_date_airline">
+                                        <p class="for-display-print" id="print1">
+                                          {{form.controls['departure_date_airline'].value}}
+                                        </p>
                                       </td>
                                     </tr>
                                   </table>
@@ -566,7 +587,8 @@
 
                                 <div class="label-input-container">
                                   <label class="label">Others (please specify):</label>
-                                  <input (change)="inputChanged($event,1)" class="for-display-input" placeholder="Enter description" formControlName="flight_other">
+                                  <input (change)="inputChanged($event,1)" class="for-display-input"
+                                    placeholder="Enter description" formControlName="flight_other">
                                   <p class="for-display-print" id="print1">{{form.controls['flight_other'].value}}
                                   </p>
                                 </div>
@@ -606,7 +628,7 @@
                               </div>
                             </div>
                           </div>
-                         
+
 
 
                         </td>
@@ -925,9 +947,10 @@
                       <p>All red star (<span class="fr">*</span>) fields are required.</p>
                     </div>
                     <button mat-button *ngIf="ITEM" (click)="_addSpouse()" class="smbtn btn-l">Add Spouse</button>
-                    <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
+                    <button mat-button *ngIf="!ITEM || !ITEM?.isSubmitted" [disabled]="store?.process || process"
+                      (click)="_saveDraft(form?.value)" class="smbtn btn-l">Save
                       Draft</button>
-                    <button mat-button [disabled]="store?.process" (click)="_save(form?.value)"
+                    <button mat-button [disabled]="store?.process || process" (click)="_save(form?.value)"
                       class="smbtn">Submit</button>
                   </div>
                 </div>

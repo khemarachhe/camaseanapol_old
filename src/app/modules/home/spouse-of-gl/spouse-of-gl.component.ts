@@ -121,6 +121,7 @@ export class SpouseOfGlComponent implements OnInit {
   isBorne1 = false
   mailText;
 
+  process = false
   constructor(
     private printService: PrintService,
     public auth: AuthStore,
@@ -161,7 +162,7 @@ export class SpouseOfGlComponent implements OnInit {
 
               // size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               // golf_play, golf_shirt_size, golf_handicap,
-              photo, 
+              photo,
               // photo_cp,
 
               // hotel_address, photo_booking, hotel_checkIn_date, hotel_checkOut_date, hotel_room_type, hotel_room_price_usd, hotel_room_price_riel,
@@ -708,6 +709,7 @@ export class SpouseOfGlComponent implements OnInit {
 
     if (this.form.valid) {
       this.form.disable();
+      this.process = true
       const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
         // passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
         // arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
@@ -858,11 +860,14 @@ export class SpouseOfGlComponent implements OnInit {
         if (success) {
           const { key, ref } = item
           this.form.enable();
+          this.process = false
           this.router.navigate([`guest-local/${ref}/spouse/${key}/${this.bId}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {
             duration: 2000
           });
         } else {
+          this.form.enable();
+          this.process = false
           this.snackBar.open(error, "Error");
         }
       });
@@ -872,6 +877,7 @@ export class SpouseOfGlComponent implements OnInit {
   async _saveDraft(f: any) {
 
     this.form.disable();
+    this.process = true
     const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
       // passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
       // arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
@@ -1022,11 +1028,14 @@ export class SpouseOfGlComponent implements OnInit {
       if (success) {
         const { key, ref } = item
         this.form.enable();
+        this.process = false
         this.router.navigate([`guest-local/${ref}/spouse/${key}/${this.bId}`]);
         this.snackBar.open("Register Form have been submitted successful.", "done", {
           duration: 2000
         });
       } else {
+        this.form.enable();
+        this.process = false
         this.snackBar.open(error, "Error");
       }
     });

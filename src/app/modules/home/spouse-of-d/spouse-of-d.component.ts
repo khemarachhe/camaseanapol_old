@@ -121,6 +121,7 @@ export class SpouseOfDComponent implements OnInit {
   isBorne1 = false
   mailText;
 
+  process = false
   constructor(
     private ps: PrintService,
     public auth: AuthStore,
@@ -707,6 +708,7 @@ export class SpouseOfDComponent implements OnInit {
 
     if (this.form.valid) {
       this.form.disable();
+      this.process = true
       const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
         passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
         arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
@@ -857,11 +859,14 @@ export class SpouseOfDComponent implements OnInit {
         if (success) {
           const { key, ref } = item
           this.form.enable();
+          this.process = false
           this.router.navigate([`delegates/${ref}/spouse/${key}/${this.bId}`]);
           this.snackBar.open("Register Form have been submitted successful.", "done", {
             duration: 2000
           });
         } else {
+          this.form.enable();
+          this.process = false
           this.snackBar.open(error, "Error");
         }
       });
@@ -871,6 +876,7 @@ export class SpouseOfDComponent implements OnInit {
   async _saveDraft(f: any) {
 
     this.form.disable();
+    this.process = true
     const { title, full_name, designation, person_type, rank, gender, name_on_identification_pass, covid, organization, organization_address, telephone_no, mobile_no, fax_no, email,
       passport_no, passport_place_of_issue, passport_date_of_issue, passport_date_of_expiry,
       arrival_date, arrival_date_hh, arrival_date_mm, arrival_date_flight_no, arrival_date_airline, departure_date, departure_date_hh, departure_date_mm, departure_date_flight_no, departure_date_airline, flight_other,
@@ -1021,22 +1027,25 @@ export class SpouseOfDComponent implements OnInit {
       if (success) {
         const { key, ref } = item
         this.form.enable();
+        this.process = false
         this.router.navigate([`delegates/${ref}/spouse/${key}/${this.bId}`]);
         this.snackBar.open("Register Form have been submitted successful.", "done", {
           duration: 2000
         });
       } else {
+        this.form.enable();
+        this.process = false
         this.snackBar.open(error, "Error");
       }
     });
 
   }
-  print(){
+  print() {
     this.ps.print('#print', 'a4');
   }
-  inputChanged(event,index){
+  inputChanged(event, index) {
     const value = event.target.value
-    let dom = document.querySelector('print'+index)
-    dom.innerHTML =value
+    let dom = document.querySelector('print' + index)
+    dom.innerHTML = value
   }
 }

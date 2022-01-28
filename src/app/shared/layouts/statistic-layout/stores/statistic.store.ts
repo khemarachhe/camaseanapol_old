@@ -165,6 +165,7 @@ export class StatisticStore {
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
         let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            key: m.data().key,
             member: m.data().member,
             form_type: m.data().form_type,
             person_type: m.data().person_type,
