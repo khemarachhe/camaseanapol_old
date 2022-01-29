@@ -625,7 +625,7 @@
                         <td>
                           <div class="blocks-container">
                             <div class="leftside-container" style="border-right: 0px;">
-                              <div class="field-container" style="border-bottom: 0px;">
+                              <div class="field-container" [ngClass]="hideGolfShirt ? 'c-border' : ''" style="border-bottom: 0px;">
                                 <label class="label subfield-title">Souvenir Shirt MEASUREMENTS (for HODS)</label>
 
                                 <div class="clothes-info-container-0">
@@ -735,7 +735,7 @@
                             </div>
                           </div>
 
-                          <div class="blocks-container">
+                          <div class="blocks-container" *ngIf="!hideGolfShirt">
                             <div class="leftside-container" style="border-right: 0px;">
                               <div class="field-container">
                                 <label class="label subfield-title">Golf Participation</label>
@@ -759,8 +759,8 @@
                         </td>
                       </tr>
                     </table>
-                    <div style="page-break-after: always;"></div>
-                    <table>
+                    <div *ngIf="!hideGolfShirt" style="page-break-after: always;"></div>
+                    <table *ngIf="!hideGolfShirt">
                       <tr>
                         <td>
                           <div class="blocks-container">

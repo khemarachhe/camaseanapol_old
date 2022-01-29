@@ -25,9 +25,11 @@
                                 <div class="page-container form-page-container">
 
                                     <div class="section-container" style="padding: 0;">
-                                        <h1 class="section-title"> {{ITEM?.form_type?.text}} : ( {{ITEM?.full_name}} )
+                                        <h1 class="section-title" style="margin: 0px;"> {{ITEM?.form_type?.text}} :
+                                            {{ITEM?.full_name}}
                                         </h1>
-
+                                        <p class="section-title" style="margin: 0px;">Countries/ Institutions:
+                                            {{ITEM?.member?.name}}</p>
                                         <table class="section-content section-content-table"
                                             *ngIf="ITEM?.form_type?.key === 1 || ITEM?.form_type?.key === 2">
                                             <tr>

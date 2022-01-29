@@ -63,6 +63,7 @@
     font-weight: bold;
     font-family: $primary-font;
     text-transform: uppercase;
+    margin: 0px;
   }
 
   .section-content {
@@ -1044,4 +1045,9 @@
   .leftside-container .clothes-info-container-0 .info-container .detail-container p {
     font-size: 12px;
   }
+}
+
+
+.c-border{
+  border-bottom: 1px solid #333 !important;
 }

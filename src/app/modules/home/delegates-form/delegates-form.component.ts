@@ -745,7 +745,7 @@ export class DelegatesFormComponent implements OnInit {
         update_date_key: ConvertService.dateKey(),
         update_by: uid,
         form_type: this.formType,
-        member: profile.member || null,
+        member: this.ITEM ? this.ITEM.member : profile.member || null,
 
         title,
         full_name,
@@ -911,7 +911,7 @@ export class DelegatesFormComponent implements OnInit {
       update_date_key: ConvertService.dateKey(),
       update_by: uid,
       form_type: this.formType,
-      member: profile.member || null,
+      member: this.ITEM ? this.ITEM.member : profile.member || null,
 
       title,
       full_name,

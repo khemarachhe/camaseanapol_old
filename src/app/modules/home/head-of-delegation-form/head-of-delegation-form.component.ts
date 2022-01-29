@@ -94,6 +94,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
 
   process = false
 
+  hideGolfShirt = false
   constructor(
     private ps: PrintService,
     public auth: AuthStore,
@@ -116,6 +117,9 @@ export class HeadOfDelegationFormComponent implements OnInit {
     this.route.params.forEach(async params => {
       this.id = params["id"];
 
+      const { profile } = this.auth
+      let memberData = null
+
       if (this.id !== 'draft') {
 
         this.store.formDoc(this.id, doc => {
@@ -130,7 +134,13 @@ export class HeadOfDelegationFormComponent implements OnInit {
               size_a, size_b, size_c, size_d, size_e, size_f, size_g, size_h, size_i, size_j,
               golf_play, golf_shirt_size, golf_handicap,
               photo, photo_cp,
+              member
             } = this.ITEM
+
+            memberData = member
+            if (memberData.type.key === 2 || memberData.type.key === 3) {
+              this.hideGolfShirt = true
+            }
 
             this.yesNoSelected = golf_play;
             this.shirtSizeSelected = golf_shirt_size;
@@ -175,8 +185,13 @@ export class HeadOfDelegationFormComponent implements OnInit {
         })
       } else {
 
+        memberData = profile.member
+        if (memberData.type.key === 2 || memberData.type.key === 3) {
+          this.hideGolfShirt = true
+        }
         this.meal_other_description.disable()
       }
+
 
       this.autoStore.fetchAutoCountry(docs => {
         if (docs) {
@@ -353,8 +368,10 @@ export class HeadOfDelegationFormComponent implements OnInit {
     this.golf_shirt_size = this.form.controls["golf_shirt_size"];
     this.golf_handicap = this.form.controls["golf_handicap"];
 
-    this.playGolf.selectedOptions = new SelectionModel<MatListOption>(false);
-    this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
+    if (this.playGolf)
+      this.playGolf.selectedOptions = new SelectionModel<MatListOption>(false);
+    if (this.shirtSize)
+      this.shirtSize.selectedOptions = new SelectionModel<MatListOption>(false);
     this.covidV.selectedOptions = new SelectionModel<MatListOption>(false);
 
   }
@@ -437,7 +454,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
         update_date_key: ConvertService.dateKey(),
         update_by: uid,
         form_type: this.formType,
-        member: profile.member || null,
+        member: this.ITEM ? this.ITEM.member : profile.member || null,
 
         title,
         full_name,
@@ -554,7 +571,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
       update_date_key: ConvertService.dateKey(),
       update_by: uid,
       form_type: this.formType,
-      member: profile.member || null,
+      member: this.ITEM ? this.ITEM.member : profile.member || null,
 
       title,
       full_name,
