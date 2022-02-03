@@ -188,7 +188,7 @@ export class StatisticStore {
             
             // const totalD = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key).length
 
-            const dataDA = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key && m.person_type && m.person_type.key === personTypeObj.delegate.key)
+            const dataDA = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key)
 
             let audiencesDC = []
             dataDA.map(m => {

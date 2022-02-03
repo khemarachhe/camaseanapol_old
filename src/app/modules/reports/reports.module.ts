@@ -13,6 +13,8 @@ import { ReportFilterPeriodComponent } from './report-filter-period/report-filte
 import { SubSecretariatComponent } from './sub-secretariat/sub-secretariat.component';
 import { ReportFilterConferenceComponent } from './report-filter-conference/report-filter-conference.component';
 import { PrintClothesComponent } from './all-list-of-delegations-report/components/print-clothes/print-clothes.component';
+import { SpouseListComponent } from './spouse-list/spouse-list.component';
+import { GolferListComponent } from './golfer-list/golfer-list.component';
 
 
 
@@ -29,6 +31,8 @@ import { PrintClothesComponent } from './all-list-of-delegations-report/componen
     SubSecretariatComponent,
     ReportFilterConferenceComponent,
     PrintClothesComponent,
+    SpouseListComponent,
+    GolferListComponent,
   ],
   imports: [
     CommonModule,

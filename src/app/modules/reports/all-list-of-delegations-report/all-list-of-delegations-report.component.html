@@ -4,12 +4,16 @@
         <i class="material-icons">print</i>
         <span>បោះពុម្ព</span>
     </button>
+    <button mat-button class="options-dashboard primary" (click)="exportExcel()">
+        <i class="material-icons">get_app</i>
+        <span>ទាញយកឯកសារជា EXCEL</span>
+    </button>
 </div>
 <div class="report-container">
 
     <div class="report-wrapper" id="print">
 
-        <table>
+        <table #table>
             <tbody>
                 <tr>
                     <td>
@@ -69,8 +73,10 @@
                                     </tr>
                                     <tr
                                         *ngFor="let item of ITEM?.audiencesData | filterArrayByMember : group?.key;let i=index">
-                                        <td class="table-col center">{{i+1 | PToKhmerNumber}}</td>
-                                        <td class="table-col" (click)="printClothes(item)" style="cursor: pointer;" >{{item?.full_name}}</td>
+                                        <td class="table-col center" (click)="delete(item)" style="cursor: pointer;">
+                                            {{i+1 | PToKhmerNumber}}</td>
+                                        <td class="table-col" (click)="printClothes(item)" style="cursor: pointer;">
+                                            {{item?.full_name}}</td>
                                         <td class="table-col ">
                                             <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
                                             <span
@@ -86,13 +92,15 @@
                                             {{item?.arrival_date?.toDate() | date}}
                                             <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
                                                 {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
-                                            <span *ngIf="item?.arrival_date_flight_no">, {{item?.arrival_date_flight_no}}</span>
+                                            <span *ngIf="item?.arrival_date_flight_no">,
+                                                {{item?.arrival_date_flight_no}}</span>
                                         </td>
                                         <td class="table-col center">
                                             {{item?.departure_date?.toDate() | date}}
                                             <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
                                                 {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
-                                            <span *ngIf="item?.departure_date_flight_no">, {{item?.departure_date_flight_no}}</span>
+                                            <span *ngIf="item?.departure_date_flight_no">,
+                                                {{item?.departure_date_flight_no}}</span>
                                         </td>
                                     </tr>
 

@@ -1,0 +1,195 @@
+<div class="app-container-nav has-border-bottom" style="min-width: unset;">
+    <button mat-button class="options-dashboard" [matMenuTriggerFor]="menuInspection"
+        aria-label="Example icon-button with a menu">
+        <span>ជ្រើសរើសប្រទេស ឬស្ថាប័នផ្សេងៗ</span>
+        <i class="material-icons">arrow_drop_down</i>
+    </button>
+    <mat-menu #menuInspection="matMenu">
+        <div class="options-lags" (click)="$event.stopPropagation();">
+            <app-report-filter-member reportType="list-golfer">
+            </app-report-filter-member>
+        </div>
+    </mat-menu>
+
+    <div class="flex1"></div>
+    <button mat-button class="options-dashboard primary" (click)="print()">
+        <i class="material-icons">print</i>
+        <span>បោះពុម្ព</span>
+    </button>
+    <button mat-button class="options-dashboard primary" (click)="exportExcel()">
+        <i class="material-icons">get_app</i>
+        <span>ទាញយកឯកសារជា EXCEL</span>
+    </button>
+</div>
+<div class="report-container">
+
+    <div class="report-wrapper" id="print">
+
+        <table #table>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="page">
+                            <!-- <div class="report-header">
+                                <div class="d-flex">
+                                    <div class="left-tbox left-tbox-g-title">
+                                        <div>ក្រសួងមហាផ្ទៃ</div>
+                                        <div>អគ្គនាយកដ្ឋានអន្តោប្រវេសន៍</div>
+                                        <div>នាយកដ្ឋានជនបរទេសអន្តោប្រវេស ជាអ្នកវិនិយោគឯកជន</div>
+                                        <div>
+                                            លេខ:
+                                        </div>
+                                    </div>
+                                    <div class="flex-1"></div>
+                                    <div class="bavacana">
+                                        <div>ព្រះរាជាណាចក្រកម្ពុជា</div>
+                                        <div>ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                                        <div class="star">3</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex" style="align-items: center; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <div style="text-decoration: underline;" class="center-title">ឧបសម្ព័ន្ធទី 02</div>
+                                        <p class="center-title">
+                                            ចំនួនសញ្ជាតិពលករបរទេស ត្រូវផាកពិន័យដោយគ្មានប័ណ្ណការងារ នៅទូទាំងរាជធានី-ខេត្ត
+                                        </p>
+                                        <p>(គិតពីថ្ងៃទី 1 ខែមករា ដល់ថ្ងៃទី 31 ខែធ្នូ ឆ្នាំ2020)</p>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <table class="tb-master-print">
+                                <thead class="table-header">
+                                    <tr class="table-row">
+                                        <th class="table-col center" colspan="11">
+                                            <strong>បញ្ជីឈ្មោះអ្នកវាយកូនហ្គោល {{store?.selectedMember?.name}}</strong>
+                                        </th>
+                                    </tr>
+                                    <tr class="table-row">
+                                        <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
+                                        <th class="table-col center" rowspan="2"> Name</th>
+                                        <th class="table-col center" rowspan="2"> Designation</th>
+                                        <th class="table-col center" rowspan="2"> Rank/Position </th>
+                                        <th class="table-col center" rowspan="2"> Counties/Institution </th>
+                                        <th class="table-col center" colspan="2">
+                                            Flight Schedule
+                                        </th>
+                                        <th class="table-col center" colspan="3">
+                                            Confirmation Information
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th>
+                                            Arrival
+                                        </th>
+                                        <th>
+                                            Departure
+                                        </th>
+                                        <th>
+                                            Arrival confirmation
+                                        </th>
+                                        <th>
+                                            Arrival hotel
+                                        </th>
+                                        <th>
+                                            Information package
+                                        </th>
+                                    </tr>
+
+                                </thead>
+                                <tbody class="table-body">
+                                    <tr *ngFor="let item of ITEM?.audiencesData;let i=index">
+                                        <td class="table-col center">{{i+1| PToKhmerNumber}}</td>
+                                        <td class="table-col">{{item?.full_name}}</td>
+                                        <td class="table-col ">
+                                            <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
+                                            <span
+                                                *ngIf="item?.form_type?.key === 3 && item?.designationData?.length > 0">
+                                                <ng-container *ngFor="let d of item?.designationData; let last = last">
+                                                    <span *ngIf="!last">{{d?.name}} / </span>
+                                                    <span *ngIf="last">{{d?.name}}</span>
+                                                </ng-container>
+                                            </span>
+                                        </td>
+                                        <td class="table-col">{{item?.rank}}</td>
+                                        <td class="table-col">{{item?.member?.name}}</td>
+                                        <td class="table-col center">
+                                            {{item?.arrival_date?.toDate() | date}}
+                                            <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:
+                                                {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}}</span>
+                                            <span *ngIf="item?.arrival_date_flight_no">,
+                                                {{item?.arrival_date_flight_no}}</span>
+                                        </td>
+                                        <td class="table-col center">
+                                            {{item?.departure_date?.toDate() | date}}
+                                            <span *ngIf="item?.departure_date_hh && item?.departure_date_mm">Time:
+                                                {{item?.departure_date_hh}}:{{item?.departure_date_mm}}</span>
+                                            <span *ngIf="item?.departure_date_flight_no">,
+                                                {{item?.departure_date_flight_no}}</span>
+                                        </td>
+                                        <td class="table-col center">{{item?.confirmation_arrival?.text}}</td>
+                                        <td class="table-col center">
+                                            <span *ngIf="item?.confirmation_hotel?.name">
+                                                {{item?.confirmation_hotel?.name}},
+                                                {{item?.confirmation_hotel_room}}
+                                            </span>
+                                        </td>
+                                        <td class="table-col center">{{item?.information_package_collect_person}}</td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- <div class="rpnote">
+                                <strong class="title">សំគាល់:</strong>
+                                <ol *ngIf="ITEM?.statistic">
+                                    <li>
+                                        <p>គណៈប្រតិភូមានចំនួនសរុប <strong>{{ITEM?.statistic?.total |
+                                                PToKhmerNumber}}រូប</strong> ក្នុងនោះ:</p>
+                                        <p>- គណៈប្រតិភូពេញសិទ្ធិ មានចំនួន <strong>{{ITEM?.statistic?.totalH |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- ភរិយាមានចំនួន <strong>{{ITEM?.statistic?.totalS |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- គណៈប្រតិភូអមដំណើរ មានចំនួន <strong>{{ITEM?.statistic?.totalD |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                        <p>- កីឡាករហ្គោល មានចំនួន <strong>{{ITEM?.statistic?.totalG |
+                                                PToKhmerNumber}}រូប</strong></p>
+                                    </li>
+                                    <li>
+                                        <p>ការមកដល់ចែកជា <strong>{{ITEM?.arrivalData?.length |
+                                                PToKhmerNumber}}ក្រុម</strong>:</p>
+                                        <p *ngFor="let item of ITEM?.arrivalData">
+                                            - មកដល់ថ្ងៃទី {{item?.arrival_date?.toDate() | dateOnly}} ចំនួន
+                                            <strong>{{item?.total | PToKhmerNumber}}រូប</strong> វេលាម៉ោង
+                                            {{item?.arrival_date_hh}}:{{item?.arrival_date_mm}} តាមជើងហោះហើរ
+                                            {{item?.arrival_date_flight_no}}
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>ធ្វើមាតុភូមិនិវត្តន៍</p>
+                                        <p *ngFor="let item of ITEM?.departureData">
+                                            - នៅថ្ងៃទី {{item?.departure_date?.toDate() | dateOnly}}
+                                            ចំនួន <strong>{{item?.total | PToKhmerNumber}}រូប</strong> វេលាម៉ោង
+                                            {{item?.departure_date_hh}}:{{item?.departure_date_mm}} តាមជើងហោះហើរ
+                                            {{item?.departure_date_flight_no}}
+                                        </p>
+                                    </li>
+                                </ol>
+                            </div>
+                            -->
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td>
+                        <div class="page-footer-space"></div>
+                    </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</div>

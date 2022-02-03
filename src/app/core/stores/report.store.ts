@@ -2,7 +2,7 @@ import { observable, action, computed, toJS, } from 'mobx';
 import { Injectable } from '@angular/core';
 import { DataService } from '../services/data.service';
 import { MappingService, orderBy, pushToArray, pushToObject, sortBy } from '../services/mapping.service';
-import { emailList, formType, personTypeObj } from '../dummys/status';
+import { batchStatusObj, emailList, formType, personTypeObj } from '../dummys/status';
 import { toKhmerNumber } from 'src/app/services/mapping.service';
 import { ConvertService, toKhDay, toKhMonth, toKhYear } from '../services/convert.service';
 
@@ -19,7 +19,23 @@ export class ReportStore {
 
     @observable public fromDateNum = null;
     @observable public toDateNum = null;
+
+    @observable public selectedMember = null;
     constructor(private ds: DataService) { }
+
+    @action
+    deleteRegister(item, profile: any, callback) {
+        this.ds.audiencesDBRef().doc(item.key).update({
+            status: batchStatusObj.disable,
+            deleted_by: profile.key,
+            deleted_date: new Date(),
+            deleted_date_key: ConvertService.dateKey(),
+        }).then(() => {
+            callback(true, null)
+        }).catch(error => {
+            callback(false, error)
+        })
+    }
 
     getPeriod(fromDate, toDate) {
         this.fromDate = ConvertService.numberToDate(fromDate);
@@ -28,6 +44,7 @@ export class ReportStore {
         this.periodTextDaily = `ថ្ងៃទី${toKhDay(this.fromDate)} ខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)}`
         this.periodMonthDaily = `ចាប់ពីខែ${toKhMonth(this.fromDate)} ឆ្នាំ${toKhYear(this.fromDate)} ដល់ខែ${toKhMonth(this.toDate)} ឆ្នាំ${toKhYear(this.toDate)}`
     }
+
     async fetchMembers() {
 
         const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
@@ -118,7 +135,7 @@ export class ReportStore {
             const totalH = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
             const totalS = sByMember.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
 
-            const dataDA = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key && m.person_type && m.person_type.key === personTypeObj.delegate.key)
+            const dataDA = sByMember.filter(m => m.form_type && m.form_type.key === formType.form3.key)
 
             let audiencesDC = []
             dataDA.map(m => {
@@ -168,6 +185,7 @@ export class ReportStore {
     @action
     async fetchReport2(queryParams) {
         this.loading = true;
+        this.selectedMember = null
         const { memberKey } = queryParams;
         if (!memberKey) return;
 
@@ -187,6 +205,8 @@ export class ReportStore {
         }));
         memberData = sortBy(memberData, ["order", "name"])
 
+        const memberItem = await this.ds.memberCountriesInstitutionsRef().doc(memberKey).get().toPromise();
+        this.selectedMember = pushToObject(memberItem)
 
         const audiencesDocs = await this.ds.audiencesDBRef(ref => ref.where("status.key", "==", 1).where("member.key", "==", memberKey)).get().toPromise();
 
@@ -225,7 +245,270 @@ export class ReportStore {
         const totalH = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
         const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
 
-        const dataDA = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key && m.person_type && m.person_type.key === personTypeObj.delegate.key)
+        const dataDA = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key)
+
+        let audiencesDC = []
+        dataDA.map(m => {
+            if (m.designationData && m.designationData.length > 0) {
+                m.designationData.map(c => {
+                    const isCC = designation_array.find(d => d === c.key)
+                    if (isCC) audiencesDC.push(m)
+                })
+            }
+        })
+
+        audiencesDC = MappingService.groupBy(audiencesDC, "key", "key")
+
+        const totalDA = dataDA.length
+        const totalDC = audiencesDC.length
+        const totalD = totalDA - totalDC
+
+        const totalG = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
+
+        const arrivalDoc = MappingService.groupBy(audiencesData, "arrival_date_key", "arrival_date_key")
+        const departureDoc = MappingService.groupBy(audiencesData, "departure_date_key", "departure_date_key")
+
+        const arrivalData = arrivalDoc.map(m => {
+            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            return {
+                ...m,
+                total
+            }
+        })
+        const departureData = departureDoc.map(m => {
+            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            return {
+                ...m,
+                total
+            }
+        })
+
+        this.loading = false;
+        return {
+            memberData: memberData,
+            audiencesData: audiencesData,
+            arrivalData: arrivalData,
+            departureData: departureData,
+            statistic: {
+                total,
+                totalH: totalH + totalDC,
+                totalS,
+
+                totalD,
+                totalG,
+            }
+        };
+    }
+
+    @action
+    async fetchReportSpouse(queryParams) {
+        this.loading = true;
+        this.selectedMember = null
+        const { memberKey } = queryParams;
+
+        const configDocs = await this.ds.dbRef().collection("sys_environment").doc("general").get().toPromise();
+        const configData = pushToObject(configDocs)
+        const { designation_array } = configData
+
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        let memberData = memberDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            name: m.data().name,
+            type: m.data().type,
+            order: m.data().order,
+        }));
+        memberData = sortBy(memberData, ["order", "name"])
+
+        let audiencesDocs;
+        if (memberKey) {
+
+            const memberItem = await this.ds.memberCountriesInstitutionsRef().doc(memberKey).get().toPromise();
+            this.selectedMember = pushToObject(memberItem)
+
+            audiencesDocs = await this.ds.audiencesDBRef(ref => ref
+                .where("isSpouse", "==", true)
+                .where("status.key", "==", 1)
+                .where("member.key", "==", memberKey)
+            ).get().toPromise();
+
+        } else {
+
+            const memberItem = await this.ds.memberCountriesInstitutionsRef().doc(memberKey).get().toPromise();
+            this.selectedMember = pushToObject(memberItem)
+
+            audiencesDocs = await this.ds.audiencesDBRef(ref => ref
+                .where("isSpouse", "==", true)
+                .where("status.key", "==", 1)
+            ).get().toPromise();
+        }
+
+        let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            member: m.data().member,
+            form_type: m.data().form_type,
+            person_type: m.data().person_type,
+            full_name: m.data().full_name,
+            designationData: m.data().designationData || [],
+            rank: m.data().rank,
+
+            arrival_date: m.data().arrival_date,
+            arrival_date_key: m.data().arrival_date_key,
+            arrival_date_hh: m.data().arrival_date_hh,
+            arrival_date_mm: m.data().arrival_date_mm,
+            arrival_date_flight_no: m.data().arrival_date_flight_no,
+            arrival_date_airline: m.data().arrival_date_airline,
+
+            departure_date: m.data().departure_date,
+            departure_date_key: m.data().departure_date_key,
+            departure_date_hh: m.data().departure_date_hh,
+            departure_date_mm: m.data().departure_date_mm,
+            departure_date_flight_no: m.data().departure_date_flight_no,
+            departure_date_airline: m.data().departure_date_airline,
+
+            confirmation_arrival: m.data().confirmation_arrival || null,
+            confirmation_hotel: m.data().confirmation_hotel || null,
+            confirmation_hotel_room: m.data().confirmation_hotel_room || null,
+            information_package_collect_person: m.data().information_package_collect_person || null,
+
+        }));
+        audiencesData = sortBy(audiencesData, ["form_type.key", "member.order"])
+
+        const total = audiencesData.length;
+
+        const totalH = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
+        const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
+
+        const dataDA = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key)
+
+        let audiencesDC = []
+        dataDA.map(m => {
+            if (m.designationData && m.designationData.length > 0) {
+                m.designationData.map(c => {
+                    const isCC = designation_array.find(d => d === c.key)
+                    if (isCC) audiencesDC.push(m)
+                })
+            }
+        })
+
+        audiencesDC = MappingService.groupBy(audiencesDC, "key", "key")
+
+        const totalDA = dataDA.length
+        const totalDC = audiencesDC.length
+        const totalD = totalDA - totalDC
+
+        const totalG = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form4.key).length
+
+        const arrivalDoc = MappingService.groupBy(audiencesData, "arrival_date_key", "arrival_date_key")
+        const departureDoc = MappingService.groupBy(audiencesData, "departure_date_key", "departure_date_key")
+
+        const arrivalData = arrivalDoc.map(m => {
+            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            return {
+                ...m,
+                total
+            }
+        })
+        const departureData = departureDoc.map(m => {
+            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            return {
+                ...m,
+                total
+            }
+        })
+
+        this.loading = false;
+        return {
+            memberData: memberData,
+            audiencesData: audiencesData,
+            arrivalData: arrivalData,
+            departureData: departureData,
+            statistic: {
+                total,
+                totalH: totalH + totalDC,
+                totalS,
+
+                totalD,
+                totalG,
+            }
+        };
+    }
+
+    @action
+    async fetchReportGolfer(queryParams) {
+        this.loading = true;
+        this.selectedMember = null
+        const { memberKey } = queryParams;
+        // if (!memberKey) return;
+
+        const configDocs = await this.ds.dbRef().collection("sys_environment").doc("general").get().toPromise();
+        const configData = pushToObject(configDocs)
+        const { designation_array } = configData
+
+        const memberDocs = await this.ds.memberCountriesInstitutionsRef(ref => ref.where("status.key", "==", 1)).get().toPromise();
+        let memberData = memberDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            name: m.data().name,
+            type: m.data().type,
+            order: m.data().order,
+        }));
+        memberData = sortBy(memberData, ["order", "name"])
+
+        let audiencesDocs;
+        if (memberKey) {
+            const memberItem = await this.ds.memberCountriesInstitutionsRef().doc(memberKey).get().toPromise();
+            this.selectedMember = pushToObject(memberItem)
+
+            audiencesDocs = await this.ds.audiencesDBRef(ref => ref
+                .where("form_type.key", "==", formType.form4.key)
+                .where("status.key", "==", 1)
+                .where("member.key", "==", memberKey)
+            ).get().toPromise();
+        } else {
+
+            audiencesDocs = await this.ds.audiencesDBRef(ref => ref
+                .where("form_type.key", "==", formType.form4.key)
+                .where("status.key", "==", 1)
+                // .where("member.key", "==", memberKey)
+            ).get().toPromise();
+        }
+
+        let audiencesData = audiencesDocs.docs.map((m: any) => ({
+            key: m.data().key,
+            member: m.data().member,
+            form_type: m.data().form_type,
+            person_type: m.data().person_type,
+            full_name: m.data().full_name,
+            designationData: m.data().designationData || [],
+            rank: m.data().rank,
+
+            arrival_date: m.data().arrival_date,
+            arrival_date_key: m.data().arrival_date_key,
+            arrival_date_hh: m.data().arrival_date_hh,
+            arrival_date_mm: m.data().arrival_date_mm,
+            arrival_date_flight_no: m.data().arrival_date_flight_no,
+            arrival_date_airline: m.data().arrival_date_airline,
+
+            departure_date: m.data().departure_date,
+            departure_date_key: m.data().departure_date_key,
+            departure_date_hh: m.data().departure_date_hh,
+            departure_date_mm: m.data().departure_date_mm,
+            departure_date_flight_no: m.data().departure_date_flight_no,
+            departure_date_airline: m.data().departure_date_airline,
+
+            confirmation_arrival: m.data().confirmation_arrival || null,
+            confirmation_hotel: m.data().confirmation_hotel || null,
+            confirmation_hotel_room: m.data().confirmation_hotel_room || null,
+            information_package_collect_person: m.data().information_package_collect_person || null,
+
+        }));
+        audiencesData = sortBy(audiencesData, ["form_type.key", "member.order"])
+
+        const total = audiencesData.length;
+
+        const totalH = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form1.key) || m.form_type.key === formType.form2.key).length;
+        const totalS = audiencesData.filter(m => m.form_type && (m.form_type.key === formType.form15.key) || (m.form_type.key === formType.form25.key) || (m.form_type.key === formType.form35.key) || (m.form_type.key === formType.form45.key)).length;
+
+        const dataDA = audiencesData.filter(m => m.form_type && m.form_type.key === formType.form3.key)
 
         let audiencesDC = []
         dataDA.map(m => {

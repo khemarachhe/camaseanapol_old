@@ -1,5 +1,5 @@
 
-export const CONFIG={
+export const CONFIG = {
   IMG_SIZE: 10000,
 }
 
@@ -30,6 +30,8 @@ export const emailList = [
   'raingsey.stp@gmail.com',
   'khemarachhe@gmail.com',
   'camaseanapol40@gmail.com',
+  'borenyou2959@gmail.com',
+  'phearithcnpkh@gmail.com',
 ]
 
 export const CON_ARRIVAL = [
