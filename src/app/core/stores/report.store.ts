@@ -276,7 +276,7 @@ export class ReportStore {
             }
         })
         const departureData = departureDoc.map(m => {
-            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            const total = audiencesData.filter(a => a.departure_date_key === m.departure_date_key).length;
             return {
                 ...m,
                 total
@@ -400,6 +400,7 @@ export class ReportStore {
 
         const arrivalDoc = MappingService.groupBy(audiencesData, "arrival_date_key", "arrival_date_key")
         const departureDoc = MappingService.groupBy(audiencesData, "departure_date_key", "departure_date_key")
+        
 
         const arrivalData = arrivalDoc.map(m => {
             const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
@@ -409,7 +410,7 @@ export class ReportStore {
             }
         })
         const departureData = departureDoc.map(m => {
-            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            const total = audiencesData.filter(a => a.departure_date_key === m.departure_date_key).length;
             return {
                 ...m,
                 total
@@ -539,7 +540,7 @@ export class ReportStore {
             }
         })
         const departureData = departureDoc.map(m => {
-            const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
+            const total = audiencesData.filter(a => a.departure_date_key === m.departure_date_key).length;
             return {
                 ...m,
                 total
