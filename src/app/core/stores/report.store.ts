@@ -236,6 +236,7 @@ export class ReportStore {
             confirmation_hotel: m.data().confirmation_hotel || null,
             confirmation_hotel_room: m.data().confirmation_hotel_room || null,
             information_package_collect_person: m.data().information_package_collect_person || null,
+            name_on_identification_pass: m.data().name_on_identification_pass || null,
 
         }));
         audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
@@ -604,6 +605,7 @@ export class ReportStore {
             departure_date_mm: m.data().departure_date_mm,
             departure_date_flight_no: m.data().departure_date_flight_no,
             departure_date_airline: m.data().departure_date_airline,
+            name_on_identification_pass: m.data().name_on_identification_pass,
 
         }));
         audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
