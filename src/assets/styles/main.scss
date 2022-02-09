@@ -1051,3 +1051,265 @@
 .c-border{
   border-bottom: 1px solid #333 !important;
 }
+
+
+
+.doc-form-template-wrapper {
+  display: block;
+  position: relative;
+  height: calc(100% - 60px);
+  overflow: hidden;
+
+  .mat-progress-bar {
+    z-index: 99;
+  }
+
+  .doc-form-header {
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba($color: #000000, $alpha: 0.1);
+    z-index: 2;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 60px;
+    padding-right: 460px;
+  }
+
+  .step-navigation {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    width: 100%;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+    border-radius: 6px;
+    margin-top: 24px;
+    display: flex;
+    padding: 16px 0;
+
+    .steps {
+      display: flex;
+    }
+  }
+
+  .doc-form-container {
+    width: 100%;
+    max-width: 1024px;
+    margin: 30px auto;
+    position: relative;
+    display: flex;
+    height: max-content;
+    align-items: flex-start;
+    margin-top: 75px;
+
+    &.article {
+      margin-top: 16px;
+    }
+
+    &.nm {
+      margin: 0px;
+    }
+
+    &.f-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-wrapper {
+      padding: 0;
+    }
+
+    .doc-form-block {
+      min-width: 960px;
+      position: relative;
+      flex: 1;
+    }
+
+    .doc-form-item-attachment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+      border-radius: max(0px, min(8px, ((100vw - 4px) - 100%) * 9999)) / 8px;
+      margin-bottom: 16px;
+      padding: 8px 16px;
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      &.n-bs {
+        box-shadow: none;
+      }
+
+      &.mdoc-form-item {
+        max-width: unset;
+
+        .doc-sticky-action {
+          flex-direction: row;
+
+          .mat-button {
+            margin: 0 2px;
+          }
+        }
+      }
+
+      .mat-button {
+        background-color: #e4e6eb;
+        font-family: $appFont;
+        border-radius: 30px;
+
+        .mat-18 {
+          margin: 0 6px;
+        }
+      }
+
+      .mat-done {
+        &.mat-button {
+          background-color: $link;
+          color: #fff;
+          font-family: $appFont;
+          margin-left: 10px;
+        }
+      }
+
+      .mat-disable {
+        &.mat-button {
+          background-color: $red;
+          color: #fff;
+          font-family: $appFont;
+        }
+      }
+
+      .doc-title {
+        font-family: $appFont;
+        font-size: 16px;
+        margin: 0px;
+        font-weight: 600;
+
+        &.s1 {
+          color: $link;
+        }
+
+        &.s2 {
+          color: $red;
+        }
+      }
+    }
+
+    .doc-form-item {
+      background-color: #fff;
+      min-height: 68px;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+      border-radius: max(0px, min(8px, ((100vw - 4px) - 100%) * 9999)) / 8px;
+      display: flex;
+      flex-direction: column;
+
+      h3 {
+        font-family: $appFont;
+        font-size: 16px;
+        color: $link;
+        margin: 0px;
+        padding: 20px 25px 0;
+        line-height: 10px;
+      }
+    }
+
+    .doc-form-sticky {
+      position: sticky;
+      right: 64px;
+      max-width: 60px;
+      top: 68px;
+      overflow-y: auto;
+      margin-left: 16px;
+      background-color: #fff;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+      border-radius: max(0px, min(8px, ((100vw - 4px) - 100%) * 9999)) / 8px;
+    }
+
+    .doc-form-content {
+      flex: 1;
+      padding: 0;
+    }
+
+    .doc-form-action {
+      justify-content: flex-end;
+      display: flex;
+      margin: 0 0 0 6px;
+      padding: 0;
+      align-items: center;
+
+      .mat-icon-button {
+        color: #6b6c71;
+        background-color: #eff2f5;
+        height: 33px !important;
+        width: 33px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        .mat-icon {
+          font-size: 16px;
+        }
+      }
+    }
+
+    .doc-sticky-action {
+      display: flex;
+      flex-direction: column;
+
+      padding: 6px 4px;
+    }
+  }
+}
+
+.mdoc-form-template-wrapper {
+  height: 100%;
+}
+
+@media screen and (max-width: 1535px) {
+  .doc-form-template-wrapper .doc-form-container .doc-form-sticky {
+    right: 0;
+    margin-left: 5px;
+  }
+
+  .doc-form-wrap-content .doc-form-container .doc-form-block {
+    margin-left: 5px;
+  }
+
+  .doc-form-template-wrapper .doc-form-header {
+    padding-right: 0;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .doc-form-template-wrapper .doc-form-header {
+    top: 122px;
+  }
+}
+
+@media screen and (max-width: 825px) {
+  .doc-form-template-wrapper .doc-form-header .doc-form-container .db-container {
+    flex-direction: column;
+
+    .lb-hd {
+      margin-top: 12px;
+    }
+
+    .rb-hd {
+      margin: 12px 0;
+    }
+  }
+
+  app-document-application-form {
+    .doc-form-wrapper {
+      margin-top: 96px;
+    }
+  }
+}
+
+
+
+
+/////New Css style dialog////
+
+

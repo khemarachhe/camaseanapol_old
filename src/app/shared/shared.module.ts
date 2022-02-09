@@ -33,6 +33,8 @@ import { SecondPieChartComponent } from './layouts/statistic-layout/components/s
 import { StatisticFilterMemberComponent } from '../modules/statistic/statistic-filter-member/statistic-filter-member.component';
 import { ThirdPieChartComponent } from './layouts/statistic-layout/components/third-pie-chart/third-pie-chart.component';
 import { DeleteComponent } from './components/delete/delete.component';
+import { VirtualScrollerModule } from 'ngx-virtual-scroller';
+import { NgxY2PlayerModule } from 'ngx-y2-player';
 
 const modules = [
   CommonModule,
@@ -51,7 +53,9 @@ const modules = [
   HttpClientModule,
   LottieModule,
   NgxChartsModule ,
-  MaterialModule
+  MaterialModule,
+  VirtualScrollerModule,
+  NgxY2PlayerModule
 ];
 const components = [
   HomeLayoutComponent,

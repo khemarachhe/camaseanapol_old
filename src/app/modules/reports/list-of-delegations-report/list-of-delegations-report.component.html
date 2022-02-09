@@ -70,6 +70,7 @@
                                         <th class="table-col center" rowspan="2"> Name</th>
                                         <th class="table-col center" rowspan="2"> Designation</th>
                                         <th class="table-col center" rowspan="2"> Rank/Position </th>
+                                        <th class="table-col center" rowspan="2"> Preferred Name </th>
                                         <th class="table-col center" colspan="2">
                                             Flight Schedule
                                         </th>
@@ -111,6 +112,7 @@
                                             </span>
                                         </td>
                                         <td class="table-col">{{item?.rank}}</td>
+                                        <td class="table-col">{{item?.name_on_identification_pass}}</td>
                                         <td class="table-col center">
                                             {{item?.arrival_date?.toDate() | date}}
                                             <span *ngIf="item?.arrival_date_hh && item?.arrival_date_mm">Time:

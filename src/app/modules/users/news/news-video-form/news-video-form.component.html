@@ -1,0 +1,167 @@
+<form [formGroup]="form" class="dialog-content-wrapper">
+    <div class="dialog-header">
+        <h2 mat-dialog-title>{{titleForm}}</h2>
+        <div class="space1"></div>
+        <div mat-button mat-icon-button (click)="dialogRef.close()">
+            <mat-icon class="mat-18">clear</mat-icon>
+        </div>
+    </div>
+    <mat-dialog-content class="form-wrapper">
+        <div class="photo-pro">
+            <div class="avatar img-large">
+                <img [src]="PHOTO_URL" />
+                <div (click)="photoFile.click()" class="change-profile">
+                    <mat-icon class="mat-icon" role="img">
+                        photo_camera
+                    </mat-icon>
+                </div>
+            </div>
+            <input #photoFile type="file" accept='image/*' (change)="onSelectedFile($event)" style="display:none;" />
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>ចំណងជើង</mat-label>
+                <input #inputRef formControlName="name" required matInput placeholder="ចំណងជើង">
+                <mat-error *ngIf="form.controls['name'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+                <mat-error *ngIf="form.controls['name'].hasError('nameAvailable')" class="error-message">
+                    ចំណងជើងត្រូវបានយកទៅប្រើម្ដងហើយ
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>Youtube</mat-label>
+                <input formControlName="youtube" matInput placeholder="Youtube">
+                <mat-error *ngIf="form.controls['youtube'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group" *ngIf="YOUTUBE_ID">
+            <div class="youtube-container" #container>
+                <ngx-y2-player #video [videoId]="YOUTUBE_ID" [container]="container" [playerOptions]="playerOptions">
+                </ngx-y2-player>
+            </div>
+        </div>
+        <div class="form-group two">
+            <mat-form-field appearance="outline">
+                <mat-label>ប្រភេទមាតិកា</mat-label>
+                <input required formControlName="department" matInput placeholder="ប្រភេទមាតិកា"
+                    [matAutocomplete]="autoCompleteDepartment">
+                <mat-autocomplete [displayWith]="ds.displayFn" #autoCompleteDepartment="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredDepartmentOptions | async;let i=index" [value]="item">
+                        <div class="rows">
+                            <span [style.padding-left]="((item.level)*24)+'px'"></span>
+                            <span>{{item?.name}}</span>
+                        </div>
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['department'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+                <mat-error class="error-message" *ngIf="form.controls['department'].hasError('validKey')">
+                    <div>សូមជ្រើសរើសព័ត៌មានក្នុងប្រអប់</div>
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>ប្រភេទ</mat-label>
+                <input required formControlName="category" matInput placeholder="ប្រភេទ"
+                    [matAutocomplete]="autoCompleteCategory">
+                <mat-autocomplete [displayWith]="ds.displayFn" #autoCompleteCategory="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredCategoryOptions | async;let i=index" [value]="item">
+                        <div class="rows">
+                            <span [style.padding-left]="((item.level)*24)+'px'"></span>
+                            <span>{{item?.name}}</span>
+                        </div>
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['category'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+                <mat-error class="error-message" *ngIf="form.controls['category'].hasError('validKey')">
+                    <div>សូមជ្រើសរើសព័ត៌មានក្នុងប្រអប់</div>
+                </mat-error>
+            </mat-form-field>
+
+
+        </div>
+        <div class="form-group two">
+            <mat-form-field appearance="outline">
+                <mat-label>ប្រភព</mat-label>
+                <input formControlName="chanel" matInput placeholder="ប្រភព"
+                    [matAutocomplete]="autoCompleteChanel">
+                <mat-autocomplete [displayWith]="ds.displayFn" #autoCompleteChanel="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredChanelOptions | async;let i=index" [value]="item">
+                        <div class="rows">
+                            <span>{{item?.name}}</span>
+                        </div>
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['chanel'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+                <mat-error class="error-message" *ngIf="form.controls['chanel'].hasError('validKey')">
+                    <div>សូមជ្រើសរើសព័ត៌មានក្នុងប្រអប់</div>
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>អាលប៊ុម</mat-label>
+                <input formControlName="playlist" matInput placeholder="អាលប៊ុម"
+                    [matAutocomplete]="autoCompletePlaylist">
+                <mat-autocomplete [displayWith]="ds.displayFn" #autoCompletePlaylist="matAutocomplete">
+                    <mat-option *ngFor="let item of filteredPlaylistOptions | async;let i=index" [value]="item">
+                        <div class="rows">
+                            <span>{{item?.name}}</span>
+                        </div>
+                    </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="form.controls['playlist'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+                <mat-error class="error-message" *ngIf="form.controls['playlist'].hasError('validKey')">
+                    <div>សូមជ្រើសរើសព័ត៌មានក្នុងប្រអប់</div>
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-group">
+            <mat-form-field appearance="outline">
+                <mat-label>ព័ត៌មានបន្ថែម</mat-label>
+                <textarea cols="5" rows="3" formControlName="description" matInput
+                    placeholder="ព័ត៌មានបន្ថែម"></textarea>
+                <mat-error *ngIf="form.controls['description'].hasError('required')">
+                    ព័ត៌មាននេះតម្រូវឲ្យលោកអ្នកបំពេញ។
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <div class="form-hashtag" style="margin-bottom: 16px;">
+            <h4>ពាក្យគន្លឹះស្វែងរក</h4>
+            <div class="form-group">
+                <mat-form-field appearance="outline">
+                    <mat-label>ពាក្យគន្លឹះ</mat-label>
+                    <input formControlName="hashtag" matInput placeholder="ពាក្យគន្លឹះ">
+                    <button type="button" *ngIf="form?.value?.hashtag" matSuffix mat-icon-button aria-label="Clear"
+                        (click)="addTag(form?.value?.hashtag,'tag')" type="submit">
+                        <mat-icon>add_circle</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+            <mat-chip-list class="example-chip">
+                <mat-chip class="example-box" *ngFor="let tag of hashtagItems" (removed)="removeTag(tag,'tag')">
+                    {{tag}}
+                    <button matChipRemove type="button">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-list>
+        </div>
+    </mat-dialog-content>
+    <mat-progress-bar mode="determinate" [value]="storage?.uploadPercent | async " *ngIf="storage?.startUpload">
+    </mat-progress-bar>
+    <mat-dialog-actions align="end">
+        <div class="flex1"></div>
+        <a mat-button mat-dialog-close class="cancel-btn">បោះបង់</a>
+        <button class="submit-btn" mat-button type="submit" (click)="_onSave(form.value)">រក្សាទុក</button>
+    </mat-dialog-actions>
+</form>
