@@ -57,5 +57,11 @@ export const Tabs = {
     hotels: [
         { path: '/apps/hotels', label: 'បញ្ជី' },
     ],
+    news: [
+        { path: '/apps/news', label: 'បញ្ជី' },
+    ],
+    videos: [
+        { path: '/apps/article', label: 'តារាងទិន្នន័យ' },
+    ],
 }
 

@@ -13,6 +13,9 @@ import { KhmerPinAccountComponent } from './khmer-pin-account/khmer-pin-account.
 import { KhmerPinAccountFormComponent } from './khmer-pin-account/khmer-pin-account-form/khmer-pin-account-form.component';
 import { HotelsComponent } from './hotels/hotels.component';
 import { HotelFormComponent } from './hotels/hotel-form/hotel-form.component';
+import { NewsComponent } from './news/news.component';
+import { ArticleFormComponent } from './article-form/article-form.component';
+import { NewsVideoFormComponent } from './news/news-video-form/news-video-form.component';
 
 
 
@@ -28,7 +31,10 @@ import { HotelFormComponent } from './hotels/hotel-form/hotel-form.component';
     KhmerPinAccountComponent,
     KhmerPinAccountFormComponent,
     HotelsComponent,
-    HotelFormComponent
+    HotelFormComponent,
+    NewsComponent,
+    ArticleFormComponent,
+    NewsVideoFormComponent
   ],
   imports: [
     CommonModule,

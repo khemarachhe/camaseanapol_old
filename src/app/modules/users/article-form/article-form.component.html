@@ -1,0 +1,227 @@
+<div class="doc-form-template-wrapper doc-form-wrapper" *mobxAutorun>
+    <mat-progress-bar mode="determinate" 
+        class="task-loading">
+    </mat-progress-bar>
+
+    <div class="doc-form-wrap-content">
+        <div class="doc-form-container article">
+            <div class="doc-form-block">
+                <div class="doc-form-item-attachment" >
+                    <div class="lb-hd">
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="doc-form-item-attachment" >
+                    <button mat-button (click)="docAttachFile.click()">
+                        <mat-icon class="mat-18">attachment</mat-icon>
+                        <span>ភ្ជាប់ឯកសារបន្ថែម</span>
+                    </button>
+                    <input #docAttachFile id="docAttachFile" multiple type="file"
+                         style="display:none;" />
+                    <div  class="saving">
+                        <!-- <mat-spinner diameter="20"></mat-spinner>
+                        <span >កំពុងរក្សាទុក....</span>
+                        <span *ngIf="storage?.startUpload">{{(storage?.uploadPercent|async) |number:'1.0-0'}}%
+                            Uploading...</span> -->
+                    </div>
+                </div>
+
+                <div class="doc-form-item" style="margin: 0 0 16px;"
+                *ngIf="imageAttachments?.length>0 || docAttachments?.length>0">
+                    <h3>ឯកសារយោង</h3>
+                    <div class="attachments-wrap">
+                        <ng-container *ngFor="let item of imageAttachments" >
+                            <div class="img-box">
+                                <img [src]="item?.downloadUrl" alt="">
+                                <button mat-icon-button *ngIf="!finalDocument" (click)="onDeleteFile(item)">
+                                    <mat-icon class="mat-18">cancel</mat-icon>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div class="attachments-wrap">
+                        <ng-container>
+                            <div class="doc-box">
+                                <a [href]="" target="_blank"></a>
+                                <button mat-icon-button >
+                                    <mat-icon class="mat-18">cancel</mat-icon>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="doc-form-item form-wrapper">
+                    <div class="doc-template-wrapper" id="doc-template-wrapper">
+                        <div class="doc-template-page">
+                            <!-- 
+                            <div class="doc-template-row">
+                                <div class="doc-form-content">
+                                    <div class="form-group">
+                                        <div class="editor">
+                                            <ckeditor (blur)="onTitleBlur($event)" [config]="{
+                                                    toolbar:config.toolbar,
+                                                    fontSize:config.fontSize,
+                                                    fontFamily:config.fontFamily,
+                                                    table:config.table,
+                                                    placeholder: 'បញ្ចូលចំណងជើង.....'}" [editor]="Editor" data=""
+                                                formControlName="documentTitle"></ckeditor>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <div class="doc-template-row" #elReference
+                                *ngFor="let contentGroup"
+                                [formGroup]="contentGroup">
+                                <div class="doc-form-content" style="padding: 0;">
+                                    <ng-container *ngIf="contentGroup.value.type.key === 1">
+                                        <div class="form-group">
+                                            <!-- <div class="editor" id="{{'editor'+i}}">
+                                                <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
+                                                        toolbar:config.toolbar,
+                                                        fontSize:config.fontSize,
+                                                        fontFamily:config.fontFamily,
+                                                        table:config.table,
+                                                        placeholder: contentGroup.value.type.placeholder
+                                                    }" [editor]="Editor" data="" formControlName="content"></ckeditor>
+                                            </div> -->
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="contentGroup.value.type.key === 2">
+                                        <div class="form-group">
+                                            <!-- <div class="editor" id="{{'editor'+i}}">
+                                                <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
+                                                        toolbar:config.toolbar,
+                                                        fontSize:config.fontSize,
+                                                        fontFamily:config.fontFamily,
+                                                        table:config.table,
+                                                        placeholder: contentGroup.value.type.placeholder
+                                                    }" [editor]="Editor" data="" formControlName="content"></ckeditor>
+                                            </div> -->
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-container
+                                        *ngIf="contentGroup.value.type.key === 3">
+                                        <div class="form-group form-group-files">
+                                            <div class="image-view-option" style="display: flex;">
+                                                <button mat-icon-button [class.active]="contentGroup?.value?.imageView === 1">
+                                                    <mat-icon class="mat-18">view_agenda</mat-icon>
+                                                </button>
+    
+                                                <button mat-icon-button  [class.active]="contentGroup?.value?.imageView === 2">
+                                                    <mat-icon class="mat-18" style=" transform: rotate(90deg);">view_agenda</mat-icon>
+                                                </button>
+                                            </div>
+                                            <button mat-button (click)="docAttachPicFile.click()">
+                                                <mat-icon class="mat-18">image</mat-icon>
+                                                <span>បញ្ចូលរូបភាព</span>
+                                            </button>
+                                            <input #docAttachPicFile id="docAttachPicFile" multiple type="file"  accept="image/*"
+                                                 style="display:none;" />
+                                            <div class="files-listing" *ngIf="contentGroup?.value?.files" [ngClass]="'files-listing' + contentGroup?.value?.imageView">
+                                                <div class="file-item"  *ngFor="let item of contentGroup?.value?.files">
+                                                    <img [src]="item?.downloadUrl" alt="">
+                                                    <button class="dt-sg-img" mat-icon-button >
+                                                        <mat-icon class="mat-18">delete</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-container
+                                    *ngIf="contentGroup.value.type.key === 4">
+                                        <div class="form-group form-group-files">
+                                            <button mat-button (click)="docAttachDocFile.click()">
+                                                <mat-icon class="mat-18">file_present</mat-icon>
+                                                <span>បញ្ចូលឯកសារ</span>
+                                            </button>
+                                            <input #docAttachDocFile id="docAttachDocFile" multiple type="file" accept="application/pdf"
+                                                 style="display:none;" />
+
+                                            <div class="files-listing files-listing-doc" *ngIf="contentGroup?.value?.files">
+                                                <div class="file-item file-item-doc" *ngFor="let item of contentGroup?.value?.files">
+                                                    <!-- <ngx-doc-viewer [url]="item?.downloadUrl" viewer="url"  style="width:100%;height:93vh;"
+                                                    (loaded)="contentLoaded()">
+                                                    <div>Loading</div>
+                                                    </ngx-doc-viewer> -->
+                                                    <button class="dt-sg-img" mat-icon-button >
+                                                        <mat-icon class="mat-18">delete</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+
+
+                                    <ng-container *ngIf="contentGroup.value.type.key === 6">
+                                        <div class="form-group form-group-files">
+                                            <button mat-button (click)="docAttachAudioFile.click()">
+                                                <mat-icon class="mat-18">file_present</mat-icon>
+                                                <span>បញ្ចូលសំឡេង</span>
+                                            </button>
+                                            <input #docAttachAudioFile id="docAttachAudioFile" multiple type="file" accept="audio/*"
+                                                 style="display:none;" />
+
+                                            <div class="files-listing files-listing-doc" *ngIf="contentGroup?.value?.files">
+                                                <div class="file-item file-item-doc" style="margin-top: 8px;" *ngFor="let item of contentGroup?.value?.files">
+                                                    
+                                                    <audio controls>
+                                                        <source [src]="item?.downloadUrl" [type]="item?.fileType">
+                                                      Your browser does not support the audio element.
+                                                    </audio>
+
+                                                    <!-- <button class="dt-sg-img" mat-icon-button (click)="deleteSgImg(item,i, contentGroup.value)">
+                                                        <mat-icon class="mat-18">delete</mat-icon>
+                                                    </button> -->
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </ng-container>
+
+
+
+                                    <!-- <ng-container *ngIf="contentGroup.value.type.key === 7">
+                                        <div class="form-group">
+                                            <div class="editor" id="{{'editor'+i}}">
+                                                <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
+                                                        toolbar:config.toolbar,
+                                                        fontSize:config.fontSize,
+                                                        fontFamily:config.fontFamily,
+                                                        table:config.table,
+                                                        placeholder: contentGroup.value.type.placeholder
+                                                    }" [editor]="Editor" data="" formControlName="content"></ckeditor>
+                                            </div>
+                                        </div>
+                                    </ng-container> -->
+
+                                </div>
+                                <div class="doc-form-action" >
+                                    <button mat-icon-button >
+                                        <mat-icon class="mat-18">delete</mat-icon>
+                                    </button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="doc-form-sticky" *ngIf="!finalDocument">
+                <div class="doc-sticky-action">
+                    <ng-container *ngFor="let item of editorItem">
+                        <button mat-button mat-icon-button (click)="addNewHeaderGroup(item)"
+                            matTooltipClass="tooltipClass" [matTooltip]="item?.name" [matTooltipPosition]="'after'">
+                            <mat-icon class="mat-18">{{item?.icon}}</mat-icon>
+                        </button>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,342 @@
+.dialog-content-wrapper {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  
+    .dialog-header {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+  
+      .mat-icon {
+        cursor: pointer;
+      }
+  
+      .mat-dialog-title {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, ".SFNSText-Regular", Roboto, Open Sans, Helvetica Neue, Helvetica, Arial, sans-serif, cursive, "Moul", "khmer_os_muol_light", "Khmer OS Moul", "Battambang", "Khmer OS Battambang";
+        font-size: 15px;
+        font-weight: 500;
+      }
+    }
+  
+    .mat-dialog-actions .dialog-options {
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .mat-dialog-content {
+      padding: 16px;
+      margin: 0;
+  
+      &.form-doc-full {
+        padding: 0 16px;
+      }
+    }
+  
+    .mat-dialog-actions {
+      padding: 16px;
+      margin: 0;
+      border-top: solid 1px #ebebeb;
+      box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+    }
+  }
+  
+  .space1 {
+    flex: 1;
+  }
+  
+  .photo-pro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .photo-pro-with-cover {
+    position: relative;
+  
+    .cover {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.2);
+  
+      position: relative;
+  
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+  
+      .change-profile {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background-color: #fff;
+        box-shadow: 0px 0px 4px rgb(0, 0, 0, 0.2);
+        padding: 8px;
+        border-radius: 50%;
+        display: -webkit-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+    }
+  
+    .avatar-with-cover {
+      position: absolute;
+      bottom: -100px;
+      left: 35px;
+    }
+  }
+  
+  .invisible-upload-area {
+    width: 100%;
+    height: 100px;
+  }
+  
+  .avatar-pro {
+    margin-bottom: 24px;
+    cursor: pointer;
+    position: relative;
+    height: 148px;
+    width: 148px;
+  
+    img {
+      width: 146px;
+      height: 146px;
+      border-radius: 100px;
+      background-size: cover;
+      box-shadow: 0 5px 28px 0 rgba(0, 0, 0, 0.1);
+      border: 0;
+    }
+  
+    .change-profile {
+      position: absolute;
+      bottom: 0;
+      right: 8px;
+      background-color: #fff;
+      padding: 8px;
+      border-radius: 50%;
+      display: -webkit-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+  
+  .avatar-f {
+    margin-bottom: 24px;
+    cursor: pointer;
+    position: relative;
+    height: 148px;
+    width: 148px;
+  
+    img {
+      width: 146px;
+      height: 146px;
+      border-radius: 100px;
+      background-size: cover;
+      box-shadow: 0 5px 28px 0 rgba(0, 0, 0, 0.1);
+      border: 0;
+    }
+  
+    .change-profile {
+      position: absolute;
+      bottom: 0;
+      right: 8px;
+      background-color: #fff;
+      padding: 8px;
+      border-radius: 50%;
+      display: -webkit-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+  
+  .avatar {
+    margin-bottom: 24px;
+    cursor: pointer;
+    position: relative;
+    height: 148px;
+    width: 148px;
+    background: #eff2f5;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    border-radius: 100px;
+    box-shadow: 0 5px 28px 0 rgba(0, 0, 0, 0.1);
+  
+    &.img-large {
+      height: 270px;
+      width: 480px;
+      overflow: hidden;
+      border-radius: 8px;
+      margin: 0 8px 24px;
+  
+      img {
+        border-radius: 0;
+      }
+    }
+  
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-size: cover;
+      border-radius: 100px;
+      border: 0;
+    }
+  
+    .change-profile {
+      position: absolute;
+      bottom: 0;
+      right: 8px;
+      background-color: #fff;
+      padding: 8px;
+      border-radius: 50%;
+      display: -webkit-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+  }
+  
+  .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    font-size: 13px;
+  
+    &.check-box {
+      flex-direction: column;
+      margin-left: 6px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+  
+      .mat-select-form {
+        width: 100%;
+      }
+  
+      .mat-checkbox {
+        margin-bottom: 4px;
+      }
+    }
+  
+    .ng-boot-time {
+      font-size: 13px;
+      margin-left: 6px;
+      margin-bottom: 18px;
+  
+      .btn-link {
+        font-size: 10px;
+      }
+  
+      .ngb-tp-input {
+        width: 50px;
+      }
+    }
+  
+    &.column {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-right: 12px;
+      width: 100%;
+  
+      &.send-code-form {}
+  
+      .txt-code {
+        .mat-form-field {
+          width: 50px !important;
+          margin: 0 3px !important;
+          text-align: center;
+  
+          .mat-input-element {
+            font-size: 24px;
+            font-weight: 600;
+          }
+        }
+      }
+  
+      .mat-form-field {
+        margin: 0 0 16px !important;
+        width: 100% !important;
+      }
+    }
+  
+    .mat-input-element {
+      line-height: 24px;
+      font-size: 13px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular',Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,'Battambang','Khmer OS Battambang';
+    }
+  
+    .cs-checkbox {
+      margin-bottom: 18px;
+      margin-left: 6px;
+    }
+  
+    .mat-form-field,
+    .editor {
+      margin: 3px 6px;
+      width: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular',Roboto,Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif,'Battambang','Khmer OS Battambang';
+      font-size: 14px;
+    }
+  
+    &.two,
+    &.editor {
+  
+      .mat-form-field,
+      .editor {
+        width: calc(100% / 2 - 12px);
+      }
+    }
+  
+    &.three,
+    &.editor {
+      .mat-form-field {
+        width: calc(100% / 3 - 18px);
+      }
+    }
+  
+    &.four,
+    &.editor {
+      .mat-form-field {
+        width: calc(100% / 4 - 12px);
+      }
+    }
+  }
+  
+  .doc-form-content {
+    .form-group {
+      align-items: normal;
+    }
+  }
+
+  .cancel-btn{
+    font-family: 'khmeros_battambang';
+  }
+  .submit-btn{
+    font-family: 'khmeros_battambang';
+  }
+  .form-hashtag{
+      h4{
+        font-family: 'khmeros_battambang';
+        font-weight: bold;
+      }
+  }

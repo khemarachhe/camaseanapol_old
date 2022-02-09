@@ -202,3 +202,36 @@ export interface IAccountPinCode {
 
     accountRef?:any;
 }
+
+////Add New Interface ///
+
+export interface ICompany{
+    key?:string;
+    status:any;
+    isDelete: boolean;
+    created_at: Date;
+    created_by: any;
+    updated_by?: any;
+    updated_at?: any;
+    deleted_by?: any;
+    deleted_at?: any;
+    date_key?: any;
+    page_key?: any;
+    keyword:any;
+
+    name:string;
+    displayName:string;
+    email:string;
+    phone?:number;
+    name_en:string;
+    order:number;
+    index:number;
+    node:string;
+    subOfDepartment?:any;
+
+    headPosition: any[];
+    headerOfficerKeys: string[];
+    headerOfficer: any[];
+
+    ranking:any;
+}

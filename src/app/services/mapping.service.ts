@@ -4,6 +4,9 @@ import { startWith, map } from 'rxjs/operators';
 import * as moment from 'moment'
 import { Injectable } from '@angular/core';
 import firebase from 'firebase/compat/app';
+import { IGenres } from '../core/interfaces/library.interface';
+import { ICategoryLevel, IDepartment, IRanking } from '../core/interfaces/document/document.interface';
+import { ICompany } from '../core/interfaces/user';
 
 @Injectable({
   providedIn: 'root'
@@ -315,4 +318,75 @@ export function toUserWorkplaceKey(workplace: any[]): string {
 export function pushToArray(snapshot: firebase.firestore.QuerySnapshot): Array<any> {
   if (snapshot.empty) return [];
   return snapshot.docs.map(m => ({ ...m.data(), id: m.id }));
+}
+
+////Add New Fuction/////
+
+export function getYoutubeId(youtubeUrl: any) {
+  if (!youtubeUrl) return null;
+  let video_id = `${youtubeUrl}`.split('v=')[1];
+  let ampersandPosition = video_id.indexOf('&');
+  if (ampersandPosition != -1) {
+    video_id = video_id.substring(0, ampersandPosition);
+  }
+  return video_id;
+}
+
+export function toGenres(item: IGenres) {
+  if (item) {
+    const { key,name,file } = item || {};
+    return {
+      key: key,
+      name: name || null,
+      file: file || null,
+    }
+  }
+  return null;
+}
+
+export function toLibraryCategory(item: ICategoryLevel) {
+  const { key, name_en, name, order, node, subOfWorkplace, index} = item || {};
+  return {
+    key: key,
+    name_en: name_en || null,
+    name: name || null,
+    order: order,
+    subOfWorkplace: subOfWorkplace || null,
+    index: index,
+    node: node || null,
+  }
+}
+
+export function toWorkplace(item: IDepartment) {
+  const { key, name_en, name, order, node, subOfDepartment, index, isWorkplace, adminOffice, ranking, showInHeader, verifyFromAssistant, completedDuration } = item || {};
+  return {
+    key: key,
+    name_en: name_en || null,
+    name: name || null,
+    order: order,
+    showInHeader: showInHeader || false,
+    isWorkplace, adminOffice,
+    subOfDepartment: subOfDepartment ? toCompany(subOfDepartment) : null,
+    ranking: toRanking(ranking),
+    index: index,
+    node: node || null,
+    verifyFromAssistant: verifyFromAssistant || false,
+    completedDuration: completedDuration || 0,
+  }
+}
+
+export function toCompany(item: ICompany) {
+  if (item) {
+    const { key, name_en, name } = item;
+    return { key: key, name_en: name_en || null, name: name || null }
+  }
+  return null;
+}
+
+export function toRanking(ranking: IRanking) {
+  if (ranking) {
+    const { key, name_en, name, order } = ranking;
+    return { key: key, name_en: name_en || null, name: name || null, order: order }
+  }
+  return null;
 }

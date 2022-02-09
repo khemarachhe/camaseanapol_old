@@ -784,3 +784,31 @@ export const PHOTO_LIB = {
 }
 export type ImageSizeType = '200' | '400' | '680' | '720' | '1024' | '1280' | '1920'
 
+export const docStatusObj = {
+  hold: { key: 1, text: 'Hold', name: 'សេចក្តីព្រាង', color: '#f1c40f' },
+  released: { key: 2, text: 'Released', name: 'ពិនិត្យឆ្លង', color: '#4bd964' },
+  final: { key: 99, text: 'Final', name: 'បិទបញ្ចប់', color: '#027FFF' },
+  void: { key: 98, text: 'Void', name: 'មោឃៈ', color: '#ff3a30' },
+}
+
+export const LIST_TYPE = {
+
+  received_document: { key: "received_document", name: "Receive document", name_kh: "ឯកសារចូល" },
+  urgent_docs: { key: "urgent_docs", name: "Urgent documents", name_kh: "ឯកសារបន្ទាន់" },
+  completed_doc: { key: "completed_doc", name: "Completed document", name_kh: "ឯកសារបានបិទបញ្ចប់" },
+  rejected_docs: { key: "rejected_docs", name: "Rejected documents", name_kh: "មោឃៈ" },
+  recent_docs: { key: "recent_docs", name: "History documents", name_kh: "ប្រវត្តិប្រើប្រាស់" },
+
+  not_yet_approved_doc: { key: "not_yet_approved_doc", name: "Not Yet Approved documents", name_kh: "ឯកសារមិនទាន់ឯកភាព" },
+  already_approved_doc: { key: "already_approved_doc", name: "Approved documents", name_kh: "ឯកសារបានឯកភាព" },
+
+  agreed_docs: { key: "agreed_docs", name: "Agreed documents" },
+  pinned_docs: { key: "pinned_docs", name: "Pinned documents" },
+  signature_docs: { key: "signature_docs", name: "Signature documents" },
+  request_docs: { key: "request_docs", name: "Requested documents" },
+  document_note: { key: "document_note", name: "Document note" },
+  follow_up: { key: "follow_up", name: "Follow up" },
+  report: { key: "report", name: " Report" },
+
+
+}
