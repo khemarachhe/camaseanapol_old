@@ -737,7 +737,7 @@ export class GuestAbroadComponent implements OnInit {
         update_date_key: ConvertService.dateKey(),
         update_by: uid,
         form_type: this.formType,
-        member: this.ITEM ? this.ITEM.member : profile.member || null,
+        member: this.ITEM && this.ITEM.member ? this.ITEM.member : profile.member,
 
         title,
         full_name,
@@ -903,7 +903,7 @@ export class GuestAbroadComponent implements OnInit {
       update_date_key: ConvertService.dateKey(),
       update_by: uid,
       form_type: this.formType,
-      member: this.ITEM ? this.ITEM.member : profile.member || null,
+      member: this.ITEM && this.ITEM.member ? this.ITEM.member : profile.member,
 
       title,
       full_name,
