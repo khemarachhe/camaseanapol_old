@@ -265,8 +265,6 @@ export class NewsVideoFormComponent implements OnInit, OnDestroy, AfterViewInit,
           if (this.data.req || this.data.item) {
             this.dialogRef.close(data);
           }
-          console.log('data',data);
-          
         } else {
           alert(res);
         }
