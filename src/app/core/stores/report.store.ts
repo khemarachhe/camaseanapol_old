@@ -97,6 +97,7 @@ export class ReportStore {
             full_name: m.data().full_name,
             rank: m.data().rank,
             designationData: m.data().designationData,
+            title: m.data().title,
         }));
 
         const audiencesMemberDoc = await this.ds.dbRef().collection("audiences_khmer", ref => {
@@ -159,6 +160,7 @@ export class ReportStore {
             return ({
                 key: v.key,
                 name: v.name,
+                title: hodData ? hodData.title : null,
                 hodName: hodData ? hodData.full_name : null,
                 hodRank: hodData ? hodData.rank : null,
                 total,
@@ -237,6 +239,7 @@ export class ReportStore {
             confirmation_hotel_room: m.data().confirmation_hotel_room || null,
             information_package_collect_person: m.data().information_package_collect_person || null,
             name_on_identification_pass: m.data().name_on_identification_pass || null,
+            title: m.data().title || null,
 
         }));
         audiencesData = MappingService.orderBy(audiencesData, "form_type.key")
@@ -370,6 +373,7 @@ export class ReportStore {
             confirmation_hotel: m.data().confirmation_hotel || null,
             confirmation_hotel_room: m.data().confirmation_hotel_room || null,
             information_package_collect_person: m.data().information_package_collect_person || null,
+            title: m.data().title || null,
 
         }));
         audiencesData = sortBy(audiencesData, ["form_type.key", "member.order"])
@@ -401,7 +405,7 @@ export class ReportStore {
 
         const arrivalDoc = MappingService.groupBy(audiencesData, "arrival_date_key", "arrival_date_key")
         const departureDoc = MappingService.groupBy(audiencesData, "departure_date_key", "departure_date_key")
-        
+
 
         const arrivalData = arrivalDoc.map(m => {
             const total = audiencesData.filter(a => a.arrival_date_key === m.arrival_date_key).length;
@@ -501,6 +505,7 @@ export class ReportStore {
             confirmation_hotel: m.data().confirmation_hotel || null,
             confirmation_hotel_room: m.data().confirmation_hotel_room || null,
             information_package_collect_person: m.data().information_package_collect_person || null,
+            title: m.data().title || null,
 
         }));
         audiencesData = sortBy(audiencesData, ["form_type.key", "member.order"])
@@ -606,6 +611,7 @@ export class ReportStore {
             departure_date_flight_no: m.data().departure_date_flight_no,
             departure_date_airline: m.data().departure_date_airline,
             name_on_identification_pass: m.data().name_on_identification_pass,
+            title: m.data().title,
 
         }));
         audiencesData = MappingService.orderBy(audiencesData, "form_type.key")

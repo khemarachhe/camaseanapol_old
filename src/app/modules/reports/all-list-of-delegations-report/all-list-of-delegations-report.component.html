@@ -49,12 +49,13 @@
                                 <tbody class="table-body" *ngFor="let group of ITEM?.memberData">
 
                                     <tr class="table-row">
-                                        <th class="table-col center" colspan="7">
+                                        <th class="table-col center" colspan="8">
                                             <strong>{{group?.name}}</strong>
                                         </th>
                                     </tr>
                                     <tr class="table-row">
                                         <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
+                                        <th class="table-col center" rowspan="2"> Salutation/Title</th>
                                         <th class="table-col center" rowspan="2"> Name</th>
                                         <th class="table-col center" rowspan="2"> Designation</th>
                                         <th class="table-col center" rowspan="2"> Rank/Position </th>
@@ -75,6 +76,7 @@
                                         *ngFor="let item of ITEM?.audiencesData | filterArrayByMember : group?.key;let i=index">
                                         <td class="table-col center" (click)="delete(item)" style="cursor: pointer;">
                                             {{i+1 | PToKhmerNumber}}</td>
+                                        <td class="table-col">{{item?.title}}</td>
                                         <td class="table-col" (click)="printClothes(item)" style="cursor: pointer;">
                                             {{item?.full_name}}</td>
                                         <td class="table-col ">

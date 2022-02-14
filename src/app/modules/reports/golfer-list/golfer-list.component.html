@@ -61,12 +61,13 @@
                             <table class="tb-master-print">
                                 <thead class="table-header">
                                     <tr class="table-row">
-                                        <th class="table-col center" colspan="11">
+                                        <th class="table-col center" colspan="12">
                                             <strong>បញ្ជីឈ្មោះអ្នកវាយកូនហ្គោល {{store?.selectedMember?.name}}</strong>
                                         </th>
                                     </tr>
                                     <tr class="table-row">
                                         <th class="table-col center" rowspan="2" style="width: 26px;">No</th>
+                                        <th class="table-col center" rowspan="2"> Salutation/Title</th>
                                         <th class="table-col center" rowspan="2"> Name</th>
                                         <th class="table-col center" rowspan="2"> Designation</th>
                                         <th class="table-col center" rowspan="2"> Rank/Position </th>
@@ -100,6 +101,7 @@
                                 <tbody class="table-body">
                                     <tr *ngFor="let item of ITEM?.audiencesData;let i=index">
                                         <td class="table-col center">{{i+1| PToKhmerNumber}}</td>
+                                        <td class="table-col">{{item?.title}}</td>
                                         <td class="table-col">{{item?.full_name}}</td>
                                         <td class="table-col ">
                                             <span *ngIf="item?.form_type?.key !== 3">{{item?.form_type?.text}}</span>
