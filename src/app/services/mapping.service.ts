@@ -17,6 +17,11 @@ export class MappingService {
       map(state => state ? this.filterStates(data, stateCtrl?.value, type, field) : data.slice())
     );
   }
+  static autoComplete0(stateCtrl: AbstractControl, data: any, type) {
+    return stateCtrl.valueChanges.pipe(startWith(''),
+      map(state => state ? this.filterStates(data, stateCtrl.value, type) : data.slice())
+    );
+  }
 
   public static validSelected(control: AbstractControl): { [s: string]: boolean } {
     const value = control.value;
@@ -389,4 +394,33 @@ export function toRanking(ranking: IRanking) {
     return { key: key, name_en: name_en || null, name: name || null, order: order }
   }
   return null;
+}
+
+////new Fuction service
+
+export function getHighestChildNode(parentNode: any, arr: Array<any>) {
+  const parentELements = arr.filter(item => item.subOfWorkplace​​​​?.key === parentNode.key);
+  let maxItem = null;
+  let maxIndex = 0;
+  parentELements.forEach((item) => {
+    if(maxIndex < item.index) {
+      maxItem = item;
+      maxIndex = item.index;
+    }
+  });
+  return { maxItem, maxIndex }
+}
+
+
+export function getHighestParentNode(arr: Array<any>) {
+  const parentELements = arr.filter(item => item.level === 0);
+  let maxItem = null;
+  let maxIndex = 0;
+  parentELements.forEach((item) => {
+    if(maxIndex < item.index) {
+      maxItem = item;
+      maxIndex = item.index;
+    }
+  });
+  return { maxItem, maxIndex }
 }

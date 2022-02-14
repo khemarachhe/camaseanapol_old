@@ -1,6 +1,7 @@
 <div class="dialog-content-wrapper">
   <div class="dialog-header">
     <h2 mat-dialog-title>{{data?.title}}</h2>
+    
     <div class="space1"></div>
     <button mat-icon-button (click)="dialogRef.close(false)">
       <mat-icon class="mat-18">clear</mat-icon>
@@ -12,10 +13,15 @@
       <span>
         {{data?.memo}}
       </span>
+      <!-- <p *ngIf="!msg?.warning">This record
+        <strong>{{msg?.name?msg?.name:msg?.full_name}}</strong> will be
+        {{msg?.isDelete===true?'Restore':'Delete'}} from system.
+    </p>
+    <p *ngIf="!msg?.warning"> Are you sure, you want to {{msg?.isDelete===true?'Restore':'Delete'}}?</p> -->
     </div>
   </mat-dialog-content>
   <mat-dialog-actions align="end">
-    <button mat-button [mat-dialog-close]="false">បោះបង់</button>
-    <button mat-button class="enbutton primary" (click)="dialogRef.close('yes')">យល់ព្រម</button>
+    <button mat-button [mat-dialog-close]="false" style="font-family: 'khmeros_battambang'; background-color: #e9e2e2; ">បោះបង់</button>
+    <button mat-button class="enbutton primary" (click)="dialogRef.close('yes')" style="font-family: 'khmeros_battambang'; background-color: #f7a4a4;">យល់ព្រម</button>
   </mat-dialog-actions>
 </div>

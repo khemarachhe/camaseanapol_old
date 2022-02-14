@@ -258,6 +258,9 @@
       font-weight: 600;
       flex: 1;
     }
+    .mat-dialog-title{
+      font-family: 'khmeros_battambang';
+    }
   }
   .mat-dialog-content {
     padding: 16px;
@@ -3141,3 +3144,6 @@ mat-select{
     vertical-align: middle;
   }
 }
+
+
+

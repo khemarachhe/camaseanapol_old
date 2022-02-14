@@ -54,7 +54,7 @@
                     <mat-expansion-panel-header collapsedHeight="58" expandedHeight="68"
                         [class.active]="expansions.one">
                         <mat-panel-title>
-                            <strong>រៀបចំទិន្នន័យ</strong>
+                            <strong class="menu-font">រៀបចំទិន្នន័យ</strong>
                         </mat-panel-title>
                         <mat-panel-description *ngIf="!expansions.one">
                             សមាជិក, ទំនាក់ទំនង
@@ -121,6 +121,26 @@
                                 </mat-icon>
                                 <span class="m-text">
                                     ព័ត៍មាន
+                                </span>
+                            </div>
+                        </li>
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/chanel']" routerLinkActive="active">
+                                <mat-icon>
+                                    source
+                                </mat-icon>
+                                <span class="m-text">
+                                    ប្រភពព័ត៍មាន
+                                </span>
+                            </div>
+                        </li>
+                        <li class="navigation-menu-item">
+                            <div class="m-content" [routerLink]="['/apps/departments']" routerLinkActive="active">
+                                <mat-icon>
+                                    list_alt
+                                </mat-icon>
+                                <span class="m-text">
+                                    ប្រភេទព័ត៍មាន
                                 </span>
                             </div>
                         </li>

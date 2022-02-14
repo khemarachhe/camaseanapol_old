@@ -1,37 +1,38 @@
 <div class="doc-form-template-wrapper doc-form-wrapper" *mobxAutorun>
-    <mat-progress-bar mode="determinate" 
+    <mat-progress-bar mode="determinate" [value]="storage?.uploadPercent|async" *ngIf="storage?.startUpload"
         class="task-loading">
     </mat-progress-bar>
 
     <div class="doc-form-wrap-content">
         <div class="doc-form-container article">
             <div class="doc-form-block">
-                <div class="doc-form-item-attachment" >
+                <div class="doc-form-item-attachment" *ngIf="store?.selectedArticle">
                     <div class="lb-hd">
-                        <span></span>
+                        <span>{{store?.selectedArticle?.name}} ·
+                            {{store?.selectedArticle?.category?.name}}</span>
                     </div>
                 </div>
 
-                <div class="doc-form-item-attachment" >
+                <div class="doc-form-item-attachment" *ngIf="!finalDocument">
                     <button mat-button (click)="docAttachFile.click()">
                         <mat-icon class="mat-18">attachment</mat-icon>
                         <span>ភ្ជាប់ឯកសារបន្ថែម</span>
                     </button>
                     <input #docAttachFile id="docAttachFile" multiple type="file"
-                         style="display:none;" />
-                    <div  class="saving">
-                        <!-- <mat-spinner diameter="20"></mat-spinner>
-                        <span >កំពុងរក្សាទុក....</span>
+                        (change)="onSelectedDocumentFile($event)" style="display:none;" />
+                    <div *ngIf="process" class="saving">
+                        <mat-spinner diameter="20"></mat-spinner>
+                        <span *ngIf="!storage?.startUpload">កំពុងរក្សាទុក....</span>
                         <span *ngIf="storage?.startUpload">{{(storage?.uploadPercent|async) |number:'1.0-0'}}%
-                            Uploading...</span> -->
+                            Uploading...</span>
                     </div>
                 </div>
 
                 <div class="doc-form-item" style="margin: 0 0 16px;"
-                *ngIf="imageAttachments?.length>0 || docAttachments?.length>0">
+                    *ngIf="imageAttachments?.length>0 || docAttachments?.length>0">
                     <h3>ឯកសារយោង</h3>
-                    <div class="attachments-wrap">
-                        <ng-container *ngFor="let item of imageAttachments" >
+                    <div class="attachments-wrap" *ngIf="imageAttachments?.length>0">
+                        <ng-container *ngFor="let item of imageAttachments">
                             <div class="img-box">
                                 <img [src]="item?.downloadUrl" alt="">
                                 <button mat-icon-button *ngIf="!finalDocument" (click)="onDeleteFile(item)">
@@ -40,18 +41,18 @@
                             </div>
                         </ng-container>
                     </div>
-                    <div class="attachments-wrap">
-                        <ng-container>
+                    <div class="attachments-wrap" *ngIf="docAttachments?.length>0">
+                        <ng-container *ngFor="let item of docAttachments">
                             <div class="doc-box">
-                                <a [href]="" target="_blank"></a>
-                                <button mat-icon-button >
+                                <a [href]="item?.downloadUrl" target="_blank">{{item?.name}}</a>
+                                <button mat-icon-button *ngIf="!finalDocument" (click)="onDeleteFile(item)">
                                     <mat-icon class="mat-18">cancel</mat-icon>
                                 </button>
                             </div>
                         </ng-container>
                     </div>
                 </div>
-                <div class="doc-form-item form-wrapper">
+                <div class="doc-form-item form-wrapper" [formGroup]="form">
                     <div class="doc-template-wrapper" id="doc-template-wrapper">
                         <div class="doc-template-page">
                             <!-- 
@@ -72,26 +73,26 @@
                             </div> -->
 
                             <div class="doc-template-row" #elReference
-                                *ngFor="let contentGroup"
-                                [formGroup]="contentGroup">
+                                *ngFor="let contentGroup of headerForm().controls;let i = index; trackBy: trackByIdx"
+                                >
                                 <div class="doc-form-content" style="padding: 0;">
                                     <ng-container *ngIf="contentGroup.value.type.key === 1">
                                         <div class="form-group">
-                                            <!-- <div class="editor" id="{{'editor'+i}}">
-                                                <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
+                                            <div class="editor" id="{{'editor'+i}}">
+                                                <!-- <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
                                                         toolbar:config.toolbar,
                                                         fontSize:config.fontSize,
                                                         fontFamily:config.fontFamily,
                                                         table:config.table,
                                                         placeholder: contentGroup.value.type.placeholder
-                                                    }" [editor]="Editor" data="" formControlName="content"></ckeditor>
-                                            </div> -->
+                                                    }" [editor]="Editor" data="" formControlName="content"></ckeditor> -->
+                                            </div>
                                         </div>
                                     </ng-container>
 
                                     <ng-container *ngIf="contentGroup.value.type.key === 2">
                                         <div class="form-group">
-                                            <!-- <div class="editor" id="{{'editor'+i}}">
+                                            <div class="editor" id="{{'editor'+i}}">
                                                 <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
                                                         toolbar:config.toolbar,
                                                         fontSize:config.fontSize,
@@ -99,7 +100,7 @@
                                                         table:config.table,
                                                         placeholder: contentGroup.value.type.placeholder
                                                     }" [editor]="Editor" data="" formControlName="content"></ckeditor>
-                                            </div> -->
+                                            </div>
                                         </div>
                                     </ng-container>
 
@@ -107,11 +108,11 @@
                                         *ngIf="contentGroup.value.type.key === 3">
                                         <div class="form-group form-group-files">
                                             <div class="image-view-option" style="display: flex;">
-                                                <button mat-icon-button [class.active]="contentGroup?.value?.imageView === 1">
+                                                <button mat-icon-button (click)="setImageView(1,i)" [class.active]="contentGroup?.value?.imageView === 1">
                                                     <mat-icon class="mat-18">view_agenda</mat-icon>
                                                 </button>
     
-                                                <button mat-icon-button  [class.active]="contentGroup?.value?.imageView === 2">
+                                                <button mat-icon-button (click)="setImageView(2,i)" [class.active]="contentGroup?.value?.imageView === 2">
                                                     <mat-icon class="mat-18" style=" transform: rotate(90deg);">view_agenda</mat-icon>
                                                 </button>
                                             </div>
@@ -120,11 +121,11 @@
                                                 <span>បញ្ចូលរូបភាព</span>
                                             </button>
                                             <input #docAttachPicFile id="docAttachPicFile" multiple type="file"  accept="image/*"
-                                                 style="display:none;" />
+                                                (change)="onSelectedPictureFormFile($event, i, contentGroup.value)" style="display:none;" />
                                             <div class="files-listing" *ngIf="contentGroup?.value?.files" [ngClass]="'files-listing' + contentGroup?.value?.imageView">
                                                 <div class="file-item"  *ngFor="let item of contentGroup?.value?.files">
                                                     <img [src]="item?.downloadUrl" alt="">
-                                                    <button class="dt-sg-img" mat-icon-button >
+                                                    <button class="dt-sg-img" mat-icon-button (click)="deleteSgImg(item,i, contentGroup.value)">
                                                         <mat-icon class="mat-18">delete</mat-icon>
                                                     </button>
                                                 </div>
@@ -140,15 +141,15 @@
                                                 <span>បញ្ចូលឯកសារ</span>
                                             </button>
                                             <input #docAttachDocFile id="docAttachDocFile" multiple type="file" accept="application/pdf"
-                                                 style="display:none;" />
+                                                (change)="onSelectedDocumentFormFile($event, i, contentGroup.value)" style="display:none;" />
 
                                             <div class="files-listing files-listing-doc" *ngIf="contentGroup?.value?.files">
                                                 <div class="file-item file-item-doc" *ngFor="let item of contentGroup?.value?.files">
-                                                    <!-- <ngx-doc-viewer [url]="item?.downloadUrl" viewer="url"  style="width:100%;height:93vh;"
+                                                    <ngx-doc-viewer [url]="item?.downloadUrl" viewer="url"  style="width:100%;height:93vh;"
                                                     (loaded)="contentLoaded()">
                                                     <div>Loading</div>
-                                                    </ngx-doc-viewer> -->
-                                                    <button class="dt-sg-img" mat-icon-button >
+                                                    </ngx-doc-viewer>
+                                                    <button class="dt-sg-img" mat-icon-button (click)="deleteSgImg(item,i, contentGroup.value)">
                                                         <mat-icon class="mat-18">delete</mat-icon>
                                                     </button>
                                                 </div>
@@ -164,7 +165,7 @@
                                                 <span>បញ្ចូលសំឡេង</span>
                                             </button>
                                             <input #docAttachAudioFile id="docAttachAudioFile" multiple type="file" accept="audio/*"
-                                                 style="display:none;" />
+                                                (change)="onSelectedAudioFormFile($event, i, contentGroup.value)" style="display:none;" />
 
                                             <div class="files-listing files-listing-doc" *ngIf="contentGroup?.value?.files">
                                                 <div class="file-item file-item-doc" style="margin-top: 8px;" *ngFor="let item of contentGroup?.value?.files">
@@ -185,7 +186,7 @@
 
 
 
-                                    <!-- <ng-container *ngIf="contentGroup.value.type.key === 7">
+                                    <ng-container *ngIf="contentGroup.value.type.key === 7">
                                         <div class="form-group">
                                             <div class="editor" id="{{'editor'+i}}">
                                                 <ckeditor (blur)="onHeaderBlur($event, i)" [config]="{
@@ -197,11 +198,11 @@
                                                     }" [editor]="Editor" data="" formControlName="content"></ckeditor>
                                             </div>
                                         </div>
-                                    </ng-container> -->
+                                    </ng-container>
 
                                 </div>
-                                <div class="doc-form-action" >
-                                    <button mat-icon-button >
+                                <div class="doc-form-action" *ngIf="!finalDocument">
+                                    <button mat-icon-button (click)="deleteHeaderGroup(i, contentGroup.value)">
                                         <mat-icon class="mat-18">delete</mat-icon>
                                     </button>
                                 </div>

@@ -13,6 +13,8 @@ import { environment } from '../environments/environment';
 import { LottieModule } from 'ngx-lottie';
 import player from 'lottie-web';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 export function playerFactory() {
   return player;
@@ -30,7 +32,8 @@ export function playerFactory() {
     AngularFireModule.initializeApp(environment.firebase),
     AngularFireFunctionsModule,
     AngularFirestoreModule,
-
+    CKEditorModule,
+    NgxDocViewerModule,
     LottieModule.forRoot({ player: playerFactory }),
     // ServiceWorkerModule.register('ngsw-worker.js', {
     //   enabled: environment.production,

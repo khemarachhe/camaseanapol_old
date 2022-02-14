@@ -4,6 +4,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IPageInfo } from 'ngx-virtual-scroller';
 import { AuthStore } from 'src/app/core';
+import { ARTICLE_OBJECT, CATEGORY_OBJECT } from 'src/app/core/dummys/config';
 import { PHOTO_LIB } from 'src/app/core/dummys/status';
 import { Tabs } from 'src/app/core/dummys/tabs';
 import { IArticles } from 'src/app/core/interfaces/library.interface';
@@ -34,8 +35,16 @@ export class NewsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.route.params.subscribe(params => {
+      const { id } = params;
+      this.selectedArticleType = ARTICLE_OBJECT[id] || ARTICLE_OBJECT.news
+      this.selectedCategoryType = CATEGORY_OBJECT[id] || CATEGORY_OBJECT.news
+      this.store.fetchData(this.selectedArticleType?.key);
+    })
   }
-
+  ngOnDestroy(): void {
+    this.store.unsubscribe()
+  }
   create(item?: any) {
     const dialogRef = this.dialog.open(NewsVideoFormComponent, {
       data: { item: item, category_type: this.selectedCategoryType, article_type: this.selectedArticleType },
@@ -59,7 +68,7 @@ export class NewsComponent implements OnInit {
 
   delete(item: IArticles) {
     const dialogRef = this.dialog.open(DeleteComponent, {
-      data: { title: item.name, item: item, },
+      data: { title: item.name, item: item, memo:'This record will be Delete from system.Are you sure, you want to Delete?'},
       panelClass: 'cs-dialog-wrapper',
       width: '680px',
       disableClose: false,
