@@ -35,6 +35,8 @@ import { ThirdPieChartComponent } from './layouts/statistic-layout/components/th
 import { DeleteComponent } from './components/delete/delete.component';
 import { VirtualScrollerModule } from 'ngx-virtual-scroller';
 import { NgxY2PlayerModule } from 'ngx-y2-player';
+import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 
 const modules = [
   CommonModule,
@@ -55,7 +57,9 @@ const modules = [
   NgxChartsModule ,
   MaterialModule,
   VirtualScrollerModule,
-  NgxY2PlayerModule
+  NgxY2PlayerModule,
+  CKEditorModule,
+  NgxDocViewerModule,
 ];
 const components = [
   HomeLayoutComponent,

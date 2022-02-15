@@ -63,5 +63,11 @@ export const Tabs = {
     videos: [
         { path: '/apps/article', label: 'តារាងទិន្នន័យ' },
     ],
+    chanel: [
+        { path: '/apps/chanel', label: 'តារាងទិន្នន័យ' },
+    ],
+    libraryCategory: [
+        { path: '/apps/departments', label: 'តារាងទិន្នន័យ' },
+    ],
 }
 

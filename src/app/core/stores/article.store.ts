@@ -163,6 +163,8 @@ export class ArticleStore {
       callback(true, null)
     }).catch(error => {
       callback(false, error)
+      console.log('error', error);
+      
     }).finally(() => {
       this.process = false;
     })

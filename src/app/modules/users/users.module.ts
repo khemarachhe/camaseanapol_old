@@ -16,6 +16,10 @@ import { HotelFormComponent } from './hotels/hotel-form/hotel-form.component';
 import { NewsComponent } from './news/news.component';
 import { ArticleFormComponent } from './article-form/article-form.component';
 import { NewsVideoFormComponent } from './news/news-video-form/news-video-form.component';
+import { NewsVideoCategoryComponent } from './news-video-category/news-video-category.component';
+import { NewsVideoChannelComponent } from './news-video-channel/news-video-channel.component';
+import { NewsVideoChannelFormComponent } from './news-video-channel/news-video-channel-form/news-video-channel-form.component';
+import { NewsVideoCategoryFormComponent } from './news-video-category/news-video-category-form/news-video-category-form.component';
 
 
 
@@ -34,7 +38,11 @@ import { NewsVideoFormComponent } from './news/news-video-form/news-video-form.c
     HotelFormComponent,
     NewsComponent,
     ArticleFormComponent,
-    NewsVideoFormComponent
+    NewsVideoFormComponent,
+    NewsVideoCategoryComponent,
+    NewsVideoChannelComponent,
+    NewsVideoChannelFormComponent,
+    NewsVideoCategoryFormComponent
   ],
   imports: [
     CommonModule,

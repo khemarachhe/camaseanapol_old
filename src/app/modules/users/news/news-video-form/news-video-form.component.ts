@@ -31,8 +31,8 @@ export class NewsVideoFormComponent implements OnInit, OnDestroy, AfterViewInit,
 
   selectedArticleType: any = null;
   selectedCategoryType: any = null;
-
-  titleForm: any = "បង្កើតវីដេអូ";
+  
+  titleForm = "បង្កើតវីដេអូ";
   form: FormGroup;
   chanel: AbstractControl;
   category: AbstractControl;
@@ -100,10 +100,10 @@ export class NewsVideoFormComponent implements OnInit, OnDestroy, AfterViewInit,
     const chanelData = await this.store.fetchChanel(this.selectedCategoryType?.key)
 
     const departmentItems = categoryData?.filter(m => !m?.subOfWorkplace)
-    this.filteredDepartmentOptions = MappingService.autoComplete(this.department, departmentItems, 'name')
-    this.filteredCategoryOptions = MappingService.autoComplete(this.category, categoryData?.filter(m => m?.subOfWorkplace), 'name')
-    this.filteredChanelOptions = MappingService.autoComplete(this.chanel, chanelData, 'name')
-    this.filteredPlaylistOptions = MappingService.autoComplete(this.playlist, playlistData, 'name')
+    this.filteredDepartmentOptions = MappingService.autoComplete0(this.department, departmentItems, 'name')
+    this.filteredCategoryOptions = MappingService.autoComplete0(this.category, categoryData?.filter(m => m?.subOfWorkplace), 'name')
+    this.filteredChanelOptions = MappingService.autoComplete0(this.chanel, chanelData, 'name')
+    this.filteredPlaylistOptions = MappingService.autoComplete0(this.playlist, playlistData, 'name')
 
     if (this.data?.item) {
       this.titleForm = `កែប្រែ${this?.data?.article_type?.name}`;
@@ -256,6 +256,8 @@ export class NewsVideoFormComponent implements OnInit, OnDestroy, AfterViewInit,
       }
 
       await this.store.save(data, (success, res) => {
+    console.log('News',f);
+
         this.form.enable();
         if (success) {
           this.snackBar.open(`Article has been created successful.`, "Done", { duration: 3000 });
@@ -265,13 +267,12 @@ export class NewsVideoFormComponent implements OnInit, OnDestroy, AfterViewInit,
           if (this.data.req || this.data.item) {
             this.dialogRef.close(data);
           }
-          console.log('data',data);
-          
         } else {
           alert(res);
         }
       })
     }
+    
   }
 
 }

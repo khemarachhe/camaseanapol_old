@@ -54,7 +54,7 @@
                     <mat-option *ngFor="let item of filteredDepartmentOptions | async;let i=index" [value]="item">
                         <div class="rows">
                             <span [style.padding-left]="((item.level)*24)+'px'"></span>
-                            <span>{{item?.name}}</span>
+                            <span class="menu-font">{{item?.name}}</span>
                         </div>
                     </mat-option>
                 </mat-autocomplete>
@@ -73,7 +73,7 @@
                     <mat-option *ngFor="let item of filteredCategoryOptions | async;let i=index" [value]="item">
                         <div class="rows">
                             <span [style.padding-left]="((item.level)*24)+'px'"></span>
-                            <span>{{item?.name}}</span>
+                            <span class="menu-font">{{item?.name}}</span>
                         </div>
                     </mat-option>
                 </mat-autocomplete>
@@ -95,7 +95,7 @@
                 <mat-autocomplete [displayWith]="ds.displayFn" #autoCompleteChanel="matAutocomplete">
                     <mat-option *ngFor="let item of filteredChanelOptions | async;let i=index" [value]="item">
                         <div class="rows">
-                            <span>{{item?.name}}</span>
+                            <span class="men-font">{{item?.name_en}}</span>
                         </div>
                     </mat-option>
                 </mat-autocomplete>
@@ -113,7 +113,7 @@
                 <mat-autocomplete [displayWith]="ds.displayFn" #autoCompletePlaylist="matAutocomplete">
                     <mat-option *ngFor="let item of filteredPlaylistOptions | async;let i=index" [value]="item">
                         <div class="rows">
-                            <span>{{item?.name}}</span>
+                            <span class="menu-font">{{item?.name}}</span>
                         </div>
                     </mat-option>
                 </mat-autocomplete>

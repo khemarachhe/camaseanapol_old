@@ -2,7 +2,7 @@
     <div class="action-bar">
         <div class="nav-content">
             <h3 class="head-title">
-                ព័ត៍មាន
+                {{selectedArticleType?.name}}
             </h3>
             <div class="action-item">
               <button mat-button (click)="create()" class="enbutton primary">បង្កើត{{selectedArticleType?.name}}</button>
@@ -49,13 +49,13 @@
                       <i class="material-icons">more_vert</i>
                     </button>
                     <mat-menu #menu="matMenu">
-                      <button mat-menu-item (click)="create(item)">
+                      <button mat-menu-item (click)="create(item)" >
                         <mat-icon>edit</mat-icon>
-                        <span>កែប្រែ</span>
+                        <span class="menu-font">កែប្រែ</span>
                       </button>
-                      <button mat-menu-item (click)="delete(item)">
+                      <button mat-menu-item (click)="delete(item)" >
                         <mat-icon>delete</mat-icon>
-                        <span>លុប</span>
+                        <span class="menu-font">លុប</span>
                       </button>
                     </mat-menu>
                   </div>
@@ -63,7 +63,7 @@
               </tr>
             </tbody>
           </table>
-          <!-- <ng-container >
+          <ng-container *ngIf="store?.data?.length===0 && !store?.loading" >
             <div class="empty-block">
               <div class="center-block-empty">
                 <div class="empty-img">
@@ -80,7 +80,7 @@
                 </div>
               </div>
             </div>
-          </ng-container> -->
+          </ng-container>
           <!-- <app-spinner *ngIf="store?.loading"></app-spinner>
           <app-spinner *ngIf="store?.fetching"></app-spinner> -->
         </virtual-scroller>

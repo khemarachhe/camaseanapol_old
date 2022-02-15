@@ -1,0 +1,229 @@
+
+import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Observable } from 'rxjs';
+import { PHOTO_LIB, STATUS_OBJ } from 'src/app/core/dummys/appinfo';
+import { ICategoryLevel, IManagementLevel } from 'src/app/core/interfaces/document/document.interface';
+import { ConvertService, pushToArray, toUniq } from 'src/app/services/convert.service';
+import { DataService } from 'src/app/core/services/data.service';
+import { DatabaseService } from 'src/app/core/services/database.service';
+import { FireStorageService } from 'src/app/services/fireStorage.service';
+import { generateKeywords, getHighestChildNode, getHighestParentNode, MappingService, orderListFormat, toNameKey, toNumber } from 'src/app/services/mapping.service';
+import { AuthStore } from 'src/app/core/stores/auth.store';
+import { LibraryCategoryStore } from 'src/app/core/stores/libraryCategory.store';
+
+
+@Component({
+  selector: 'app-news-video-category-form',
+  templateUrl: './news-video-category-form.component.html',
+  styleUrls: ['./news-video-category-form.component.scss']
+})
+export class NewsVideoCategoryFormComponent implements OnInit, OnDestroy {
+
+  @ViewChild('inputRef') inputRef: ElementRef;
+  @ViewChild('photoFile') photoFile: ElementRef;
+
+  title: string = "បង្កើតកម្រិតគ្រប់គ្រង";
+  form: FormGroup;
+  SELECTED_PHOTO: any = null;
+  START_UPLOAD: boolean = false;
+  URL: any = PHOTO_LIB.EMPTY_PHOTO;
+
+  subOfWorkplace: AbstractControl;
+  filterSubOfWorkplace: Observable<IManagementLevel[]>;
+
+  constructor(
+    public dialogRef: MatDialogRef<NewsVideoCategoryFormComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    public store: LibraryCategoryStore,
+    public ds: DataService,
+    private auth: AuthStore,
+    private snackBar: MatSnackBar,
+    public storage: FireStorageService,
+    private db: DatabaseService,
+  ) { }
+
+  async ngOnInit(): Promise<void> {
+    this.form = this.fb.group({
+      name: [null, Validators.compose([Validators.required]), this.checkExistRef.bind(this)],
+      name_en: [null],
+      subOfWorkplace: [null, [MappingService.validSelected.bind(this)]],
+      isMenu: [false]
+    });
+
+    this.subOfWorkplace = this.form.controls['subOfWorkplace'];
+    this.title = `បង្កើតប្រភេទ${this?.data?.category?.name}`;
+
+    if (this.data?.item) {
+      this.title = `កែប្រែប្រភេទ${this?.data?.category?.name}`
+      const item = this.data.item as ICategoryLevel;
+      const { name, name_en, file, isMenu } = item;
+      this.form.patchValue({ name, name_en, isMenu: isMenu || false })
+      this.URL = file?.downloadUrl || PHOTO_LIB.EMPTY_PHOTO;
+    }
+
+    this.store.fetchCategory(this.data?.category?.key, items => {
+      this.filterSubOfWorkplace = MappingService.autoComplete(this.subOfWorkplace, items, 'name')
+      if (this.data?.item) {
+        this.form.patchValue({
+          subOfWorkplace: items.find(m => m?.key === this.data?.item?.subOfWorkplace?.key)
+        })
+      }
+    })
+  }
+
+  ngOnDestroy() {
+    const { fetchManagementLevelsRef } = this.store;
+    fetchManagementLevelsRef && fetchManagementLevelsRef.unsubscribe()
+  }
+
+  async checkExistRef(control: AbstractControl) {
+    if (control) {
+      const { item } = this.data;
+      const { value } = control
+      if (!value) return null;
+      if (item) {
+        const { nameKey } = item;
+        if (nameKey !== toNameKey(value)) {
+          const doc = await this.store.checkExist(toNameKey(value), 'nameKey').get().toPromise();
+          if (doc.empty) return null;
+          return { nameAvailable: true }
+        }
+        return null;
+      }
+      else {
+        const doc = await this.store.checkExist(toNameKey(value), "nameKey").get().toPromise();
+        if (doc.empty) return null;
+        return { nameAvailable: true }
+      }
+    }
+  }
+
+  onSelectedFile(event) {
+    if (event && event.target.files.length > 0) {
+      this.SELECTED_PHOTO = event.target.files[0];
+      const reader = new FileReader();
+      reader.readAsDataURL(event.target.files[0]);
+      reader.onload = (event) => {
+        this.URL = event.target.result;
+      }
+      this.photoFile.nativeElement.value = "";
+    }
+  }
+
+  async _onSave(f: any) {
+    if (this.form.valid) {
+      this.form.disable();
+      const { name, name_en, subOfWorkplace, isMenu } = f;
+      const item: ICategoryLevel = (this.data && this.data.item) || null;
+      const { uid } = this.auth;
+
+      let levelItem: any = 0;
+      let nodeItem: any = `${orderListFormat(1)}.`
+      let indexItem: any = 1;
+      let parentItem: any = null;
+      let pathItem: any[] = [];
+
+      if (subOfWorkplace && item?.subOfWorkplace?.key !== subOfWorkplace?.key) {
+        const parentMemberItems = pushToArray(await this.db.categoryCollectionRef(ref => ref.where('isDelete', '==', false).where("subOfWorkplace.key", "==", subOfWorkplace.key)).get().toPromise());
+        const { level, node, path } = subOfWorkplace;
+        const lastChild = MappingService.orderByDesc(parentMemberItems, "index")
+        const totalChild = parentMemberItems.length;
+
+        if (totalChild === 0) {
+          indexItem = (toNumber(totalChild) + 1);
+        } else {
+          const { index } = lastChild[0];
+          indexItem = toNumber(index) + 1
+        }
+
+        nodeItem = `${node}${orderListFormat(indexItem)}.`
+        levelItem = level + 1;
+        parentItem = node;
+        pathItem = toUniq((path || []).concat(subOfWorkplace.path).concat([subOfWorkplace?.key]));
+      } else {
+        if (!item) {
+          const nodeRef = await this.db.categoryCollectionRef(ref => ref.where('isDelete', '==', false)).get().toPromise();
+          if (!nodeRef.empty) {
+            // const nodeData = pushToArray(nodeRef)[0];
+            // const { index } = nodeData;
+
+            if(!subOfWorkplace​​​​) {
+              const { maxItem, maxIndex } = getHighestParentNode(pushToArray(nodeRef));
+              indexItem = maxIndex + 1;
+              nodeItem = `${orderListFormat(indexItem)}.`
+            } else {
+              const { maxItem, maxIndex } = getHighestChildNode(subOfWorkplace​​​​, pushToArray(nodeRef));
+              indexItem = maxIndex + 1;
+              nodeItem = `${orderListFormat(indexItem)}.`
+            }
+          } else {
+            indexItem = 1;
+            nodeItem = `${orderListFormat(indexItem)}.`
+          }
+        } else {
+          indexItem = item?.index;
+          nodeItem = item?.node;
+          levelItem = item?.level;
+          parentItem = item?.parent
+        }
+      }
+
+      const parentDepartment = subOfWorkplace ? { key: subOfWorkplace.key, name: subOfWorkplace?.name } : null;
+
+      const data: ICategoryLevel = {
+        key: item?.key || this.ds.createId(),
+        status: STATUS_OBJ.ACTIVE,
+        created_at: item?.created_at || this.ds.serverTimestamp(),
+        created_by: item?.created_by || uid,
+        updated_by: uid,
+        updated_at: this.ds.serverTimestamp(),
+        date_key: item?.date_key || ConvertService.dateKey(),
+        page_key: item?.page_key || ConvertService.pageKey(),
+        keyword: generateKeywords([f.name]),
+        isDelete: item?.isDelete || false,
+
+        //fields
+        name: name,
+        nameKey: toNameKey(name),
+        name_en: name_en,
+
+        file: item?.file || null,
+        order: levelItem,
+        level: levelItem,
+        node: nodeItem,
+        parent: parentItem,
+        index: indexItem,
+        totalChild: item?.totalChild || 0,
+        subOfWorkplace: parentDepartment || null,
+        path: pathItem,
+        category_type: this.data?.category,
+        isMenu: isMenu || false,
+      }
+
+      if (this.SELECTED_PHOTO) {
+        const file = await this.storage.upload([this.SELECTED_PHOTO])
+        data.file = file[0]
+      }
+
+      this.store.save(data, (success, res) => {
+        this.form.enable();
+        if (success) {
+          this.snackBar.open(`Category has been saved successful.`, "Done", { duration: 3000 });
+          this.form.reset();
+          this.SELECTED_PHOTO = null;
+          this.inputRef.nativeElement.focus();
+          if (this.data.req || this.data.item) {
+            this.dialogRef.close(data);
+          }
+        } else {
+          alert(res);
+        }
+      })
+    }
+  }
+
+}
