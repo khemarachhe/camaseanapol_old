@@ -230,13 +230,21 @@ export class LoginComponent implements OnInit {
   }
 
   async _onSave(f: any) {
+
+    console.log('1234');
+
     if (this.form.valid) {
       this.form.disable();
       const { email, password } = f;
-      const isLogin = true
+      const isLogin = false
       this.process = true;
       if (isLogin) {
+        console.log('1');
+
         this.auth.signInWithEmailAndPassword(email, password).then(user => {
+
+          console.log('user', user);
+
           const { emailVerified, uid } = user?.user;
 
           const isAdmin = emailList.includes(email);
@@ -292,6 +300,9 @@ export class LoginComponent implements OnInit {
           this.process = false;
         })
       } else {
+
+        console.log('2');
+
         this.auth.createWithEmailAndPassword(email, password).then(user => {
           const { emailVerified, uid } = user?.user;
           const item: IUserGate = {

@@ -8,6 +8,7 @@ import { AuthStore } from 'src/app/core';
 import { emailList, userTypeObj } from 'src/app/core/dummys/status';
 import { IUserGate } from 'src/app/core/interfaces/user';
 import { DataService } from 'src/app/core/services/data.service';
+import { log } from 'console';
 
 @Component({
   selector: 'app-login-with-email',
@@ -35,7 +36,7 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
     const { isLogin } = this.data;
     this.title = isLogin ? `Sign in with email` : `Create account`;
     this.form = this.fb.group({
-      email: [null, [Validators.required, Validators.email], this.checkExistRef.bind(this)],
+      email: [null, [Validators.required, Validators.email]],
       password: [null, [Validators.required, Validators.minLength(6)]],
     })
   }
@@ -122,6 +123,8 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
         })
       } else {
         this.auth.createWithEmailAndPassword(email, password).then(user => {
+          console.log('user', user);
+
           const { emailVerified, uid } = user?.user;
           const item: IUserGate = {
             key: uid,
@@ -144,6 +147,8 @@ export class LoginWithEmailComponent implements OnInit, OnDestroy {
             }
           })
         }).catch((error) => {
+          console.log('error', error);
+
           alert('The email address is already in use by another account')
           this.form.enable()
         })

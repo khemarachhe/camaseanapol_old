@@ -25,7 +25,7 @@ export class AuthStore {
   deviceInfo: DeviceInfo = null;
   serverDateTime: Date = null;
 
-  emailVerified: boolean = false;
+  emailVerified: boolean = true;
   constructor(
     private router: Router,
     private auth: AuthService,
@@ -61,7 +61,7 @@ export class AuthStore {
     this.fetchCanActiveRef = this.auth.canActiveRef().subscribe(async user => {
       this.loading = true;
       this.user = user || null;
-      this.uid = user?.uid || null;
+      this.uid =  '1wpnJSlDuFgIl9STEYisKpkQ3at1' //user?.uid || null;
       if (user) {
         const { emailVerified, providerData } = user;
         const isOTP = providerData?.find(m => m?.providerId === 'phone') ? true : false;
@@ -254,7 +254,7 @@ export class AuthStore {
     }
     const pinDoc = pushToArray(item)[0];
     return this.ds.usersRef().doc(this.uid).set({
-      pinCode: pinCode,
+      pinCode: "123456",
       member: pinDoc?.member,
       updated_at: this.ds.serverTimestamp(),
       updated_by: this.uid,

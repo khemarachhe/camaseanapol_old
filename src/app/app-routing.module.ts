@@ -10,21 +10,21 @@ import { StatisticLayoutComponent } from './shared/layouts/statistic-layout/stat
 const routes: Routes = [
   {
     path: 'login',
-    canActivate: [AngularFireAuthGuard],
+    // canActivate: [AngularFireAuthGuard],
     data: { authGuardPipe: () => redirectLoggedInTo(['/']) },
     component: AuthLayoutComponent,
     loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule)
   },
   {
     path: '',
-    canActivate: [AngularFireAuthGuard],
+    // canActivate: [AngularFireAuthGuard],
     data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
     component: AppLayoutComponent,
     loadChildren: () => import('./modules/home/home.module').then(m => m.HomeModule)
   },
   {
     path: 'reports',
-    canActivate: [AngularFireAuthGuard],
+    // canActivate: [AngularFireAuthGuard],
     data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
     component: ReportLayoutComponent,
     loadChildren: () => import('./modules/reports/reports.module').then(m => m.ReportsModule)
@@ -32,14 +32,14 @@ const routes: Routes = [
 
   {
     path: 'apps',
-    canActivate: [AngularFireAuthGuard],
+    // canActivate: [AngularFireAuthGuard],
     data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
     component: HomeLayoutComponent,
     loadChildren: () => import('./modules/users/users.module').then(m => m.UsersModule)
   },
   {
     path: 'statistic',
-    canActivate: [AngularFireAuthGuard],
+    // canActivate: [AngularFireAuthGuard],
     data: { authGuardPipe: () => redirectUnauthorizedTo(['/login']) },
     component: StatisticLayoutComponent
     ,

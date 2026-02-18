@@ -138,7 +138,7 @@ export class HeadOfDelegationFormComponent implements OnInit {
             } = this.ITEM
 
             memberData = member
-            if (memberData.type.key === 2 || memberData.type.key === 3) {
+            if (memberData?.type?.key === 2 || memberData?.type?.key === 3) {
               this.hideGolfShirt = true
             }
 
@@ -293,7 +293,8 @@ export class HeadOfDelegationFormComponent implements OnInit {
       email: [null, [Validators.required, Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
 
       passport_no: [null, Validators.required],
-      passport_place_of_issue: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+      // passport_place_of_issue: [null, [Validators.required, MappingService.validSelected.bind(this)]],
+      passport_place_of_issue: [null, ],
 
       passport_date_of_issue: [null, Validators.required],
       passport_date_of_expiry: [null, Validators.required],
@@ -571,7 +572,8 @@ export class HeadOfDelegationFormComponent implements OnInit {
       update_date_key: ConvertService.dateKey(),
       update_by: uid,
       form_type: this.formType,
-      member: this.ITEM && this.ITEM.member ? this.ITEM.member : profile.member,
+      // member: this.ITEM && this.ITEM.member ? this.ITEM.member : profile.member || null,
+      member: null,
 
       title,
       full_name,
@@ -626,21 +628,21 @@ export class HeadOfDelegationFormComponent implements OnInit {
       isSubmitted: false,
     };
 
-    if (this.SELECTED_PHOTO) {
-      if (item?.photo) {
-        await this.storage.deleteFile(item?.photo);
-      }
-      const file = await this.storage.upload([this.SELECTED_PHOTO])
-      item.photo = file[0]
-    }
+    // if (this.SELECTED_PHOTO) {
+    //   if (item?.photo) {
+    //     await this.storage.deleteFile(item?.photo);
+    //   }
+    //   const file = await this.storage.upload([this.SELECTED_PHOTO])
+    //   item.photo = file[0]
+    // }
 
-    if (this.SELECTED_PHOTO_CP) {
-      if (item?.photo_cp) {
-        await this.storage.deleteFile(item?.photo_cp);
-      }
-      const file = await this.storage.upload([this.SELECTED_PHOTO_CP])
-      item.photo_cp = file[0]
-    }
+    // if (this.SELECTED_PHOTO_CP) {
+    //   if (item?.photo_cp) {
+    //     await this.storage.deleteFile(item?.photo_cp);
+    //   }
+    //   const file = await this.storage.upload([this.SELECTED_PHOTO_CP])
+    //   item.photo_cp = file[0]
+    // }
 
     this.store.addForm1(item, (success, error) => {
       if (success) {

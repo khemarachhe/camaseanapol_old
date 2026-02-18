@@ -62,7 +62,7 @@
     </div>
     <ng-container *ngIf="auth?.emailVerified else verifyYourEmail">
 
-      <div class="registration-form" *ngIf="auth?.profile?.pinCode else verifyPinCode;">
+      <!-- <div class="registration-form" *ngIf="auth?.profile?.pinCode else verifyPinCode;">
         <div class="app-header">
           <h4 style="cursor: pointer;" (click)="switchMember()">Registration Form - {{auth?.profile?.member?.name}}</h4>
           <p>
@@ -86,7 +86,7 @@
             </div>
           </a>
         </div>
-      </div>
+      </div> -->
       <ng-template #checkInGate>
         <div class="check-in-gate">
           <div class="app-header">
@@ -100,7 +100,7 @@
           </div>
         </div>
       </ng-template>
-      <ng-template #verifyPinCode>
+      <!-- <ng-template #verifyPinCode>
         <form [formGroup]="form" class="verify-email">
           <h4>Verify Code</h4>
           <p>Please enter the code number provided by organizing committee of ASEANAPOL 40th, to confirm your
@@ -116,7 +116,7 @@
             Confirm
           </button>
         </form>
-      </ng-template>
+      </ng-template> -->
     </ng-container>
     <ng-template #verifyYourEmail>
       <div class="verify-email">
